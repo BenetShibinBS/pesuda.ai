@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="PESUDA.AI voice mark">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#4F46C8"/>
+  <path d="M24 15H40A10 10 0 0 1 50 25V33A10 10 0 0 1 40 43H26L17 49V40A10 10 0 0 1 14 33V25A10 10 0 0 1 24 15Z" fill="#fff"/>
+  <path d="M24 28v4M32 24v10" stroke="#4F46C8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 27v5" stroke="#168D91" stroke-width="4" stroke-linecap="round"/>
+</svg>
