@@ -1,1 +1,5 @@
-<resources><string name="keyboard_name">FlowType Voice</string></resources>
+<resources>
+    <string name="app_name">PESUDA.AI</string>
+    <string name="keyboard_name">PESUDA.AI Voice</string>
+    <string name="brand_tagline">Nee Pesu. Naan Ezhuthuren.</string>
+</resources>

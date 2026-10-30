@@ -6,7 +6,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="true" />
-    <application android:icon="@drawable/flowtype_brand" android:roundIcon="@drawable/flowtype_brand" android:label="FlowType" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="${cleartextAllowed}" android:supportsRtl="true">
+    <application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:label="@string/app_name" android:theme="@style/PesudaAppTheme" android:allowBackup="false" android:usesCleartextTraffic="${cleartextAllowed}" android:supportsRtl="true">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity>
@@ -24,7 +24,7 @@
         <service android:name=".ShakeOverlayService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-enabled screen-on accelerometer shake detection to reveal a floating voice shortcut. No microphone capture in this service; recording begins only after tapping the icon and opening the visible recorder activity." />
         </service>
-        <service android:name=".VoiceImeService" android:label="FlowType" android:permission="android.permission.BIND_INPUT_METHOD" android:exported="true">
+        <service android:name=".VoiceImeService" android:label="@string/app_name" android:permission="android.permission.BIND_INPUT_METHOD" android:exported="true">
             <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
             <meta-data android:name="android.view.im" android:resource="@xml/method" />
         </service>
