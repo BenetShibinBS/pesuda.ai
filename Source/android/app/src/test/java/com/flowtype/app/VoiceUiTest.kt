@@ -36,8 +36,8 @@ class VoiceUiTest {
             assertTrue(view.isClickable);assertEquals("Start voice dictation",view.contentDescription)
             for(i in 0 until size){assertEquals(0,Color.alpha(bitmap.getPixel(i,0)));assertEquals(0,Color.alpha(bitmap.getPixel(0,i)));assertEquals(0,Color.alpha(bitmap.getPixel(i,size-1)));assertEquals(0,Color.alpha(bitmap.getPixel(size-1,i)))}
             // Raster output must include fractional coverage rather than a hard binary cutout.
-            val micPixel=bitmap.getPixel(size/2,size/2-2);assertTrue("White microphone must remain bright",Color.red(micPixel)>220&&Color.green(micPixel)>220&&Color.blue(micPixel)>220)
-            val y=size/2;assertTrue((0 until size/3).any{Color.alpha(bitmap.getPixel(it,y)) in 1..254})
+            val bubblePixel=bitmap.getPixel((size*.32f).toInt(),size/2);assertTrue("White speech bubble must remain bright",Color.red(bubblePixel)>220&&Color.green(bubblePixel)>220&&Color.blue(bubblePixel)>220)
+            assertTrue("Curved icon edges must retain fractional alpha",(0 until size).any{y->(0 until size).any{x->Color.alpha(bitmap.getPixel(x,y)) in 1..254}})
             val x=listOf(4f,65f,154f,280f)[index];val display=minOf(size,104).toFloat()
             val paint=android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
             sheet.drawBitmap(bitmap,null,android.graphics.RectF(x,4f,x+display,4f+display),paint)
@@ -48,7 +48,7 @@ class VoiceUiTest {
     }
     @Test fun recorderPillHasDistinctCancelAndFinishTargets(){var cancel=0;var finish=0;val view=RecordingPill(context,{cancel++},{finish++});layout(view);assertTrue(view.getChildAt(0).width>=48);assertTrue(view.getChildAt(2).width>=48);view.getChildAt(0).performClick();view.getChildAt(2).performClick();assertEquals(1,cancel);assertEquals(1,finish);view.wave.amplitude=.55f;view.caption.text="Preview · mic off";render(view,"recording-pill.png");assertTrue(view.height<=54);assertEquals(200,view.width)}
     @Test fun resultCardBlocksActionsWhilePreviewIsBusy(){val view=VoiceResultCard(context,{},{},{},{});view.busy(true);assertEquals(View.VISIBLE,view.caption.visibility);assertFalse(texts(view).first{it.text.toString()=="Copy"}.isEnabled);assertFalse(texts(view).first{it.text.toString()=="Edit"}.isEnabled);view.busy(false);assertEquals(View.GONE,view.caption.visibility);assertTrue(texts(view).first{it.text.toString()=="Copy"}.isEnabled)}
-    @Test fun resultCardHasOriginalBrandAndFunctionalActions(){var edits=0;var copies=0;val view=VoiceResultCard(context,{},{edits++},{copies++},{});view.text.text="Which task should I start after I finish this one?";view.caption.text="English · sample UI preview";view.selectTone("clean");view.busy(false);texts(view).first{it.text.toString()=="Edit"}.performClick();texts(view).first{it.text.toString()=="Copy"}.performClick();assertEquals(1,edits);assertEquals(1,copies);assertTrue(texts(view).any{it.text.toString()=="FlowType"});render(view,"english-result.png")}
+    @Test fun resultCardHasPesudaBrandAndFunctionalActions(){var edits=0;var copies=0;val view=VoiceResultCard(context,{},{edits++},{copies++},{});view.text.text="Which task should I start after I finish this one?";view.caption.text="English · sample UI preview";view.selectTone("clean");view.busy(false);texts(view).first{it.text.toString()=="Edit"}.performClick();texts(view).first{it.text.toString()=="Copy"}.performClick();assertEquals(1,edits);assertEquals(1,copies);assertTrue(texts(view).any{it.text.toString()=="PESUDA.AI"});render(view,"english-result.png")}
     @Test fun setupShowsGoogleBeforeEmailWithoutStartingNetwork(){
         context.getSharedPreferences("flowtype",android.content.Context.MODE_PRIVATE).edit().clear().commit()
         val controller=org.robolectric.Robolectric.buildActivity(MainActivity::class.java).setup()
@@ -88,7 +88,7 @@ class VoiceUiTest {
         val config=android.content.res.Configuration(context.resources.configuration).apply{fontScale=1.6f;screenWidthDp=280;screenHeightDp=480}
         val large=context.createConfigurationContext(config);val view=VoiceResultCard(large,{},{},{},{});view.text.text="What should I work on next?"
         val width=large.dip(208);view.measure(View.MeasureSpec.makeMeasureSpec(width,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(large.dip(400),View.MeasureSpec.AT_MOST));view.layout(0,0,width,view.measuredHeight)
-        val tone=texts(view).first{it.contentDescription=="Choose writing tone"};val close=texts(view).first{it.contentDescription=="Close FlowType result"}
+        val tone=texts(view).first{it.contentDescription=="Choose writing tone"};val close=texts(view).first{it.contentDescription=="Close PESUDA.AI result"}
         assertTrue(tone.height>=large.dip(48));assertTrue(close.width>=large.dip(48));assertTrue(tone.right<=close.left)
         for(label in listOf("Edit","Copy")){val button=texts(view).first{it.text.toString()==label};assertTrue(button.height>=large.dip(48));assertTrue(button.width>=button.paint.measureText(label)+button.paddingLeft+button.paddingRight)}
         val image=Bitmap.createBitmap(width,view.height,Bitmap.Config.ARGB_8888);view.draw(Canvas(image));val folder=File("build/reports/voice-ui");folder.mkdirs();File(folder,"compact-large-text.png").outputStream().use{image.compress(Bitmap.CompressFormat.PNG,100,it)};image.recycle()
