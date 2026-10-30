@@ -5,19 +5,23 @@
 Speak Tamil, Malayalam, English or another supported language. Review, edit and
 use the natural English result in the existing Windows or Android workflow.
 
-The mark combines a speech bubble and three simple audio bars. The teal final
+The mark combines a speech bubble and three simple audio bars. The soft sage final
 bar represents the move from spoken input to clear output. Keep the silhouette
 uncluttered at 32 pixels; do not add glow, drop shadows or gradient rims.
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Primary indigo | `#4F46C8` | `#AAA4FF` |
-| Violet surface | `#EFEDFC` | `#303249` |
-| Teal accent | `#168D91` | `#71D0CA` |
-| Background | `#F7F8FC` | `#202337` |
-| Card | `#FFFFFF` | `#292D43` |
-| Text | `#20243C` | `#F0F1FC` |
-| Secondary text | `#61687E` | `#B2B8D0` |
+| Existing primary | `#233B2F` | `#D1DFD3` |
+| Existing secondary surface | `#E9EFEA` | `#35473D` |
+| Brand tile / soft sage bar | `#355F4C` / `#91AE9A` | Same icon colors |
+| Existing background | `#EEF3EF` | `#202B26` |
+| Existing card | `#F8FAF7` | `#26312C` |
+| Existing text | `#20312A` | `#EDF4EE` |
+| Existing secondary text | `#65776C` | `#B7C7BD` |
+
+The user's chosen theme is the original sage green combination. Preserve its
+light/dark surfaces, gloss, and subtle background treatment. The browser retains
+its original green palette (`#146E57`, `#F5F6F0`, `#173C38`).
 
 Use Segoe UI on Windows and the system sans serif on Android and web. PESUDA
 is semibold and dominant; .AI is smaller, regular and readable. Never change

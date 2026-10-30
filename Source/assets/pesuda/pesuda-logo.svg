@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="410" height="96" viewBox="0 0 410 96" role="img" aria-label="PESUDA.AI. Nee Pesu. Naan Ezhuthuren.">
   <g transform="translate(4 12) scale(1.125)">
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="#4F46C8"/>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#355F4C"/>
   <path d="M24 15H40A10 10 0 0 1 50 25V33A10 10 0 0 1 40 43H26L17 49V40A10 10 0 0 1 14 33V25A10 10 0 0 1 24 15Z" fill="#fff"/>
-  <path d="M24 28v4M32 24v10" stroke="#4F46C8" stroke-width="4" stroke-linecap="round"/>
-  <path d="M40 27v5" stroke="#168D91" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 28v4M32 24v10" stroke="#355F4C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 27v5" stroke="#91AE9A" stroke-width="4" stroke-linecap="round"/>
 </g>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="92" y="49" font-size="32" font-weight="600" fill="#20243C">PESUDA<tspan font-size="25" font-weight="400" fill="#4F46C8">.AI</tspan></text>
-    <text x="94" y="73" font-size="14" fill="#61687E">Nee Pesu. Naan Ezhuthuren.</text>
+    <text x="92" y="49" font-size="32" font-weight="600" fill="#20312A">PESUDA<tspan font-size="25" font-weight="400" fill="#355F4C">.AI</tspan></text>
+    <text x="94" y="73" font-size="14" fill="#65776C">Nee Pesu. Naan Ezhuthuren.</text>
   </g>
 </svg>

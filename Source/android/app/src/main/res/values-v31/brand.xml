@@ -2,6 +2,6 @@
     <style name="PesudaAppTheme" parent="PesudaBaseTheme">
         <item name="android:windowSplashScreenBackground">@color/pesuda_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_pesuda_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@color/pesuda_indigo</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/pesuda_sage</item>
     </style>
 </resources>

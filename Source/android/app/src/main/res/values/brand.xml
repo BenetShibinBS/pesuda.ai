@@ -1,9 +1,9 @@
 <resources>
-    <color name="pesuda_indigo">#4F46C8</color>
-    <color name="pesuda_background">#F7F8FC</color>
+    <color name="pesuda_sage">#355F4C</color>
+    <color name="pesuda_background">#EEF3EF</color>
     <style name="PesudaBaseTheme" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
-        <item name="android:colorAccent">@color/pesuda_indigo</item>
+        <item name="android:colorAccent">@color/pesuda_sage</item>
         <item name="android:windowBackground">@color/pesuda_background</item>
     </style>
     <style name="PesudaAppTheme" parent="PesudaBaseTheme"/>
