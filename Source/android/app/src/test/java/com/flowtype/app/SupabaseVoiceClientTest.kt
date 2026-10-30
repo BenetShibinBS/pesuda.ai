@@ -1,0 +1,34 @@
+package com.flowtype.app
+
+import org.json.JSONObject
+import org.junit.Assert.*
+import org.junit.Test
+import java.io.*
+import java.net.*
+import java.util.Base64
+
+class SupabaseVoiceClientTest {
+    private fun jwt(exp:Long)= "header."+Base64.getUrlEncoder().withoutPadding().encodeToString("{\"exp\":$exp}".toByteArray())+".signature"
+    private val fresh get()=jwt(System.currentTimeMillis()/1000+3600)
+    private class Store:CloudSessionStore{
+        override var cloudAccess="";override var cloudRefresh="refresh-fixture";override var cloudEpoch=0
+        override fun clearCloudSession(){cloudAccess="";cloudRefresh="";cloudEpoch++}
+        override fun saveCloudSession(access:String,refresh:String,epoch:Int){check(epoch==cloudEpoch){"Cloud account changed"};cloudAccess=access;cloudRefresh=refresh}
+    }
+    private class Fake(url:URL,val data:String,val status:Int=200):HttpURLConnection(url){val bytes=ByteArrayOutputStream();override fun connect(){};override fun disconnect(){};override fun usingProxy()=false;override fun getOutputStream():OutputStream=bytes;override fun getInputStream():InputStream=data.byteInputStream();override fun getResponseCode()=status}
+    private fun completed()="{\"type\":\"complete\",\"rawText\":\"source\",\"text\":\"What should I do next?\"}\n"
+    @Test fun tokenExpiryIsSchedulingHint(){assertFalse(CloudTokenClock.needsRefresh(jwt(5000),1000));assertTrue(CloudTokenClock.needsRefresh(jwt(5000),4950));assertTrue(CloudTokenClock.needsRefresh("malformed",1000))}
+    @Test fun cloudRewriteUsesUserJwtAndPublicKeyWithoutAudio(){val store=Store().apply{cloudAccess=fresh};var request:Fake?=null;val client=SupabaseVoiceClient(store){url->Fake(url,completed()).also{request=it}}
+        assertEquals("What should I do next?",client.rewrite("Question","casual"){_,_->});val call=request!!;assertEquals(SupabaseConfig.url+"/functions/v1/flowtype",call.url.toString());assertEquals("Bearer ${store.cloudAccess}",call.getRequestProperty("Authorization"));assertEquals(SupabaseConfig.publishableKey,call.getRequestProperty("apikey"));assertFalse(call.instanceFollowRedirects);val body=JSONObject(call.bytes.toString("UTF-8"));assertEquals("rewrite",body.getString("action"));assertFalse(body.has("audioBase64"));assertFalse(body.has("apiKey"))}
+    @Test fun expiredSessionRefreshesOnceBeforeVoice(){val store=Store().apply{cloudAccess=jwt(1)};val urls=mutableListOf<String>();val client=SupabaseVoiceClient(store){url->urls.add(url.toString());Fake(url,if(url.path.startsWith("/auth/"))JSONObject().put("access_token",fresh).put("refresh_token","new-refresh").toString()else completed())}
+        client.rewrite("Question","clean"){_,_->};assertEquals(2,urls.size);assertTrue(urls[0].contains("grant_type=refresh_token"));assertEquals("new-refresh",store.cloudRefresh)}
+    @Test fun rejectedRefreshDoesNotLoopOrCallVoice(){val store=Store().apply{cloudAccess=jwt(1)};var calls=0;val client=SupabaseVoiceClient(store){url->calls++;Fake(url,"{}",401)};assertThrows(CloudHttpError::class.java){client.rewrite("Question","clean"){_,_->}};assertEquals(1,calls)}
+    @Test fun logoutDuringRefreshCannotRestoreOldSession(){val store=Store().apply{cloudAccess=jwt(1)};val client=SupabaseVoiceClient(store){url->store.clearCloudSession();Fake(url,JSONObject().put("access_token",fresh).put("refresh_token","old-session").toString())};assertThrows(IllegalStateException::class.java){client.rewrite("Question","clean"){_,_->}};assertEquals("",store.cloudAccess);assertEquals("",store.cloudRefresh)}
+    @Test fun partialCloudOutputCannotBecomeFinal(){val store=Store().apply{cloudAccess=fresh};val client=SupabaseVoiceClient(store){url->Fake(url,"{\"type\":\"delta\",\"delta\":\"partial\"}\n")};assertThrows(IllegalStateException::class.java){client.rewrite("Question","clean"){_,_->}}}
+    @Test fun signupAwaitingEmailConfirmationStoresNoSession(){val store=Store().apply{cloudAccess=fresh};var request:Fake?=null;val client=SupabaseVoiceClient(store){url->Fake(url,"{\"id\":\"fixture-user\"}").also{request=it}};assertFalse(client.signUp("owner@example.test","fixture-password"));assertEquals("/auth/v1/signup",request!!.url.path);assertNull(request!!.getRequestProperty("Authorization"));assertEquals("",store.cloudAccess);assertEquals("",store.cloudRefresh)}
+    @Test fun signupWithConfirmedSessionSavesRotatedCredentials(){val store=Store();val client=SupabaseVoiceClient(store){url->Fake(url,JSONObject().put("access_token",fresh).put("refresh_token","signup-refresh").toString())};assertTrue(client.signUp("owner@example.test","fixture-password"));assertEquals("signup-refresh",store.cloudRefresh);assertFalse(CloudTokenClock.needsRefresh(store.cloudAccess))}
+    @Test fun googleAvailabilityUsesPublicReadOnlySettings(){val store=Store();var request:Fake?=null;val client=SupabaseVoiceClient(store){url->Fake(url,"{\"external\":{\"google\":true}}").also{request=it}};assertTrue(client.googleEnabled());assertEquals("GET",request!!.requestMethod);assertFalse(request!!.doOutput);assertNull(request!!.getRequestProperty("Authorization"));assertEquals("/auth/v1/settings",request!!.url.path)}
+    @Test fun googlePkceExchangePostsCodeAndLocalVerifierWithoutClientSecret(){val store=Store();val verifier="a".repeat(43);var request:Fake?=null;val client=SupabaseVoiceClient(store){url->Fake(url,JSONObject().put("access_token",fresh).put("refresh_token","google-refresh").put("user",JSONObject().put("email","owner@example.test")).toString()).also{request=it}};assertEquals("owner@example.test",client.exchangeGoogle(GoogleCodeExchange("fixture",verifier,store.cloudEpoch)));val call=request!!;assertEquals("grant_type=pkce",call.url.query);val body=JSONObject(call.bytes.toString("UTF-8"));assertEquals("fixture",body.getString("auth_code"));assertEquals(verifier,body.getString("code_verifier"));assertFalse(body.has("client_secret"));assertNull(call.getRequestProperty("Authorization"));assertEquals("google-refresh",store.cloudRefresh)}
+    @Test fun googleCallbackCannotRestoreSessionAfterSignOut(){val store=Store();val epoch=store.cloudEpoch;var calls=0;val client=SupabaseVoiceClient(store){url->calls++;store.clearCloudSession();Fake(url,JSONObject().put("access_token",fresh).put("refresh_token","stale").toString())};assertThrows(IllegalStateException::class.java){client.exchangeGoogle(GoogleCodeExchange("fixture","a".repeat(43),epoch))};assertEquals("",store.cloudRefresh);assertEquals(1,calls);assertThrows(IllegalStateException::class.java){client.exchangeGoogle(GoogleCodeExchange("fixture","a".repeat(43),epoch))};assertEquals(1,calls)}
+    @Test fun emptyGoogleSessionDoesNotSaveCredentials(){val store=Store();val client=SupabaseVoiceClient(store){url->Fake(url,"{\"access_token\":\"\",\"refresh_token\":\"\"}")};assertThrows(IllegalArgumentException::class.java){client.exchangeGoogle(GoogleCodeExchange("fixture","a".repeat(43),store.cloudEpoch))}}
+}

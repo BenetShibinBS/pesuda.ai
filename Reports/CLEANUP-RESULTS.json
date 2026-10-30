@@ -1,0 +1,1040 @@
+[
+  {
+    "path": "Releases/FlowType-Android-0.3.10.apk",
+    "status": "removed",
+    "files": 1,
+    "bytes": 1040885
+  },
+  {
+    "path": "Releases/FlowType-Android-0.3.10.apk.sha256",
+    "status": "removed",
+    "files": 1,
+    "bytes": 95
+  },
+  {
+    "path": "Releases/FlowType-Android-Compact-Gloss-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2572
+  },
+  {
+    "path": "Releases/FlowType-Android-Compact-Gloss.apk",
+    "status": "removed",
+    "files": 1,
+    "bytes": 1161429
+  },
+  {
+    "path": "Releases/FlowType-Android-Compact-Gloss.apk.sha256",
+    "status": "removed",
+    "files": 1,
+    "bytes": 102
+  },
+  {
+    "path": "Releases/FlowType-Android-Compact-Large-Text.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 16868
+  },
+  {
+    "path": "Releases/FlowType-Android-Compact-Long.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 14792
+  },
+  {
+    "path": "Releases/FlowType-Android-Compact-Recorder.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4768
+  },
+  {
+    "path": "Releases/FlowType-Android-Compact-Result-Dark.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 10666
+  },
+  {
+    "path": "Releases/FlowType-Android-Compact-Result.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 9900
+  },
+  {
+    "path": "Releases/FlowType-Android-Compact-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2647
+  },
+  {
+    "path": "Releases/FlowType-Android-Main-UI.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 36187
+  },
+  {
+    "path": "Releases/FlowType-Android-Mini-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2510
+  },
+  {
+    "path": "Releases/FlowType-Android-Mini.apk",
+    "status": "removed",
+    "files": 1,
+    "bytes": 941151
+  },
+  {
+    "path": "Releases/FlowType-Android-Mini.apk.sha256",
+    "status": "removed",
+    "files": 1,
+    "bytes": 93
+  },
+  {
+    "path": "Releases/FlowType-Android-Permissions-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4481
+  },
+  {
+    "path": "Releases/FlowType-Android-Permissions-UI.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 47986
+  },
+  {
+    "path": "Releases/FlowType-Android-Recorder-UI.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4334
+  },
+  {
+    "path": "Releases/FlowType-Android-Result-UI.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 14356
+  },
+  {
+    "path": "Releases/FlowType-Android-Sage-Main.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 148428
+  },
+  {
+    "path": "Releases/FlowType-Android-Sage-Recorder-Dark.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3982
+  },
+  {
+    "path": "Releases/FlowType-Android-Sage-Recorder.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4128
+  },
+  {
+    "path": "Releases/FlowType-Android-Sage-Result-Dark.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 12744
+  },
+  {
+    "path": "Releases/FlowType-Android-Sage-Result.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 13445
+  },
+  {
+    "path": "Releases/FlowType-Android-Sage.apk",
+    "status": "removed",
+    "files": 1,
+    "bytes": 1166523
+  },
+  {
+    "path": "Releases/FlowType-Android-Sage.apk.sha256",
+    "status": "removed",
+    "files": 1,
+    "bytes": 93
+  },
+  {
+    "path": "Releases/FlowType-Android-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2510
+  },
+  {
+    "path": "Releases/FlowType-Android-Shake-Fix-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2039
+  },
+  {
+    "path": "Releases/FlowType-Android-Shake-Fix.apk",
+    "status": "removed",
+    "files": 1,
+    "bytes": 1166523
+  },
+  {
+    "path": "Releases/FlowType-Android-Shake-Fix.apk.sha256",
+    "status": "removed",
+    "files": 1,
+    "bytes": 98
+  },
+  {
+    "path": "Releases/FlowType-Android-Shake-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4481
+  },
+  {
+    "path": "Releases/FlowType-Android-Standalone-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3529
+  },
+  {
+    "path": "Releases/FlowType-Cleanup-and-Move.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4331
+  },
+  {
+    "path": "Releases/FlowType-Cleanup-Report.json",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2416
+  },
+  {
+    "path": "Releases/FlowType-English-One-Step.cjs",
+    "status": "removed",
+    "files": 1,
+    "bytes": 395988
+  },
+  {
+    "path": "Releases/FlowType-English-Update",
+    "status": "removed",
+    "files": 5,
+    "bytes": 23787
+  },
+  {
+    "path": "Releases/FlowType-English-Update.zip",
+    "status": "removed",
+    "files": 1,
+    "bytes": 9866
+  },
+  {
+    "path": "Releases/FlowType-Floating-Preview.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 5526
+  },
+  {
+    "path": "Releases/FlowType-Floating-Setup.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 540672
+  },
+  {
+    "path": "Releases/FlowType-Floating-Setup.exe.sha256",
+    "status": "removed",
+    "files": 1,
+    "bytes": 95
+  },
+  {
+    "path": "Releases/FlowType-Google-SignIn-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 6430
+  },
+  {
+    "path": "Releases/FlowType-Google-SignIn-UI.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 36187
+  },
+  {
+    "path": "Releases/FlowType-Premium-Icon.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 9347
+  },
+  {
+    "path": "Releases/FlowType-Premium-Native.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3686
+  },
+  {
+    "path": "Releases/FlowType-Premium-Scales.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 46756
+  },
+  {
+    "path": "Releases/FlowType-Premium-Setup.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 540672
+  },
+  {
+    "path": "Releases/FlowType-Premium-Setup.exe.sha256",
+    "status": "removed",
+    "files": 1,
+    "bytes": 94
+  },
+  {
+    "path": "Releases/FlowType-Premium-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2542
+  },
+  {
+    "path": "Releases/FlowType-Sage-Fix-Setup.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 540672
+  },
+  {
+    "path": "Releases/FlowType-Sage-Fix-Setup.exe.sha256",
+    "status": "removed",
+    "files": 1,
+    "bytes": 95
+  },
+  {
+    "path": "Releases/FlowType-Sage-Setup.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 540672
+  },
+  {
+    "path": "Releases/FlowType-Sage-Setup.exe.sha256",
+    "status": "removed",
+    "files": 1,
+    "bytes": 91
+  },
+  {
+    "path": "Releases/FlowType-Sage-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3906
+  },
+  {
+    "path": "Releases/FlowType-UI-Directions.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2425
+  },
+  {
+    "path": "Releases/FlowType-UI-Update.cjs",
+    "status": "removed",
+    "files": 1,
+    "bytes": 611914
+  },
+  {
+    "path": "Releases/FlowType-Voice-Mark.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 7158
+  },
+  {
+    "path": "Releases/FlowType-Windows-Fix-Dark.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 25169
+  },
+  {
+    "path": "Releases/FlowType-Windows-Fix-Floating.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 5053
+  },
+  {
+    "path": "Releases/FlowType-Windows-Fix-Light.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 26526
+  },
+  {
+    "path": "Releases/FlowType-Windows-Fix-Minimum.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 24672
+  },
+  {
+    "path": "Releases/FlowType-Windows-Fix-Setup.md",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2293
+  },
+  {
+    "path": "Releases/FlowType-Windows-Light.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 41657
+  },
+  {
+    "path": "Releases/FlowType-Windows-Premium-Dark.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 26327
+  },
+  {
+    "path": "Releases/FlowType-Windows-Premium-Floating.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 6103
+  },
+  {
+    "path": "Releases/FlowType-Windows-Premium-Light.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 27824
+  },
+  {
+    "path": "Releases/FlowType-Windows-Premium-Minimum.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 25838
+  },
+  {
+    "path": "Releases/FlowType-Windows-Sage-Dark.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 27257
+  },
+  {
+    "path": "Releases/FlowType-Windows-Sage-Floating.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 10605
+  },
+  {
+    "path": "Releases/FlowType-Windows-Sage-Light.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 28312
+  },
+  {
+    "path": "Releases/FlowType-Windows-Sage-Minimum.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 26892
+  },
+  {
+    "path": "Releases/FlowType-Windows-UI.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 39638
+  },
+  {
+    "path": "Releases/Move-FlowType-To-D.cmd",
+    "status": "removed",
+    "files": 1,
+    "bytes": 194
+  },
+  {
+    "path": "Releases/Move-FlowType-To-D.ps1",
+    "status": "removed",
+    "files": 1,
+    "bytes": 14822
+  },
+  {
+    "path": "Releases/Repair-FlowType-Windows.cmd",
+    "status": "removed",
+    "files": 1,
+    "bytes": 118
+  },
+  {
+    "path": "Releases/Repair-FlowType-Windows.ps1",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4905
+  },
+  {
+    "path": "Releases/Windows-Voice-Repair",
+    "status": "removed",
+    "files": 2,
+    "bytes": 20982
+  },
+  {
+    "path": "BuildSupport/android-build-writecheck.txt",
+    "status": "removed",
+    "files": 1,
+    "bytes": 21
+  },
+  {
+    "path": "BuildSupport/android-compact-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4364
+  },
+  {
+    "path": "BuildSupport/android-compact-gloss-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4141
+  },
+  {
+    "path": "BuildSupport/android-final-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3700
+  },
+  {
+    "path": "BuildSupport/android-google-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3809
+  },
+  {
+    "path": "BuildSupport/android-icon-fix-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3963
+  },
+  {
+    "path": "BuildSupport/android-mini-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4564
+  },
+  {
+    "path": "BuildSupport/android-permissions-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4300
+  },
+  {
+    "path": "BuildSupport/android-premium-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4691
+  },
+  {
+    "path": "BuildSupport/android-sage-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4643
+  },
+  {
+    "path": "BuildSupport/android-shake-0310-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 5549
+  },
+  {
+    "path": "BuildSupport/android-shake-0310-verification.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 1828
+  },
+  {
+    "path": "BuildSupport/android-shake-fix-build.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 5128
+  },
+  {
+    "path": "BuildSupport/ApplyCloudUpdate.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4608
+  },
+  {
+    "path": "BuildSupport/auth-js-client.txt",
+    "status": "removed",
+    "files": 1,
+    "bytes": 115196
+  },
+  {
+    "path": "BuildSupport/auth-js-helpers.txt",
+    "status": "removed",
+    "files": 1,
+    "bytes": 12527
+  },
+  {
+    "path": "BuildSupport/auth-oauth.txt",
+    "status": "removed",
+    "files": 1,
+    "bytes": 32222
+  },
+  {
+    "path": "BuildSupport/auth-request.txt",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3790
+  },
+  {
+    "path": "BuildSupport/auth-settings.txt",
+    "status": "removed",
+    "files": 1,
+    "bytes": 611
+  },
+  {
+    "path": "BuildSupport/backend-recovery",
+    "status": "removed",
+    "files": 6,
+    "bytes": 21171
+  },
+  {
+    "path": "BuildSupport/BackendIntegration.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 7168
+  },
+  {
+    "path": "BuildSupport/build_one_step_update.py",
+    "status": "removed",
+    "files": 1,
+    "bytes": 15847
+  },
+  {
+    "path": "BuildSupport/build_ui_update.py",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2722
+  },
+  {
+    "path": "BuildSupport/check-design.js",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2870
+  },
+  {
+    "path": "BuildSupport/check_shake_regression.py",
+    "status": "removed",
+    "files": 1,
+    "bytes": 1412
+  },
+  {
+    "path": "BuildSupport/cleanup-flowtype.ps1",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3042
+  },
+  {
+    "path": "BuildSupport/cloud-before-windows",
+    "status": "removed",
+    "files": 3,
+    "bytes": 17494
+  },
+  {
+    "path": "BuildSupport/cloud-voice-sample.wav",
+    "status": "removed",
+    "files": 1,
+    "bytes": 87566
+  },
+  {
+    "path": "BuildSupport/CloudAuthChecks.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 7680
+  },
+  {
+    "path": "BuildSupport/CloudLoopbackChecks.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 10240
+  },
+  {
+    "path": "BuildSupport/CloudStateCheck.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 5120
+  },
+  {
+    "path": "BuildSupport/CloudVoiceCheck.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 10752
+  },
+  {
+    "path": "BuildSupport/compact_ui.py",
+    "status": "removed",
+    "files": 1,
+    "bytes": 18594
+  },
+  {
+    "path": "BuildSupport/CoreTests.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 13824
+  },
+  {
+    "path": "BuildSupport/finalize_streaming_update.py",
+    "status": "removed",
+    "files": 1,
+    "bytes": 1803
+  },
+  {
+    "path": "BuildSupport/FloatingSetup.generated.cs",
+    "status": "removed",
+    "files": 1,
+    "bytes": 12154
+  },
+  {
+    "path": "BuildSupport/FloatingUiChecks.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 6656
+  },
+  {
+    "path": "BuildSupport/FloatingUiChecks.exe.config",
+    "status": "removed",
+    "files": 1,
+    "bytes": 314
+  },
+  {
+    "path": "BuildSupport/FlowType-Cloud-Setup.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 593408
+  },
+  {
+    "path": "BuildSupport/FlowType.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 261120
+  },
+  {
+    "path": "BuildSupport/GenerateFloatingIcon.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4096
+  },
+  {
+    "path": "BuildSupport/glass_ui.py",
+    "status": "removed",
+    "files": 1,
+    "bytes": 9102
+  },
+  {
+    "path": "BuildSupport/move-fixture",
+    "status": "removed",
+    "files": 15,
+    "bytes": 11889
+  },
+  {
+    "path": "BuildSupport/move-longpath-test",
+    "status": "removed",
+    "files": 29,
+    "bytes": 17676
+  },
+  {
+    "path": "BuildSupport/move-longpath-test-results.json",
+    "status": "removed",
+    "files": 1,
+    "bytes": 401
+  },
+  {
+    "path": "BuildSupport/premium-icon-checks.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 221
+  },
+  {
+    "path": "BuildSupport/premium-window-lifecycle.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 345
+  },
+  {
+    "path": "BuildSupport/PremiumIconChecks.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 8704
+  },
+  {
+    "path": "BuildSupport/PremiumIconChecks.exe.config",
+    "status": "removed",
+    "files": 1,
+    "bytes": 314
+  },
+  {
+    "path": "BuildSupport/redesign_windows.py",
+    "status": "removed",
+    "files": 1,
+    "bytes": 17125
+  },
+  {
+    "path": "BuildSupport/RenderWindows.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 7168
+  },
+  {
+    "path": "BuildSupport/RenderWindows.exe.config",
+    "status": "removed",
+    "files": 1,
+    "bytes": 314
+  },
+  {
+    "path": "BuildSupport/shake-regression-before.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 6626
+  },
+  {
+    "path": "BuildSupport/StartCloudSignIn.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4096
+  },
+  {
+    "path": "BuildSupport/supabase-changelog.txt",
+    "status": "removed",
+    "files": 1,
+    "bytes": 104509
+  },
+  {
+    "path": "BuildSupport/test_move_longpath.ps1",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3918
+  },
+  {
+    "path": "BuildSupport/update_english_docs.py",
+    "status": "removed",
+    "files": 1,
+    "bytes": 4009
+  },
+  {
+    "path": "BuildSupport/update_signal.py",
+    "status": "removed",
+    "files": 1,
+    "bytes": 1508
+  },
+  {
+    "path": "BuildSupport/window-lifecycle-after.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 345
+  },
+  {
+    "path": "BuildSupport/window-lifecycle-before.log",
+    "status": "removed",
+    "files": 1,
+    "bytes": 758
+  },
+  {
+    "path": "BuildSupport/WindowLifecycleChecks.exe",
+    "status": "removed",
+    "files": 1,
+    "bytes": 7168
+  },
+  {
+    "path": "BuildSupport/WindowLifecycleChecks.exe.config",
+    "status": "removed",
+    "files": 1,
+    "bytes": 314
+  },
+  {
+    "path": "BuildSupport/windows-repair-fixture",
+    "status": "removed",
+    "files": 12,
+    "bytes": 84508
+  },
+  {
+    "path": "BuildSupport/WindowsCloud.fragment.cs",
+    "status": "removed",
+    "files": 1,
+    "bytes": 9531
+  },
+  {
+    "path": "BuildSupport/WindowsLoopback.fragment.cs",
+    "status": "removed",
+    "files": 1,
+    "bytes": 5322
+  },
+  {
+    "path": "BuildSupport/__pycache__",
+    "status": "removed",
+    "files": 1,
+    "bytes": 1846
+  },
+  {
+    "path": "Tools/fa/project",
+    "status": "removed",
+    "files": 404,
+    "bytes": 17922628
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933368386930000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933371129290000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933384310140000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933400947030000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933419979430000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933421793020000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933423566910000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933433008540000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933564163700000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933565450060000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933573392720000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933575410210000.dll",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2744832
+  },
+  {
+    "path": "Tools/fa/tmp/jna-93622906",
+    "status": "removed",
+    "files": 2,
+    "bytes": 246784
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform10459845714486884232dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform10908098999343319560dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform11654189041674423331dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform11659760955512035005dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform13731510770117170095dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform14099454854652391277dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform3615627518569768729dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform4674884821107922624dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform5245927409838147591dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform5655976768378260683dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform5741919221344348398dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/native-platform9158067902740702107dir",
+    "status": "removed",
+    "files": 1,
+    "bytes": 441856
+  },
+  {
+    "path": "Tools/fa/tmp/robolectric-nativeruntime13484321536583262120",
+    "status": "removed",
+    "files": 233,
+    "bytes": 207274920
+  },
+  {
+    "path": "BuildSupport/test_backend_recovery.mjs",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3256
+  },
+  {
+    "path": "BuildSupport/test_windows_repair.mjs",
+    "status": "removed",
+    "files": 1,
+    "bytes": 3901
+  },
+  {
+    "path": "BuildSupport/CloudVoiceCheck.cs",
+    "status": "removed",
+    "files": 1,
+    "bytes": 2680
+  },
+  {
+    "path": "BuildSupport/FlowType-Windows-Minimum.png",
+    "status": "removed",
+    "files": 1,
+    "bytes": 37604
+  }
+]

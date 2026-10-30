@@ -1,0 +1,11 @@
+.env
+LOCAL_TOKEN.txt
+node_modules/
+.DS_Store
+.gradle/
+build/
+local.properties
+*.xcodeproj/
+DerivedData/
+*.xcuserstate
+*.keystore

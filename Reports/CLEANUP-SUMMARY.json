@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-30",
+  "root": "D:\\FlowType-Project",
+  "removedFiles": 874,
+  "removedTargets": 173,
+  "removedBytes": 274929314,
+  "removedMiB": 262.2,
+  "failedTargets": 0,
+  "protectedFilesHashVerified": 174,
+  "latestAPK": "Releases/FlowType-Android-0.3.11.apk",
+  "latestWindows": "Releases/FlowType-Cloud-Setup.exe",
+  "sourceZipIntegrity": true,
+  "signingIdentityPreserved": true,
+  "applicationSourceUnchanged": true,
+  "buildStagingRecreatedOnDemand": true
+}

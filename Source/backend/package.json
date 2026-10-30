@@ -1,0 +1,10 @@
+{
+  "name": "flowtype-backend", "private": true, "version": "0.1.0", "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node --env-file=.env src/main.mjs",
+    "token": "node --env-file=.env scripts/token.mjs",
+    "test": "node --test test/server.test.mjs"
+  }
+}

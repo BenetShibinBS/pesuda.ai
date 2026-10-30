@@ -1,0 +1,18 @@
+FlowType — current project
+
+Report: Reports\FlowType-Completed-Work-Report.md
+Android: Releases\FlowType-Android-0.3.11.apk
+Windows: Releases\FlowType-Cloud-Setup.exe
+Source ZIP: Releases\FlowType-Windows-Android-MVP.zip
+
+Install Android over the existing app. Open FlowType and enable shake after updating.
+Windows uses Google sign-in and Supabase cloud voice; no local backend window is required.
+
+Source\        Application source, tests and engineering documentation.
+Releases\      Latest installers, checksums, setup guides and selected previews.
+BuildSupport\  Reusable build/diagnostic source and final verification records.
+Reports\       Completed-work report, cleanup manifest and earlier move verification.
+Tools\fa\     Local SDK, Java, reusable dependencies and private signing key. Do not share.
+
+Build instructions: BuildSupport\README.md
+Cleanup removed 874 files / 262.2 MiB from this project only.

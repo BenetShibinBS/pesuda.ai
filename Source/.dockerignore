@@ -1,0 +1,8 @@
+**/.env
+**/LOCAL_TOKEN.txt
+**/node_modules
+**/build
+**/.gradle
+windows
+android
+.git

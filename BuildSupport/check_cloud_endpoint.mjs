@@ -1,0 +1,3 @@
+const base='https://xaachcvncuuruxjgooik.supabase.co/functions/v1/flowtype';
+const health=await fetch(base,{signal:AbortSignal.timeout(15000)});const info=await health.json();console.log(JSON.stringify({status:health.status,service:info.service,configured:info.configured,apiKeyConfigured:info.apiKeyConfigured}));
+const denied=await fetch(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'dictate'}),signal:AbortSignal.timeout(15000)});console.log(JSON.stringify({unauthenticatedStatus:denied.status}));if(health.status!==200||!info.configured||denied.status!==401)process.exitCode=1;

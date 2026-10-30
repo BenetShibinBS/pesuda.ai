@@ -1,0 +1,6 @@
+import {randomBytes,createHash} from 'node:crypto';
+const state=randomBytes(32).toString('base64url');const verifier=randomBytes(32).toString('base64url');
+const expected='com.flowtype.app://auth/google?flow_state='+state;
+const address=new URL('https://xaachcvncuuruxjgooik.supabase.co/auth/v1/authorize');address.searchParams.set('provider','google');address.searchParams.set('redirect_to',expected);address.searchParams.set('code_challenge',createHash('sha256').update(verifier).digest('base64url'));address.searchParams.set('code_challenge_method','s256');address.searchParams.set('prompt','select_account');
+const response=await fetch(address,{redirect:'manual',signal:AbortSignal.timeout(15000)});const location=response.headers.get('location');const target=location?new URL(location):null;let payload={};try{const token=target?.searchParams.get('state');payload=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString());}catch{}
+console.log(JSON.stringify({status:response.status,providerHost:target?.hostname||null,callbackMetadataAvailable:typeof payload.referrer==='string',callbackAccepted:typeof payload.referrer==='string'?payload.referrer===expected:null,referrerScheme:typeof payload.referrer==='string'?payload.referrer.split(':')[0]:null,hasFlowState:!!payload.flow_state_id}));

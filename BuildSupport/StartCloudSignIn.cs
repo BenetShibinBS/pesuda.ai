@@ -1,0 +1,2 @@
+using System;using System.Diagnostics;
+public static class StartCloudSignIn {public static int Main(){try{Process.Start(new ProcessStartInfo(@"D:\FlowType-Windows-Android-MVP\FlowType\windows\FlowType.exe","--cloud-sign-in"){UseShellExecute=true});Console.WriteLine("Requested Google sign-in from the installed FlowType app.");return 0;}catch{Console.WriteLine("Open the installed FlowType app and choose Continue with Google.");return 1;}}}

@@ -1,0 +1,2089 @@
+{
+  "root": "D:\\FlowType-Project",
+  "targets": [
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-0.3.10.apk",
+      "relative": "Releases/FlowType-Android-0.3.10.apk",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 1040885
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-0.3.10.apk.sha256",
+      "relative": "Releases/FlowType-Android-0.3.10.apk.sha256",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 95
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Compact-Gloss-Setup.md",
+      "relative": "Releases/FlowType-Android-Compact-Gloss-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2572
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Compact-Gloss.apk",
+      "relative": "Releases/FlowType-Android-Compact-Gloss.apk",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 1161429
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Compact-Gloss.apk.sha256",
+      "relative": "Releases/FlowType-Android-Compact-Gloss.apk.sha256",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 102
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Compact-Large-Text.png",
+      "relative": "Releases/FlowType-Android-Compact-Large-Text.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 16868
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Compact-Long.png",
+      "relative": "Releases/FlowType-Android-Compact-Long.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 14792
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Compact-Recorder.png",
+      "relative": "Releases/FlowType-Android-Compact-Recorder.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4768
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Compact-Result-Dark.png",
+      "relative": "Releases/FlowType-Android-Compact-Result-Dark.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 10666
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Compact-Result.png",
+      "relative": "Releases/FlowType-Android-Compact-Result.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 9900
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Compact-Setup.md",
+      "relative": "Releases/FlowType-Android-Compact-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2647
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Main-UI.png",
+      "relative": "Releases/FlowType-Android-Main-UI.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 36187
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Mini-Setup.md",
+      "relative": "Releases/FlowType-Android-Mini-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2510
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Mini.apk",
+      "relative": "Releases/FlowType-Android-Mini.apk",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 941151
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Mini.apk.sha256",
+      "relative": "Releases/FlowType-Android-Mini.apk.sha256",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 93
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Permissions-Setup.md",
+      "relative": "Releases/FlowType-Android-Permissions-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4481
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Permissions-UI.png",
+      "relative": "Releases/FlowType-Android-Permissions-UI.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 47986
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Recorder-UI.png",
+      "relative": "Releases/FlowType-Android-Recorder-UI.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4334
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Result-UI.png",
+      "relative": "Releases/FlowType-Android-Result-UI.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 14356
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Sage-Main.png",
+      "relative": "Releases/FlowType-Android-Sage-Main.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 148428
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Sage-Recorder-Dark.png",
+      "relative": "Releases/FlowType-Android-Sage-Recorder-Dark.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3982
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Sage-Recorder.png",
+      "relative": "Releases/FlowType-Android-Sage-Recorder.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4128
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Sage-Result-Dark.png",
+      "relative": "Releases/FlowType-Android-Sage-Result-Dark.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 12744
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Sage-Result.png",
+      "relative": "Releases/FlowType-Android-Sage-Result.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 13445
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Sage.apk",
+      "relative": "Releases/FlowType-Android-Sage.apk",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 1166523
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Sage.apk.sha256",
+      "relative": "Releases/FlowType-Android-Sage.apk.sha256",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 93
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Setup.md",
+      "relative": "Releases/FlowType-Android-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2510
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Shake-Fix-Setup.md",
+      "relative": "Releases/FlowType-Android-Shake-Fix-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2039
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Shake-Fix.apk",
+      "relative": "Releases/FlowType-Android-Shake-Fix.apk",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 1166523
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Shake-Fix.apk.sha256",
+      "relative": "Releases/FlowType-Android-Shake-Fix.apk.sha256",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 98
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Shake-Setup.md",
+      "relative": "Releases/FlowType-Android-Shake-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4481
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Standalone-Setup.md",
+      "relative": "Releases/FlowType-Android-Standalone-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3529
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Cleanup-and-Move.md",
+      "relative": "Releases/FlowType-Cleanup-and-Move.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4331
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Cleanup-Report.json",
+      "relative": "Releases/FlowType-Cleanup-Report.json",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2416
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-English-One-Step.cjs",
+      "relative": "Releases/FlowType-English-One-Step.cjs",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 395988
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-English-Update",
+      "relative": "Releases/FlowType-English-Update",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": true,
+      "files": 5,
+      "bytes": 23787
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-English-Update.zip",
+      "relative": "Releases/FlowType-English-Update.zip",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 9866
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Floating-Preview.png",
+      "relative": "Releases/FlowType-Floating-Preview.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 5526
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Floating-Setup.exe",
+      "relative": "Releases/FlowType-Floating-Setup.exe",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 540672
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Floating-Setup.exe.sha256",
+      "relative": "Releases/FlowType-Floating-Setup.exe.sha256",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 95
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Google-SignIn-Setup.md",
+      "relative": "Releases/FlowType-Google-SignIn-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 6430
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Google-SignIn-UI.png",
+      "relative": "Releases/FlowType-Google-SignIn-UI.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 36187
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Premium-Icon.png",
+      "relative": "Releases/FlowType-Premium-Icon.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 9347
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Premium-Native.png",
+      "relative": "Releases/FlowType-Premium-Native.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3686
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Premium-Scales.png",
+      "relative": "Releases/FlowType-Premium-Scales.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 46756
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Premium-Setup.exe",
+      "relative": "Releases/FlowType-Premium-Setup.exe",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 540672
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Premium-Setup.exe.sha256",
+      "relative": "Releases/FlowType-Premium-Setup.exe.sha256",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 94
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Premium-Setup.md",
+      "relative": "Releases/FlowType-Premium-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2542
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Sage-Fix-Setup.exe",
+      "relative": "Releases/FlowType-Sage-Fix-Setup.exe",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 540672
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Sage-Fix-Setup.exe.sha256",
+      "relative": "Releases/FlowType-Sage-Fix-Setup.exe.sha256",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 95
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Sage-Setup.exe",
+      "relative": "Releases/FlowType-Sage-Setup.exe",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 540672
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Sage-Setup.exe.sha256",
+      "relative": "Releases/FlowType-Sage-Setup.exe.sha256",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 91
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Sage-Setup.md",
+      "relative": "Releases/FlowType-Sage-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3906
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-UI-Directions.md",
+      "relative": "Releases/FlowType-UI-Directions.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2425
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-UI-Update.cjs",
+      "relative": "Releases/FlowType-UI-Update.cjs",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 611914
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Voice-Mark.png",
+      "relative": "Releases/FlowType-Voice-Mark.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 7158
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Fix-Dark.png",
+      "relative": "Releases/FlowType-Windows-Fix-Dark.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 25169
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Fix-Floating.png",
+      "relative": "Releases/FlowType-Windows-Fix-Floating.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 5053
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Fix-Light.png",
+      "relative": "Releases/FlowType-Windows-Fix-Light.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 26526
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Fix-Minimum.png",
+      "relative": "Releases/FlowType-Windows-Fix-Minimum.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 24672
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Fix-Setup.md",
+      "relative": "Releases/FlowType-Windows-Fix-Setup.md",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2293
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Light.png",
+      "relative": "Releases/FlowType-Windows-Light.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 41657
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Premium-Dark.png",
+      "relative": "Releases/FlowType-Windows-Premium-Dark.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 26327
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Premium-Floating.png",
+      "relative": "Releases/FlowType-Windows-Premium-Floating.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 6103
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Premium-Light.png",
+      "relative": "Releases/FlowType-Windows-Premium-Light.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 27824
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Premium-Minimum.png",
+      "relative": "Releases/FlowType-Windows-Premium-Minimum.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 25838
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Sage-Dark.png",
+      "relative": "Releases/FlowType-Windows-Sage-Dark.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 27257
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Sage-Floating.png",
+      "relative": "Releases/FlowType-Windows-Sage-Floating.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 10605
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Sage-Light.png",
+      "relative": "Releases/FlowType-Windows-Sage-Light.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 28312
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Sage-Minimum.png",
+      "relative": "Releases/FlowType-Windows-Sage-Minimum.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 26892
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-UI.png",
+      "relative": "Releases/FlowType-Windows-UI.png",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 39638
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\Move-FlowType-To-D.cmd",
+      "relative": "Releases/Move-FlowType-To-D.cmd",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 194
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\Move-FlowType-To-D.ps1",
+      "relative": "Releases/Move-FlowType-To-D.ps1",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 14822
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\Repair-FlowType-Windows.cmd",
+      "relative": "Releases/Repair-FlowType-Windows.cmd",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 118
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\Repair-FlowType-Windows.ps1",
+      "relative": "Releases/Repair-FlowType-Windows.ps1",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4905
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\Windows-Voice-Repair",
+      "relative": "Releases/Windows-Voice-Repair",
+      "reason": "Superseded release, duplicate alias, old preview or migration/repair package",
+      "isDirectory": true,
+      "files": 2,
+      "bytes": 20982
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-build-writecheck.txt",
+      "relative": "BuildSupport/android-build-writecheck.txt",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 21
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-compact-build.log",
+      "relative": "BuildSupport/android-compact-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4364
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-compact-gloss-build.log",
+      "relative": "BuildSupport/android-compact-gloss-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4141
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-final-build.log",
+      "relative": "BuildSupport/android-final-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3700
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-google-build.log",
+      "relative": "BuildSupport/android-google-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3809
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-icon-fix-build.log",
+      "relative": "BuildSupport/android-icon-fix-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3963
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-mini-build.log",
+      "relative": "BuildSupport/android-mini-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4564
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-permissions-build.log",
+      "relative": "BuildSupport/android-permissions-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4300
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-premium-build.log",
+      "relative": "BuildSupport/android-premium-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4691
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-sage-build.log",
+      "relative": "BuildSupport/android-sage-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4643
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-shake-0310-build.log",
+      "relative": "BuildSupport/android-shake-0310-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 5549
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-shake-0310-verification.log",
+      "relative": "BuildSupport/android-shake-0310-verification.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 1828
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\android-shake-fix-build.log",
+      "relative": "BuildSupport/android-shake-fix-build.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 5128
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\ApplyCloudUpdate.exe",
+      "relative": "BuildSupport/ApplyCloudUpdate.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4608
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\auth-js-client.txt",
+      "relative": "BuildSupport/auth-js-client.txt",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 115196
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\auth-js-helpers.txt",
+      "relative": "BuildSupport/auth-js-helpers.txt",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 12527
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\auth-oauth.txt",
+      "relative": "BuildSupport/auth-oauth.txt",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 32222
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\auth-request.txt",
+      "relative": "BuildSupport/auth-request.txt",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3790
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\auth-settings.txt",
+      "relative": "BuildSupport/auth-settings.txt",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 611
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\backend-recovery",
+      "relative": "BuildSupport/backend-recovery",
+      "reason": "Completed generated test fixture, cache or superseded source snapshot",
+      "isDirectory": true,
+      "files": 6,
+      "bytes": 21171
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\BackendIntegration.exe",
+      "relative": "BuildSupport/BackendIntegration.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 7168
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\build_one_step_update.py",
+      "relative": "BuildSupport/build_one_step_update.py",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 15847
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\build_ui_update.py",
+      "relative": "BuildSupport/build_ui_update.py",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2722
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\check-design.js",
+      "relative": "BuildSupport/check-design.js",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2870
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\check_shake_regression.py",
+      "relative": "BuildSupport/check_shake_regression.py",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 1412
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\cleanup-flowtype.ps1",
+      "relative": "BuildSupport/cleanup-flowtype.ps1",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3042
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\cloud-before-windows",
+      "relative": "BuildSupport/cloud-before-windows",
+      "reason": "Completed generated test fixture, cache or superseded source snapshot",
+      "isDirectory": true,
+      "files": 3,
+      "bytes": 17494
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\cloud-voice-sample.wav",
+      "relative": "BuildSupport/cloud-voice-sample.wav",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 87566
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\CloudAuthChecks.exe",
+      "relative": "BuildSupport/CloudAuthChecks.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 7680
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\CloudLoopbackChecks.exe",
+      "relative": "BuildSupport/CloudLoopbackChecks.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 10240
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\CloudStateCheck.exe",
+      "relative": "BuildSupport/CloudStateCheck.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 5120
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\CloudVoiceCheck.exe",
+      "relative": "BuildSupport/CloudVoiceCheck.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 10752
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\compact_ui.py",
+      "relative": "BuildSupport/compact_ui.py",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 18594
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\CoreTests.exe",
+      "relative": "BuildSupport/CoreTests.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 13824
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\finalize_streaming_update.py",
+      "relative": "BuildSupport/finalize_streaming_update.py",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 1803
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\FloatingSetup.generated.cs",
+      "relative": "BuildSupport/FloatingSetup.generated.cs",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 12154
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\FloatingUiChecks.exe",
+      "relative": "BuildSupport/FloatingUiChecks.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 6656
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\FloatingUiChecks.exe.config",
+      "relative": "BuildSupport/FloatingUiChecks.exe.config",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 314
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\FlowType-Cloud-Setup.exe",
+      "relative": "BuildSupport/FlowType-Cloud-Setup.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 593408
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\FlowType.exe",
+      "relative": "BuildSupport/FlowType.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 261120
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\GenerateFloatingIcon.exe",
+      "relative": "BuildSupport/GenerateFloatingIcon.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4096
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\glass_ui.py",
+      "relative": "BuildSupport/glass_ui.py",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 9102
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\move-fixture",
+      "relative": "BuildSupport/move-fixture",
+      "reason": "Completed generated test fixture, cache or superseded source snapshot",
+      "isDirectory": true,
+      "files": 15,
+      "bytes": 11889
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\move-longpath-test",
+      "relative": "BuildSupport/move-longpath-test",
+      "reason": "Completed generated test fixture, cache or superseded source snapshot",
+      "isDirectory": true,
+      "files": 29,
+      "bytes": 17676
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\move-longpath-test-results.json",
+      "relative": "BuildSupport/move-longpath-test-results.json",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 401
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\premium-icon-checks.log",
+      "relative": "BuildSupport/premium-icon-checks.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 221
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\premium-window-lifecycle.log",
+      "relative": "BuildSupport/premium-window-lifecycle.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 345
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\PremiumIconChecks.exe",
+      "relative": "BuildSupport/PremiumIconChecks.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 8704
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\PremiumIconChecks.exe.config",
+      "relative": "BuildSupport/PremiumIconChecks.exe.config",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 314
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\redesign_windows.py",
+      "relative": "BuildSupport/redesign_windows.py",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 17125
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\RenderWindows.exe",
+      "relative": "BuildSupport/RenderWindows.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 7168
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\RenderWindows.exe.config",
+      "relative": "BuildSupport/RenderWindows.exe.config",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 314
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\shake-regression-before.log",
+      "relative": "BuildSupport/shake-regression-before.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 6626
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\StartCloudSignIn.exe",
+      "relative": "BuildSupport/StartCloudSignIn.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4096
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\supabase-changelog.txt",
+      "relative": "BuildSupport/supabase-changelog.txt",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 104509
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\test_move_longpath.ps1",
+      "relative": "BuildSupport/test_move_longpath.ps1",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3918
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\update_english_docs.py",
+      "relative": "BuildSupport/update_english_docs.py",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 4009
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\update_signal.py",
+      "relative": "BuildSupport/update_signal.py",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 1508
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\window-lifecycle-after.log",
+      "relative": "BuildSupport/window-lifecycle-after.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 345
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\window-lifecycle-before.log",
+      "relative": "BuildSupport/window-lifecycle-before.log",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 758
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\WindowLifecycleChecks.exe",
+      "relative": "BuildSupport/WindowLifecycleChecks.exe",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 7168
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\WindowLifecycleChecks.exe.config",
+      "relative": "BuildSupport/WindowLifecycleChecks.exe.config",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 314
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\windows-repair-fixture",
+      "relative": "BuildSupport/windows-repair-fixture",
+      "reason": "Completed generated test fixture, cache or superseded source snapshot",
+      "isDirectory": true,
+      "files": 12,
+      "bytes": 84508
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\WindowsCloud.fragment.cs",
+      "relative": "BuildSupport/WindowsCloud.fragment.cs",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 9531
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\WindowsLoopback.fragment.cs",
+      "relative": "BuildSupport/WindowsLoopback.fragment.cs",
+      "reason": "Rebuildable helper binary, old log or one-time migration helper",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 5322
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\__pycache__",
+      "relative": "BuildSupport/__pycache__",
+      "reason": "Completed generated test fixture, cache or superseded source snapshot",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 1846
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\project",
+      "relative": "Tools/fa/project",
+      "reason": "Generated Android staging; recreated from Source/android",
+      "isDirectory": true,
+      "files": 404,
+      "bytes": 17922628
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933368386930000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933368386930000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933371129290000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933371129290000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933384310140000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933384310140000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933400947030000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933400947030000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933419979430000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933419979430000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933421793020000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933421793020000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933423566910000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933423566910000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933433008540000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933433008540000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933564163700000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933564163700000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933565450060000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933565450060000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933573392720000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933573392720000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\conscrypt_openjdk_jni-windows-x86_6417933575410210000.dll",
+      "relative": "Tools/fa/tmp/conscrypt_openjdk_jni-windows-x86_6417933575410210000.dll",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2744832
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\jna-93622906",
+      "relative": "Tools/fa/tmp/jna-93622906",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 2,
+      "bytes": 246784
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform10459845714486884232dir",
+      "relative": "Tools/fa/tmp/native-platform10459845714486884232dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform10908098999343319560dir",
+      "relative": "Tools/fa/tmp/native-platform10908098999343319560dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform11654189041674423331dir",
+      "relative": "Tools/fa/tmp/native-platform11654189041674423331dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform11659760955512035005dir",
+      "relative": "Tools/fa/tmp/native-platform11659760955512035005dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform13731510770117170095dir",
+      "relative": "Tools/fa/tmp/native-platform13731510770117170095dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform14099454854652391277dir",
+      "relative": "Tools/fa/tmp/native-platform14099454854652391277dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform3615627518569768729dir",
+      "relative": "Tools/fa/tmp/native-platform3615627518569768729dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform4674884821107922624dir",
+      "relative": "Tools/fa/tmp/native-platform4674884821107922624dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform5245927409838147591dir",
+      "relative": "Tools/fa/tmp/native-platform5245927409838147591dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform5655976768378260683dir",
+      "relative": "Tools/fa/tmp/native-platform5655976768378260683dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform5741919221344348398dir",
+      "relative": "Tools/fa/tmp/native-platform5741919221344348398dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\native-platform9158067902740702107dir",
+      "relative": "Tools/fa/tmp/native-platform9158067902740702107dir",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 1,
+      "bytes": 441856
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\tmp\\robolectric-nativeruntime13484321536583262120",
+      "relative": "Tools/fa/tmp/robolectric-nativeruntime13484321536583262120",
+      "reason": "Temporary extracted Android build/test runtime",
+      "isDirectory": true,
+      "files": 233,
+      "bytes": 207274920
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\test_backend_recovery.mjs",
+      "relative": "BuildSupport/test_backend_recovery.mjs",
+      "reason": "Obsolete one-time fixture check or duplicate preview",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3256
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\test_windows_repair.mjs",
+      "relative": "BuildSupport/test_windows_repair.mjs",
+      "reason": "Obsolete one-time fixture check or duplicate preview",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 3901
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\CloudVoiceCheck.cs",
+      "relative": "BuildSupport/CloudVoiceCheck.cs",
+      "reason": "Obsolete one-time fixture check or duplicate preview",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 2680
+    },
+    {
+      "path": "D:\\FlowType-Project\\BuildSupport\\FlowType-Windows-Minimum.png",
+      "relative": "BuildSupport/FlowType-Windows-Minimum.png",
+      "reason": "Obsolete one-time fixture check or duplicate preview",
+      "isDirectory": false,
+      "files": 1,
+      "bytes": 37604
+    }
+  ],
+  "protected": [
+    {
+      "path": "D:\\FlowType-Project\\Source\\.dockerignore",
+      "sha256": "c62780960f1d5137cf206cffa357c93d69e9e793f9a8035f398559c5fa893257"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\.gitignore",
+      "sha256": "ccca1351935cb367ad352fb1fdc565ed037afcd55efc81f8844b5c9053507db2"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\Create-Session.cmd",
+      "sha256": "3eced543e1a6e181087a73bfca36069f67663c2529f28e14d2115dd36b08ed30"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\README.md",
+      "sha256": "7230b33c5e3cf5f0533600f273564cf19073d7bd3ec57345a80dec565246f4d6"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\Start-Backend.cmd",
+      "sha256": "84e5072d06ee1aaab47705e19168677e230f67582b4fefd3d4b748d8e3b5b290"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\build.gradle.kts",
+      "sha256": "329036499b58c82966a8dabcbc172c4e2804bbb96b775fb656770e6555da3084"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\FlowType-Android.apk",
+      "sha256": "30a0a9aa3d29e027b2f6d6b9de28887421a07cc86546b723ba5aaf338f982852"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\FlowType-Android.apk.sha256",
+      "sha256": "57e361bdae9d02fadf1b139156e02b8ed8380346f1bbb2a72fa37ef3e111eb7f"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\gradle.properties",
+      "sha256": "345f2906ac42415cb9b1ce2bd94b9396cb6c805bc72a0f10787fbad303a9bd4b"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\settings.gradle.kts",
+      "sha256": "cf9391c344968be7048d98d7fc128984153e3be7f3cb6a22736f76fbae25ffe1"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\build.gradle.kts",
+      "sha256": "e2b6a910b6c5cba8400a5e531ea1c8d76d087cc7bd8d2f20ea6c0a86abc0af68"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\AndroidManifest.xml",
+      "sha256": "178b12a7f6498ce9b95b7c42cc0a9dff5fbe95cebe002ca43cebfb7d3739c256"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\AccessSetupActivity.kt",
+      "sha256": "3e379c4b2aea50db16fd293571bab50de28250fc0ddb98ca317636be552a0efb"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\AccessSetupPolicy.kt",
+      "sha256": "494f20397b50f02061e2f488c6200778b879f2ad71e6d6426043528698ef50d7"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\CaptureActivity.kt",
+      "sha256": "beb7eebdeca5d7de54bb48acda396a4c0e0e380beaecd7b7a994c6768d8ceb56"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\CompactOverlayUi.kt",
+      "sha256": "f50ec26556600d4678e503d79caf2732ce2caf0279b86b120fb84271dff1039d"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\DictationClient.kt",
+      "sha256": "c71bcab6570d53be3c175cf27fa098ad4168b6c99c153500e97a2ccc6c3f1b4d"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\DirectOpenAiClient.kt",
+      "sha256": "2b63eaa81e00e6e5100efa0d28d8b2f301a0bd34557f623fe1e69fb17dd630b7"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\FloatingPanelHost.kt",
+      "sha256": "0627f0fbd16f1a6ff4c8fd6f7ab622607d8df35f707a4a55ec3bb4eee9f684d4"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\FloatingPlacement.kt",
+      "sha256": "4c964829852fe96ced71ea6e3f8c4e9c76fe43bd8b0378ea468ef5708aadf339"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\GoogleSignInActivity.kt",
+      "sha256": "13efc6ae0a80819568d02e4cd55b9923319b5ada6ec677619f653fb94d42da7d"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\GoogleSignInFlow.kt",
+      "sha256": "957efad698f3f2a042fbc20a978e5e32f3886e5c35370468659530cfbe5689a4"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\IconIdleState.kt",
+      "sha256": "865c0ac09530548e0f69a39da13539c59652b689be7e50ead8b5c523aacf8941"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\MainActivity.kt",
+      "sha256": "3003aa92f95c06a905d25c284ccaece1ac1f70a1b22e56b0ec87edef5c58006f"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\SageUi.kt",
+      "sha256": "8fe4af554d9157c4bd7c6fdd20278510be0fcec17c67282c5fb8e4999384d5d7"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\Settings.kt",
+      "sha256": "ae15e384ef87e8c6e31910b067284a9e522b4ded0e7c27f3adc093c166b43860"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\ShakeGate.kt",
+      "sha256": "e840e98eeabbc196e4ded7178b46395ea26d9522d42f5aada5a5fd6757c86ba2"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\ShakeOverlayService.kt",
+      "sha256": "4ff7a043a4a1bc6047d6bbdd3e546b681031ff1d3639220e46a3b798fc7c1ae9"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\SupabaseVoiceClient.kt",
+      "sha256": "f52d52618c124cf8a5d260e0e2e7c349f75753b107558e4945900fbe20e6783c"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\VoiceImeService.kt",
+      "sha256": "d156389e6f3711f72b2afe4df4a05c1ff4aa4c98d3c09c53fe15926dd778de00"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\VoicePreviewActivity.kt",
+      "sha256": "f0fcd6262e126c06608a7e16c9d1aad1d6c4a70dbe148dd01669043c9f7b938e"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\java\\com\\flowtype\\app\\VoiceUi.kt",
+      "sha256": "c813f5684238bc10da40a59e9ccafd9ae748747a8ad74afc005cf1a152913be1"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\res\\drawable\\ic_flowtype.xml",
+      "sha256": "cff49eb38d494df52b3a3ceba57095045e6307d5a2919db4b9f470d5178fb792"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\res\\drawable-nodpi\\flowtype_brand.png",
+      "sha256": "42a33f811d0eb87c8e264d7fcf0cfa1cd442ec0a316d0af8fc6df0f46e92feea"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\res\\values\\strings.xml",
+      "sha256": "523a001c6a9b6741a7a57b6e392c069b3863028a14b7ece46369107893d5b8a2"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\res\\values\\styles.xml",
+      "sha256": "8ee89887c06bf5582c0b3e50dd1c96e1b5fb6461a13ed39daa5953440921a343"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\main\\res\\xml\\method.xml",
+      "sha256": "7f8f1520642cba48aa91a70577fe4e14ae35e3ee2f6a488c5d2c74083c028f0b"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\AccessSetupActivityTest.kt",
+      "sha256": "88b029f23962ec663fe2fb8fdbb5d0cd68bfd0b1f934797a1392d4aefb5b3c1f"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\AccessSetupPolicyTest.kt",
+      "sha256": "076cc9e86c82130aab82d5882fceffdb7076c817ad0e0b6c1d4667e4840358a4"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\DirectOpenAiClientTest.kt",
+      "sha256": "c376c184f1d12c94e9e5f0fcabaf574cdce0016ec9553130188d0f0d667d1d6f"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\FloatingPlacementTest.kt",
+      "sha256": "6b6e69c9faeeaa51aa35a824b8f5831fd812026e57dba74e71acc76b6dfb8298"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\GoogleSignInFlowTest.kt",
+      "sha256": "b495dc080c4eb467cd97e78c874338f75f583c02204a56674d8f7cdeb4be2d0a"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\IconIdleServiceTest.kt",
+      "sha256": "42b6d59ae6f4c61900e6063f565038c0c72fa1e4b4ed35da717bc33e656c2cb9"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\IconIdleStateTest.kt",
+      "sha256": "6708bed1b91e1f44d906938f17eb82a5c5ab236d1050703cd8b0a11fe10caa10"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\ShakeGateTest.kt",
+      "sha256": "c036c60809052ff38b28ee6abfc7f33d21d62d10f0f6c12d7c26fe5cf00b56cb"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\SupabaseVoiceClientTest.kt",
+      "sha256": "1ec26d66708d1d77a439ca8f4894fcff85704711d75b49d7ec0b99de35e0d0c4"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\android\\app\\src\\test\\java\\com\\flowtype\\app\\VoiceUiTest.kt",
+      "sha256": "d9f8c8a82a1aff07bcd1e8ef6ab1d0b1a4aab922f1e7d541ff1c73d29b64a17f"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\assets\\flowtype-brand-original.png",
+      "sha256": "b5a58681d7d89d330bae0acfd992bfafae90b7c25788c79028f9c3489f8d94f8"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\assets\\flowtype-brand.png",
+      "sha256": "42a33f811d0eb87c8e264d7fcf0cfa1cd442ec0a316d0af8fc6df0f46e92feea"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\assets\\flowtype-voice-mark.svg",
+      "sha256": "66de0f4a5af94ffa6742cea31b1d8fa2034000808b1eb529778d2755de345a26"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\assets\\README.md",
+      "sha256": "defdbc1234357a474ae4db55d71ac30bf7b2992fc7b984520336fe8363f714a3"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\.env.example",
+      "sha256": "ac03c20cc56d4c7eecbd8afdd9ad1449321979b948f68fe1028d4f97d7743aa9"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\package.json",
+      "sha256": "7d53bfc7734be3a917c06bbcc37461033fae4f6df69512f4b82f883a7b7f561d"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\public\\app.js",
+      "sha256": "68601a46bfb0b92c74719693a2e1ef738bc54de64290e9396116ae907894f907"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\public\\index.html",
+      "sha256": "ebc19b54850e4bbb76e026b488d141bfb5209d5724a5a4cb8100500273791f47"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\public\\style.css",
+      "sha256": "0d46654cfe265d5880af7c985e1a59b1d55b49be076163e17e39c56371846eb0"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\scripts\\setup.mjs",
+      "sha256": "29e859fde87ed98a74415fcca9f262be2a8a57836bb0aa07da856c90a7b177ee"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\scripts\\token.mjs",
+      "sha256": "0ea1db0ac38f1a2c1824fe74f0622b16aed9732133174762f53857501ba4dfc9"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\src\\auth.mjs",
+      "sha256": "a2a417d5e9b48134d0148c894154758f8e061358d4872cdc6c1167436c0a467d"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\src\\main.mjs",
+      "sha256": "9ece2cc8bc129c34dd5f618e7b7d70371bde2377cd636e8d143b4af254fe31a1"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\src\\provider.mjs",
+      "sha256": "1c9801883a3399532a77ca496de3a5477efc87e908ba1d1b77ffb656f9459998"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\src\\server.mjs",
+      "sha256": "7c9864e16628aaa4bad05ee9f473947b6749dedabfd9f6829d63f4a0b678bb1e"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\test\\harness.mjs",
+      "sha256": "e407bebb68aa3d18b58ba622295aef288620887f891fc0c54e9c208422921c76"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\backend\\test\\server.test.mjs",
+      "sha256": "e1720b361beebceb4a3d86c837844c3e413b04ccc41495301590dbc4ccc17223"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\deploy\\Caddyfile",
+      "sha256": "e484e443b5c1fd28e7294d1e344c59ba95a8b943de443c9ac76ab01853de6167"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\deploy\\Dockerfile",
+      "sha256": "fbcd6800cddf33c17d12ea79fbc85e7a8a83492279ac9b1f3e27d6cef4458934"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\deploy\\README.md",
+      "sha256": "76d682e2d049e8ea03046abedfe8b86669967248f486d704deae740a641467bd"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ANDROID-APK.md",
+      "sha256": "16a20ce6d9cacd40f9a613d94e9d113cc611355ce89f9db77c8449b962d05828"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ANDROID-COMPACT-GLOSS.md",
+      "sha256": "4c2d9aa971fef757366d04744e56a3dcc4132317503da21a5fbe47d1a8f29717"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ANDROID-COMPACT.md",
+      "sha256": "e3c9fd69e27b25083a20860aa5bb1584c4a6dd043e5921fe6c75cfd899d5f103"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ANDROID-MINI.md",
+      "sha256": "b6ee4a090fae3fa312143586a3b56833b2559418b7336efa6392448bdcf41bf2"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ANDROID-PERMISSIONS.md",
+      "sha256": "16a20ce6d9cacd40f9a613d94e9d113cc611355ce89f9db77c8449b962d05828"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ANDROID-SHAKE-RECOVERY.md",
+      "sha256": "9b621607fd6503ad9e0c54986aefe48b55f16043421c5c071c9c1d48e8d85f7a"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ANDROID-SHAKE-SUPABASE.md",
+      "sha256": "16a20ce6d9cacd40f9a613d94e9d113cc611355ce89f9db77c8449b962d05828"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ANDROID-SMOOTH-ICON.md",
+      "sha256": "aa4660331d0993251d0315a481d7ac1c153635ef411c765baaae60404c5472dd"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ANDROID-STANDALONE.md",
+      "sha256": "03527992f068a894df71a18c40c424827f06bfeec48ae588169b0aefbdae4ad9"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\API.md",
+      "sha256": "c47892d0ce471bc50703a1c2ece5e2d1809c356284c08d6f6309d35df28d9276"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ARCHITECTURE.md",
+      "sha256": "c06bf08e2a0b45605972150258a3b5ab79c14d15f733c0cf837d0a931f95f3e5"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\AUTO-SESSION.md",
+      "sha256": "9e316817f5c319a3fb2067de919f27a46de8e31e06e59e5f78c4457190d8cb67"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\DESIGN-ASSETS.md",
+      "sha256": "d7497a0c5d7da803699b73868137be954c0b2387a9150d5a7588cd6be5b17f5e"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\ENGLISH-QUALITY.md",
+      "sha256": "ed01ae6662c8eb0431c51afe268f0368e2c94e63d73ffed85aaee86d0f7d3c39"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\FLOATING-WINDOWS.md",
+      "sha256": "532fa27626ca799732943857d0e7fce55e9b2b01f2385160903355f51dbf5c5b"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\GOOGLE-SIGN-IN.md",
+      "sha256": "39f73e794588fcb09114c8ffccdc66e6a3083b660890543b862b76d7d6644f12"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\LANGUAGE-HINTS.md",
+      "sha256": "fb40d7527b1608957d8dc75f63cb3912376e0ee944df8007b26c8523ec09af81"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\MODEL-CHOICE.md",
+      "sha256": "39855cfe9e43dddb3f7db00a602b8e7c60171a959a1b5328d4195d36df231bdc"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\PREMIUM-ICON.md",
+      "sha256": "95aa07bb16198f92a978e3f9b576380fb5669fa58d21300510dd72e69b00633b"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\PRIVACY-SECURITY.md",
+      "sha256": "74577dd9af8f788f179fda3821716ad24c7889a33ac3ce36488f6db017f7879a"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\REWRITE-SPEED.md",
+      "sha256": "6f3d658ea135e9c4287ec81b50199701f7b6a73019c2f59ebbbfa0f372cac599"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\SAGE-MIST.md",
+      "sha256": "169911b3cd7436f7fc4f354a06be6ba8cfb039b837dc275de75323170a588091"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\SOURCES.md",
+      "sha256": "eba0617e68a9ff1ac88b36476de2e9a2772491aaa5f761341cbf17b8992e452c"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\STREAMING-PREVIEW.md",
+      "sha256": "cd58c93dd8f808732bb3fffe128cd2384b3632ad3550b31c2f78c2fa0fec04ab"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\VALIDATION.md",
+      "sha256": "c3ab4f1b6297f9dd329b149745cf68aa8635e3007190bbf9f47620b2ce40464d"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\WINDOWS-CLOUD.md",
+      "sha256": "d7a007187f50c7d1cacd851cbe138341ef24c71ab14322f2eab73a0c32f80635"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\WINDOWS-ERROR-FIX.md",
+      "sha256": "1228ee8267ed9f253f93dd19b0571e6568979442af2f48f0d4281a1311203537"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\docs\\WINDOWS-UI.md",
+      "sha256": "8075e15fc8fb6cae6795711c414712d253af17a46919f78ad7aa8b98b7ca45f6"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\supabase\\config.toml",
+      "sha256": "4e0184a91986752d853137158285d72268c5c655926b13d4f4977fb0d0dd9821"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\supabase\\README.md",
+      "sha256": "9c9e098e8e1cdd3d4943952b0b691a6a7e9c1f39531f143b1432eade4f18f049"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\supabase\\functions\\.env.example",
+      "sha256": "de6794d74c7d05620b1d1bbd8562c6a4bfea3398f3834a166f3ed3776d5f5364"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\supabase\\functions\\flowtype\\handler.mjs",
+      "sha256": "c0316d18ce99f2116d97b895b38f44496a2d8de214072ba402e5d6bed7bd267d"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\supabase\\functions\\flowtype\\index.ts",
+      "sha256": "0e53e831625fdfb35aeabc6499a6d3bb948afb78aeed3c1bf4393ee47050bb54"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\supabase\\functions\\flowtype\\provider.mjs",
+      "sha256": "0a9ad690eeb42b3340f53531306e83aa11e5c87764806c61f2ebfd40e461c20e"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\supabase\\migrations\\202610290001_flowtype_usage.sql",
+      "sha256": "f77d45b818f1dd62c97522278098e4b69d0e5a0eadd4b1435c5b5ea76488cda0"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\supabase\\test\\handler.test.mjs",
+      "sha256": "8f0faf3715ec065454af7e39aaf15085f7667ca1cf1c698f564c9729b48f5e4f"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\supabase\\test\\provider.test.mjs",
+      "sha256": "e4007ce28d7c07808eae91a859dd41dce2476136718c38f4d519444abef343f8"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\App.config",
+      "sha256": "ee170164d41f846bb3308155f780aa9ccb0119f8e16ce64421f5b63b1092139a"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\app.manifest",
+      "sha256": "9a5e6532e3e2f00b7c3cbf562e0b2d1aec879a97347c60f8107b5db723c05e6e"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\Build-Floating-Setup.mjs",
+      "sha256": "401b076e6982a858460788663f6d56931b21e411a2128bf4fc6c67ce226ccf15"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\Build.cmd",
+      "sha256": "c49be2bf467aa1aac5d2cc299205b94dbe3de72b89c4b2c370b2817b7acbf64c"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\CoreTests.cs",
+      "sha256": "3dd6d78a7d6b24ab3c211cf44d8c751d169a355fe9ece486e53a4e21e4bc8fba"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\FloatingSetup.cs",
+      "sha256": "558696a95cfab7f3d43c69e5f4ef485eb940862daa3e0c86ad968192426b5efd"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\FlowType-brand.png",
+      "sha256": "42a33f811d0eb87c8e264d7fcf0cfa1cd442ec0a316d0af8fc6df0f46e92feea"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\FlowType.cs",
+      "sha256": "6490631a1e97cca784a1cc2ee6647a23a2f5fbfe00b0692e44b4e854def28dd8"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\FlowType.csproj",
+      "sha256": "b44d55212bfc9d7786bfaf2a998df7375aca31cd3461dcb11f6e15ccd3ba260e"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\FlowType.exe",
+      "sha256": "e2e466390d15b0b7916f50cf0b4c6df1aadb662e28ce385813af4a902a7cbe28"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\FlowType.exe.config",
+      "sha256": "ee170164d41f846bb3308155f780aa9ccb0119f8e16ce64421f5b63b1092139a"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\FlowType.exe.config.sha256",
+      "sha256": "06b7e456d7fcf082b2141cfb256366e4002080550f578b1a8d24a2a8324ced4f"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\FlowType.exe.sha256",
+      "sha256": "631da85479f004e501cee0df0112183adc1a74675d3930a57c2fce2cf6995776"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Source\\windows\\FlowType.ico",
+      "sha256": "c23e6c450503e8e1ac2c2d700133319f549b9132dafe58865c289af6d34e40e2"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\debug.keystore",
+      "sha256": "afba53b59e8c619d19e0cc35205e5546e4b75c7d28d6f389aa15d303526949c2"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\debug.keystore.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_029f9a26-sys-img2-4_xml",
+      "sha256": "0c1eb77dd4e23a13a970c1243e4fb3cc18dcb807fcabf6c7fd6331ee4b245721"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_02d73479-sys-img2-4_xml",
+      "sha256": "ccc3b97229e653f8effb989a8c949da972b662b0db8c447d57a28c81ae8f397e"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_2193743a-addon2-3_xml",
+      "sha256": "900909f7894b553a9307dc19b922892ba3c4206c6ddf6c460ae160e8477838cc"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_3bb7c63e-sys-img2-4_xml",
+      "sha256": "aa8657482646dc063698d6e0229e4efe93fa3c6f67d8f0ace28440c1e91fdcb5"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_485070ac-sys-img2-4_xml",
+      "sha256": "4ef313924138ac8814126e250c0f63f3b470dab24cb37ab28686200c67512615"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_53ed092d-addon2-3_xml",
+      "sha256": "344807de091dc13b6cb3eb31719d0582748355baf7f22b57114bcb4f11496767"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_678e6ea3-sys-img2-4_xml",
+      "sha256": "358b6bb292bdf47558d845c9be3fcb4fc16dde8ebac697f654b6dce0bd2b3119"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_6dd634b6-sys-img2-4_xml",
+      "sha256": "14f773469f74a3e3cde8945d8dbfc936845d704eaa234942896378ae102b8a62"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_706db414-sys-img2-4_xml",
+      "sha256": "4b078d185276cc0152d5115463f493ee460bbb0621d58820ecdffa9345b61500"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_72847604-sys-img2-4_xml",
+      "sha256": "3dcfa09ffd6f970ab344815e2d88020b31679fbfbcddb19bafa1821a5e16df08"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_7577a689-sys-img2-4_xml",
+      "sha256": "fa90994e51413a0eeca32e5e3ddcda1fe31b6213cd0281fe372de0f467835786"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_8f4284d5-sys-img2-4_xml",
+      "sha256": "33ba0c69a3bf5396d1ed88583f0521c5ea934f684b190b1f967b4701dd01607f"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_a37be9bd-sys-img2-4_xml",
+      "sha256": "051805fbbfeaa6f88924081db6c081fa97cef1cd19219d99d6e417c1c17b1343"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_b743781d-repository2-2_xml",
+      "sha256": "59cf5e2ec05c177071bc00ef00597f5d6c2154ae1c9b4c7772cbff5f6667cf7c"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_b7518f9e-repository2-3_xml",
+      "sha256": "b4dc4cffc08f132bbdebf3128298f35efa5717ea5ed304c30f715455496a1cae"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_bdaee495-sys-img2-4_xml",
+      "sha256": "df7f53670378cece44eccad489a0df7c801281557564c1a158aab01b2579ca2c"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_c45a1453-sys-img2-4_xml",
+      "sha256": "3920e7ec533e7f5c0882931f3a65a7cbbdfc1b8c0df214a3e7eb7437b39fe2a0"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_d1e71dd8-sys-img2-4_xml",
+      "sha256": "7b9f32f9824962d6331e8761b7865d5239db8c0b8bda677a50d1965e7ac79b85"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_d2c7e9a3-addons_list-6_xml",
+      "sha256": "b7f8b998705d85cbb0009abd173f7aaff20db818f86f3fe6483f7a7f38b243ab"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_da4252ec-sys-img2-4_xml",
+      "sha256": "c89c15bbd82a60ff6ea9a4ed0eaf9d9bf33431ac1f2bd6fac6c0ddffd543ca24"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkbin-1_df1ec398-sys-img2-4_xml",
+      "sha256": "a78530344d1cd3d07a89161602a042ab085430c513c09eed7229c05886ed975b"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_029f9a26-sys-img2-4_xml",
+      "sha256": "2f17603c84ae4f7321632ce8ead03cdd4c13e779bc2a44fb0d2e17356e4442d0"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_02d73479-sys-img2-4_xml",
+      "sha256": "35a6635f47707c8e14b6090a74dab46a965ec578fd460bc5ddfcb0b17681b4de"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_2193743a-addon2-3_xml",
+      "sha256": "ab8087548349fd10b2bf9f94c8f804a3919c40ebe8d69e14d88e5d3c703d01db"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_3bb7c63e-sys-img2-4_xml",
+      "sha256": "759acc4f44874edc51ba3ef2bbdf0d3fb22b6f402fbb53e496b16bbba056e1a3"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_485070ac-sys-img2-4_xml",
+      "sha256": "e67da34949313337afdfc55b20bdbb1052a7a8d248497cb4165a335155c5f40b"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_53ed092d-addon2-3_xml",
+      "sha256": "ba0c93771494bea17b259587c49e479ec35431f9380ec4c4a82b7956762bdc75"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_678e6ea3-sys-img2-4_xml",
+      "sha256": "b77bcbbe2a8b703e4d0611ba3ac6b317c42de637e60dde93712846e25e5f29e7"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_6dd634b6-sys-img2-4_xml",
+      "sha256": "d275131121f1e9c19e4c549e1bf57b4770dfdb1552b8ed62621e4e33d696998c"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_706db414-sys-img2-4_xml",
+      "sha256": "0124e8a8fb64540e9cbcbedf71b13497063696c2a7ef9ec99205975527f80645"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_72847604-sys-img2-4_xml",
+      "sha256": "ddf3cec15af392732de5a45ad7fd431f227a3bf7d93e5f30850f61b8832b10f8"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_7577a689-sys-img2-4_xml",
+      "sha256": "262aafdea5985ba8a10d1b07b40574b1c942b6ff444004fa87703cc084bd0311"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_8f4284d5-sys-img2-4_xml",
+      "sha256": "ee5c130d652a72d97642ad626c0d8e397a943b35707ddae3849548e54940013e"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_a37be9bd-sys-img2-4_xml",
+      "sha256": "6b2030fe5505b48ef7d1cb27b98eedb0887295342c0b9a1091d13a41bbe09f68"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_b743781d-repository2-2_xml",
+      "sha256": "303499cbcde7eaf5ad250dd5853973aab39cc1d794ff890594bed974376b823d"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_b7518f9e-repository2-3_xml",
+      "sha256": "2c12126df5abed70552578b612b7e6261446e9b0b305a989930958846c4dee5a"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_bdaee495-sys-img2-4_xml",
+      "sha256": "773348eee1116dd580286675cb5085b5b1367c42f12797d7e836f4389174ad34"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_c45a1453-sys-img2-4_xml",
+      "sha256": "a4b168f466d7daf645090e5eea021c3628c389bf3bd526914f0d0de1e81dede1"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_d1e71dd8-sys-img2-4_xml",
+      "sha256": "2f5c6aa12bb77becba3843b4d6b2a77021f5fce49999d2d1f68e0676487e5554"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_d2c7e9a3-addons_list-6_xml",
+      "sha256": "b1ffca9bd99fb1a3956e3826adc31ad4e6d0fffbbd75634bc7e059a2caf813b9"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_da4252ec-sys-img2-4_xml",
+      "sha256": "3e48c21f4788df17d3bbc94c88ec89bbf6de4aa188a7683a01fcf689e695ae0d"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Tools\\fa\\android-user\\cache\\sdkinf-1_df1ec398-sys-img2-4_xml",
+      "sha256": "cc3e4b3018f8313103613446fc58b6e940672337ac80e0252ae6c9051c8526e9"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-0.3.11.apk",
+      "sha256": "30a0a9aa3d29e027b2f6d6b9de28887421a07cc86546b723ba5aaf338f982852"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-0.3.11.apk.sha256",
+      "sha256": "f1925d7e5cf67cafeeeac54e812f5f4a0647e296ee03834053c8854f108db806"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Smooth-Icon-Preview.png",
+      "sha256": "e8e8e9bae047d25f5cb16abfe2cb5afb3690fe40ff154a6ec52f98ec8599e22c"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Smooth-Icon-Setup.md",
+      "sha256": "aa4660331d0993251d0315a481d7ac1c153635ef411c765baaae60404c5472dd"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Android-Smooth-Mic.png",
+      "sha256": "0d6020f6d2bea17fe098dfaba665b3faa9a9e683e0e5d35ee68f0d2a4d4eb869"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Cloud-Setup.exe",
+      "sha256": "95788518cb5f480f2562d775047a8ebf5eeeea4eb56b25e6f38483c1c16df808"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Cloud-Setup.exe.sha256",
+      "sha256": "bf6cb473d26bf05ab706ef48a6386cf30d43d8b5abedbffc1b1ba29bd287ec33"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Android-MVP.zip",
+      "sha256": "62bf98cdaa77acf233e6a64b14113d0b7bd1d94437b13f6570fe622f10dc9846"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Cloud-Dark.png",
+      "sha256": "3604aef58fd8a8558270975cb004530850f9b0fbc21d1d4c8ac97cfb81bcfcb7"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Cloud-Light.png",
+      "sha256": "815b0091b728773b5dffa70634a5279e4c767998974992d3c8447653b17cd52a"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Cloud-Minimum.png",
+      "sha256": "1efb147548d9e50c0cd5ad95b383b72d67f30beee2ccf3949dbfd05c1a4c470a"
+    },
+    {
+      "path": "D:\\FlowType-Project\\Releases\\FlowType-Windows-Cloud-Setup.md",
+      "sha256": "d7a007187f50c7d1cacd851cbe138341ef24c71ab14322f2eab73a0c32f80635"
+    }
+  ],
+  "totalFiles": 874,
+  "totalBytes": 274929314.0
+}

@@ -1,0 +1,4 @@
+project_id = "flowtype"
+[functions.flowtype]
+# Auth is validated by the function against Supabase Auth, including asymmetric JWTs.
+verify_jwt = false

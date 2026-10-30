@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net48</TargetFramework><UseWindowsForms>true</UseWindowsForms><LangVersion>5</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><StartupObject>FlowType.Entry</StartupObject><ApplicationManifest>app.manifest</ApplicationManifest><ApplicationIcon>FlowType.ico</ApplicationIcon></PropertyGroup>
+  <ItemGroup><Compile Include="FlowType.cs"/><Reference Include="System.Net.Http"/><Reference Include="System.Runtime.Serialization"/><Reference Include="System.Security"/><Reference Include="WindowsBase"/><Reference Include="UIAutomationClient"/><Reference Include="UIAutomationTypes"/></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="FlowType-brand.png"><LogicalName>FlowTypeBrand</LogicalName></EmbeddedResource></ItemGroup>
+</Project>
