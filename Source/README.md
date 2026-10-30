@@ -1,4 +1,12 @@
-# FlowType — Windows + Android voice typing MVP
+# PESUDA.AI — Windows + Android voice typing
+
+**Nee Pesu. Naan Ezhuthuren.**
+
+PESUDA.AI keeps the existing sage green theme and voice workflows. Current brand
+assets live in `assets/pesuda/`. See `../Reports/PESUDA-Branding-Report.md` for
+the private Git baseline, changed files, build results and remaining device checks.
+The technical identifiers and historical setup notes below retain their existing
+names for compatibility. Start with `../START-HERE.txt` for current build locations.
 
 Speak in any language → transcribe → translate into grammatical English → review → insert into another app.
 

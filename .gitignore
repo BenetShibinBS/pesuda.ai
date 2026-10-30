@@ -12,6 +12,7 @@
 *.msixbundle
 *.zip
 *.sha256
+/BuildSupport/FloatingSetup.generated.cs
 
 # Build outputs and dependency caches.
 **/bin/

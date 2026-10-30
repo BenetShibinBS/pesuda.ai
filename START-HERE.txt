@@ -1,4 +1,19 @@
-FlowType — current project
+PESUDA.AI — current project
+
+Nee Pesu. Naan Ezhuthuren.
+
+Branding report: Reports\PESUDA-Branding-Report.md
+Current Windows app: Source\windows\FlowType.exe
+Current Android APK: Releases\PESUDA.AI-Android.apk
+Private repository: https://github.com/BenetShibinBS/pesuda.ai
+Feature branch: feature/pesuda-branding
+The existing sage green theme is preserved.
+
+The Windows executable and package identifiers keep their existing technical
+names so stored settings, sign-in callbacks and the installer remain compatible.
+Close the already running installed app before launching this rebuilt executable.
+
+Earlier release locations and project notes:
 
 Report: Reports\FlowType-Completed-Work-Report.md
 Android: Releases\FlowType-Android-0.3.11.apk

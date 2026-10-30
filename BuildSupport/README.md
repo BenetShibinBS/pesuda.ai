@@ -1,4 +1,12 @@
-# FlowType build support
+# PESUDA.AI build support
+
+PESUDA.AI uses the existing sage theme and platform identifiers. Generate brand
+assets with `python BuildSupport/build_brand_assets.py` (Pillow). Run the Windows
+build, retained checks and screenshot renderers with
+`powershell -File BuildSupport/verify_pesuda_windows.ps1`.
+The script uses fixture accounts and launches native preview windows without
+recording, provider calls or cross-app insertion. See the current branding report
+in `Reports/PESUDA-Branding-Report.md` for exact validation and remaining tests.
 
 Current application source and test suites live in `Source`. Retained files here are reusable build/diagnostic source and final verification records. Compiled helper executables and historical migration fixtures were removed.
 
