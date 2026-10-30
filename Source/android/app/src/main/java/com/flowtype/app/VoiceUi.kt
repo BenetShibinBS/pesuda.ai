@@ -80,8 +80,8 @@ class VoiceResultCard(context:Context,close:()->Unit,edit:()->Unit,copy:()->Unit
     private val editButton=compactVoiceButton(context,"Edit",false,edit)
     private val copyButton=compactVoiceButton(context,"Copy",true,copy)
     private val toneButton=compactVoiceButton(context,"Neutral ▾",false){}.apply{textSize=11f;contentDescription="Choose writing tone"}
-    private val closeButton=compactVoiceButton(context,"×",false,close).apply{setPadding(0,0,0,0);textSize=20f;contentDescription="Close FlowType result"}
-    private val title=TextView(context).apply{text="FlowType";textSize=13f;typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL);setTextColor(VoiceColors.ink);gravity=Gravity.CENTER_VERTICAL;includeFontPadding=false;maxLines=1;ellipsize=android.text.TextUtils.TruncateAt.END}
+    private val closeButton=compactVoiceButton(context,"×",false,close).apply{setPadding(0,0,0,0);textSize=20f;contentDescription="Close PESUDA.AI result"}
+    private val title=TextView(context).apply{text=pesudaWordmark();textSize=13f;typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL);setTextColor(VoiceColors.ink);gravity=Gravity.CENTER_VERTICAL;includeFontPadding=false;maxLines=1;ellipsize=android.text.TextUtils.TruncateAt.END}
     private val header=CompactResultHeader(context,title,toneButton,closeButton)
     private val scroll=CappedResultScroll(context).apply{addView(text)}
     private val actions=LinearLayout(context).apply{gravity=Gravity.CENTER_VERTICAL;setPadding(context.dip(6),context.dip(2),context.dip(6),context.dip(2))}

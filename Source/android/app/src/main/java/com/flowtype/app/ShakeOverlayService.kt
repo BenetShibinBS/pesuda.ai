@@ -58,7 +58,7 @@ class ShakeOverlayService:Service(),SensorEventListener{
         if(intent?.action==STOP){saveEnabled(false);foreground=false;visibility.stop();stopSensor();hideBubble();CaptureActivity.stopActive();stopSelf();return START_NOT_STICKY}
         // A system restart may restore an explicitly enabled monitor, never a disabled one.
         if(intent==null&&!savedEnabled()){stopSelf();return START_NOT_STICKY}
-        if(!SystemSettings.canDrawOverlays(this)){saveEnabled(false);Toast.makeText(this,"Allow FlowType to display over other apps first.",Toast.LENGTH_LONG).show();stopSelf();return START_NOT_STICKY}
+        if(!SystemSettings.canDrawOverlays(this)){saveEnabled(false);Toast.makeText(this,"Allow PESUDA.AI to display over other apps first.",Toast.LENGTH_LONG).show();stopSelf();return START_NOT_STICKY}
         saveEnabled(true)
         val first=!foreground
         if(first){
@@ -67,9 +67,9 @@ class ShakeOverlayService:Service(),SensorEventListener{
             val open=PendingIntent.getActivity(this,1,Intent(this,MainActivity::class.java),PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             val stop=PendingIntent.getService(this,2,Intent(this,ShakeOverlayService::class.java).setAction(STOP),PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             val show=PendingIntent.getService(this,3,Intent(this,ShakeOverlayService::class.java).setAction(SHOW),PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-            val note=Notification.Builder(this,CHANNEL).setSmallIcon(R.drawable.ic_flowtype).setContentTitle("FlowType voice shortcut is on").setContentText("Shake to show the mic. It hides after 30 seconds idle.").setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true).setCategory(Notification.CATEGORY_SERVICE).addAction(Notification.Action.Builder(null,"Show icon",show).build()).addAction(Notification.Action.Builder(null,"Turn off",stop).build()).build()
+            val note=Notification.Builder(this,CHANNEL).setSmallIcon(R.drawable.ic_flowtype).setContentTitle("PESUDA.AI voice shortcut is on").setContentText("Shake to show the mic. It hides after 30 seconds idle.").setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true).setCategory(Notification.CATEGORY_SERVICE).addAction(Notification.Action.Builder(null,"Show icon",show).build()).addAction(Notification.Action.Builder(null,"Turn off",stop).build()).build()
             try{if(Build.VERSION.SDK_INT>=34)startForeground(41,note,ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)else startForeground(41,note);foreground=true;visibility.enable();startSensor()}
-            catch(_:Exception){Toast.makeText(this,"Open FlowType and enable the shortcut again.",Toast.LENGTH_LONG).show();stopSelf();return START_NOT_STICKY}
+            catch(_:Exception){Toast.makeText(this,"Open PESUDA.AI and enable the shortcut again.",Toast.LENGTH_LONG).show();stopSelf();return START_NOT_STICKY}
         }
         startSensor()
         if(intent!=null&&intent.action!=RESUME)showBubble()
@@ -84,7 +84,7 @@ class ShakeOverlayService:Service(),SensorEventListener{
             // No batching: deliver motion to the main handler as it occurs.
             if(sensor!=null){try{listening=sensors.registerListener(this,sensor,SensorManager.SENSOR_DELAY_GAME,0,main)}catch(_:Exception){listening=false}}
             lastSensorAt=SystemClock.elapsedRealtime();shake.reset()
-            if(!listening&&!sensorNoticeShown){sensorNoticeShown=true;Toast.makeText(this,"Shake sensing is unavailable. Use Show icon in the FlowType notification.",Toast.LENGTH_SHORT).show()}
+            if(!listening&&!sensorNoticeShown){sensorNoticeShown=true;Toast.makeText(this,"Shake sensing is unavailable. Use Show icon in the PESUDA.AI notification.",Toast.LENGTH_SHORT).show()}
         }
         scheduleSensorHealth()
     }
@@ -118,7 +118,7 @@ class ShakeOverlayService:Service(),SensorEventListener{
                 startActivity(Intent(this,CaptureActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS).putExtra(CaptureActivity.ANCHOR_X,anchor.x).putExtra(CaptureActivity.ANCHOR_Y,anchor.y).putExtra(CaptureActivity.RESTORE_ICON,true).putExtra(CAPTURE_GENERATION,generation))
                 hideBubble()
                 main.postDelayed({if(foreground&&visibility.generation==generation&&!CaptureActivity.isOpen()){visibility.captureEnded(generation);showBubble()}},1500)
-            }catch(_:Exception){visibility.captureEnded();Toast.makeText(this,"Open FlowType to start the recorder on this device.",Toast.LENGTH_LONG).show()}
+            }catch(_:Exception){visibility.captureEnded();Toast.makeText(this,"Open PESUDA.AI to start the recorder on this device.",Toast.LENGTH_LONG).show()}
         }
         view.setOnTouchListener{_,event->when(event.actionMasked){
             MotionEvent.ACTION_DOWN->{idle.touchStarted(SystemClock.elapsedRealtime());scheduleIdle();downX=event.rawX;downY=event.rawY;startX=layout.x;startY=layout.y;moved=false;true}

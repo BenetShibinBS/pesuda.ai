@@ -19,7 +19,7 @@ class DirectOpenAiClient(private val open: (URL) -> HttpURLConnection = { it.ope
     private fun active() { check(!cancelled) { "Cancelled." } }
     fun transcribe(file: File, config: DirectConfig, progress: (String, String?) -> Unit = { _, _ -> }): Dictation {
         active()
-        require(config.apiKey.isNotBlank() && config.apiKey.length <= 2048 && config.apiKey.none { it.isWhitespace() }) { "Save your OpenAI API key in FlowType first." }
+        require(config.apiKey.isNotBlank() && config.apiKey.length <= 2048 && config.apiKey.none { it.isWhitespace() }) { "Save your OpenAI API key in PESUDA.AI first." }
         require(file.length() in 16..(8L * 1024 * 1024)) { "Empty recording or recording too large." }
         progress("transcribing", null)
         val boundary = "FlowType-" + UUID.randomUUID()
@@ -44,7 +44,7 @@ class DirectOpenAiClient(private val open: (URL) -> HttpURLConnection = { it.ope
     }
     fun rewrite(text: String, config: DirectConfig, progress: (String, String?) -> Unit = { _, _ -> }): String {
         active()
-        require(config.apiKey.isNotBlank() && config.apiKey.length <= 2048 && config.apiKey.none { it.isWhitespace() }) { "Save your API key in FlowType." }
+        require(config.apiKey.isNotBlank() && config.apiKey.length <= 2048 && config.apiKey.none { it.isWhitespace() }) { "Save your API key in PESUDA.AI." }
         require(text.isNotBlank() && text.length <= 20000) { "No source text to rewrite." }
         progress("writing", null)
         val request = rewriteRequest(text, config.style).toString().toByteArray(Charsets.UTF_8)
@@ -83,7 +83,7 @@ class DirectOpenAiClient(private val open: (URL) -> HttpURLConnection = { it.ope
                 .put("input", JSONArray().put(JSONObject().put("role", "user").put("content", JSONArray().put(JSONObject().put("type", "input_text").put("text", text)))))
         }
         fun errorMessage(status: Int, code: String = ""): String = when {
-            status == 401 -> "API key rejected. Update your key in FlowType."
+            status == 401 -> "API key rejected. Update your key in PESUDA.AI."
             status == 403 || status == 404 -> "This API key cannot access the selected speech or English model. Check its model permissions."
             status == 429 && code == "insufficient_quota" -> "Your OpenAI API account needs available credits. Check API billing."
             status == 429 -> "Too many requests. Wait a moment and try again."

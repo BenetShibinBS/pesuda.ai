@@ -40,11 +40,11 @@ class AccessSetupActivity:Activity() {
         applyVoiceSystemBars(this)
         val root=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(dip(24),dip(30),dip(24),dip(24));background=SageBackdrop()}
         fun label(value:String,size:Float=15f)=TextView(this).apply{text=value;textSize=size;setTextColor(VoiceColors.ink);setPadding(0,dip(8),0,dip(8));root.addView(this)}
-        label("FLOWTYPE",14f).setTextColor(VoiceColors.accent)
+        label("PESUDA.AI",14f).setTextColor(VoiceColors.accent)
         label("A quick setup.\nThen just speak.",30f)
         label("Allow the access your voice shortcut needs. You stay in control.")
         rows=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(0,dip(12),0,dip(12))};root.addView(rows)
-        note=label("Tap Set up access. Android will ask for microphone and, where needed, notifications. Then enable FlowType on the floating-icon settings page and come back.",14f)
+        note=label("Tap Set up access. Android will ask for microphone and, where needed, notifications. Then enable PESUDA.AI on the floating-icon settings page and come back.",14f)
         primary=voiceButton(this,"Set up access",true){runtimeAttempted=false;advance(false)}
         root.addView(primary,LinearLayout.LayoutParams(-1,dip(54)).apply{setMargins(0,dip(16),0,dip(10))})
         root.addView(voiceButton(this,"Not now",false){finishSetup()},LinearLayout.LayoutParams(-1,dip(48)))
@@ -72,7 +72,7 @@ class AccessSetupActivity:Activity() {
         row("Floating icon","Show the small voice shortcut over your other apps.",access.overlay)
         if(access.notificationRequired)row("Notifications","Keep Show icon and Turn off within reach. Optional if you decline.",access.notifications)
         primary.isEnabled=!requesting&&waiting.isEmpty()
-        primary.text=if(access.allGranted)"Continue to FlowType"else if(access.microphoneBlocked)"Open app settings"else"Set up access"
+        primary.text=if(access.allGranted)"Continue to PESUDA.AI"else if(access.microphoneBlocked)"Open app settings"else"Set up access"
     }
     private fun advance(automatic:Boolean){
         if(finished||requesting||waiting.isNotEmpty())return
@@ -86,15 +86,15 @@ class AccessSetupActivity:Activity() {
                 runtimeAttempted=true;requesting=true;preferences.markAsked(permissions.toTypedArray());note.text="Choose the access you want to allow in Android's prompt.";render()
                 requestPermissions(permissions.toTypedArray(),RUNTIME)
             }
-            AccessStep.APP_SETTINGS->{note.text="Enable Microphone in FlowType's app permissions, then come back. You can also continue with Not now.";openSettings("app",Intent(SystemSettings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:$packageName")))}
-            AccessStep.OVERLAY_SETTINGS->{note.text="Select FlowType and allow Display over other apps, then return here. Android requires this separate settings step.";openSettings("overlay",Intent(SystemSettings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:$packageName")))}
+            AccessStep.APP_SETTINGS->{note.text="Enable Microphone in PESUDA.AI's app permissions, then come back. You can also continue with Not now.";openSettings("app",Intent(SystemSettings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:$packageName")))}
+            AccessStep.OVERLAY_SETTINGS->{note.text="Select PESUDA.AI and allow Display over other apps, then return here. Android requires this separate settings step.";openSettings("overlay",Intent(SystemSettings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:$packageName")))}
             AccessStep.STAY->{note.text="Microphone access is still off. Tap Set up access to retry, or choose Not now. Nothing will record without your permission.";render()}
             AccessStep.FINISH->finishSetup()
         }
     }
     private fun openSettings(kind:String,intent:Intent){
         waiting=kind;render()
-        try{startActivity(intent)}catch(_:Exception){waiting="";note.text="Could not open Android settings. Use Settings → Apps → FlowType to allow this access.";render()}
+        try{startActivity(intent)}catch(_:Exception){waiting="";note.text="Could not open Android settings. Use Settings → Apps → PESUDA.AI to allow this access.";render()}
     }
     override fun onRequestPermissionsResult(requestCode:Int,permissions:Array<out String>,grantResults:IntArray){
         super.onRequestPermissionsResult(requestCode,permissions,grantResults)

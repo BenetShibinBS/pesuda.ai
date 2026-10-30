@@ -22,6 +22,11 @@ object VoiceColors {
     val mist get()=color(Color.rgb(175,200,184),Color.rgb(73,99,84))
     val blush get()=color(Color.rgb(232,214,206),Color.rgb(89,70,63))
 }
+fun pesudaWordmark():CharSequence=android.text.SpannableString("PESUDA.AI").apply{
+    setSpan(android.text.style.TypefaceSpan("sans-serif-medium"),0,6,0)
+    setSpan(android.text.style.RelativeSizeSpan(.8f),6,9,0)
+    setSpan(android.text.style.ForegroundColorSpan(VoiceColors.accent),6,9,0)
+}
 object BrandArtwork {
     private var cached:Bitmap?=null
     fun bitmap(context:Context):Bitmap=cached?:BitmapFactory.decodeResource(context.resources,R.drawable.flowtype_brand).also{cached=it}
@@ -31,32 +36,19 @@ object BrandArtwork {
         canvas.drawBitmap(bitmap(context),null,bounds,paint);canvas.restoreToCount(state)
     }
 }
-/** Resolution-independent floating mark; avoid resampling the bitmap's baked rim. */
+/** Native vector geometry matches the scalable PESUDA.AI speech/waveform mark. */
 object FloatingMicArtwork {
     fun draw(canvas:Canvas,bounds:RectF,paint:Paint){
-        val cx=bounds.centerX();val cy=bounds.centerY();val r=minOf(bounds.width(),bounds.height())*.415f
-        if(r<=0)return
-        val unit=r/20f
-        paint.reset();paint.isAntiAlias=true;paint.isDither=true
-        // Keep the soft shadow fully inside the transparent overlay window.
-        paint.shader=RadialGradient(cx,cy+unit,r*1.10f,intArrayOf(Color.argb(40,8,25,17),Color.TRANSPARENT),floatArrayOf(.88f,1f),Shader.TileMode.CLAMP)
-        canvas.drawCircle(cx,cy+unit,r*1.10f,paint)
-        paint.shader=LinearGradient(cx-r*.6f,cy-r,cx+r*.5f,cy+r,intArrayOf(Color.rgb(111,151,131),Color.rgb(53,94,72),Color.rgb(19,46,33)),floatArrayOf(0f,.48f,1f),Shader.TileMode.CLAMP)
-        canvas.drawCircle(cx,cy,r,paint)
-        paint.shader=RadialGradient(cx-r*.48f,cy-r*.66f,r*1.45f,intArrayOf(Color.argb(42,238,255,245),Color.TRANSPARENT),null,Shader.TileMode.CLAMP)
-        canvas.drawCircle(cx,cy,r,paint)
-        paint.shader=null;paint.style=Paint.Style.STROKE;paint.strokeWidth=(r*.018f).coerceAtLeast(.6f)
-        paint.color=Color.argb(95,199,225,207)
-        canvas.drawCircle(cx,cy,r-paint.strokeWidth/2,paint)
-        paint.strokeWidth=.65f*unit;paint.strokeCap=Paint.Cap.ROUND;paint.color=Color.argb(37,231,249,239)
-        canvas.drawArc(cx-r*.80f,cy-r*.82f,cx+r*.80f,cy+r*.80f,218f,88f,false,paint)
-        paint.style=Paint.Style.FILL;paint.color=Color.WHITE
-        paint.shader=LinearGradient(cx,cy-12f*unit,cx,cy+13f*unit,Color.rgb(253,255,251),Color.rgb(218,235,223),Shader.TileMode.CLAMP)
-        canvas.drawRoundRect(cx-3.4f*unit,cy-11.7f*unit,cx+3.4f*unit,cy+2.9f*unit,3.4f*unit,3.4f*unit,paint)
-        paint.style=Paint.Style.STROKE;paint.strokeWidth=1.65f*unit;paint.strokeCap=Paint.Cap.ROUND;paint.strokeJoin=Paint.Join.ROUND
-        canvas.drawArc(cx-6.5f*unit,cy-4.5f*unit,cx+6.5f*unit,cy+7.4f*unit,0f,180f,false,paint)
-        canvas.drawLine(cx,cy+7.4f*unit,cx,cy+12.2f*unit,paint)
-        canvas.drawLine(cx-3.1f*unit,cy+12.2f*unit,cx+3.1f*unit,cy+12.2f*unit,paint)
+        if(bounds.isEmpty)return
+        val state=canvas.save();canvas.translate(bounds.left,bounds.top);canvas.scale(bounds.width()/64f,bounds.height()/64f)
+        paint.reset();paint.isAntiAlias=true;paint.color=Color.rgb(53,95,76)
+        canvas.drawRoundRect(4f,4f,60f,60f,16f,16f,paint)
+        paint.color=Color.WHITE;canvas.drawRoundRect(14f,15f,50f,43f,10f,10f,paint)
+        val tail=Path().apply{moveTo(17f,34f);lineTo(17f,49f);lineTo(30f,40f);close()};canvas.drawPath(tail,paint)
+        paint.color=Color.rgb(53,95,76)
+        canvas.drawRoundRect(22f,26f,26f,34f,2f,2f,paint);canvas.drawRoundRect(30f,22f,34f,36f,2f,2f,paint)
+        paint.color=Color.rgb(145,174,154);canvas.drawRoundRect(38f,25f,42f,34f,2f,2f,paint)
+        canvas.restoreToCount(state)
         paint.reset();paint.isAntiAlias=true
     }
 }

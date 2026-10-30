@@ -15,7 +15,7 @@ class DictationClient {
     fun cancel() { cancelled = true; connection?.disconnect(); direct?.cancel(); cloud?.cancel() }
     fun transcribe(file: File, settings: Settings, style: String, progress: (String, String?) -> Unit = { _, _ -> }): Dictation {
         check(!cancelled) { "Cancelled." }
-        require(settings.consent) { "Open FlowType and review cloud consent." }
+        require(settings.consent) { "Open PESUDA.AI and review cloud consent." }
         if (settings.cloudMode) {
             val request = SupabaseVoiceClient(settings); cloud = request
             check(!cancelled) { "Cancelled." }
@@ -29,7 +29,7 @@ class DictationClient {
         require(Settings.validEndpoint(settings.endpoint)) { "Configure a valid server URL." }
         require(file.length() in 16..(8L * 1024 * 1024)) { "Empty recording or recording too large." }
         val token = settings.token
-        require(token.isNotBlank()) { "Add a session token in FlowType." }
+        require(token.isNotBlank()) { "Add a session token in PESUDA.AI." }
         val request = JSONObject().put("audioBase64", Base64.encodeToString(file.readBytes(), Base64.NO_WRAP)).put("mimeType", "audio/mp4").put("style", style).toString().toByteArray()
         val conn = URL(settings.endpoint.trimEnd('/') + "/v1/dictations").openConnection() as HttpURLConnection
         connection = conn

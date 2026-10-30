@@ -71,7 +71,7 @@ def main():
         small = mark.replace('width="512" height="512"', 'width="48" height="48"').replace('role="img" aria-label="PESUDA.AI voice mark"', 'aria-hidden="true"')
         html = re.sub(r'(<a class="brand"[^>]*>\s*)<svg.*?</svg>', lambda m: m[1] + small.strip(), html, flags=re.S)
         html = re.sub(r'(<meta name="theme-color" content=")[^"]+', lambda m: m[1] + SAGE, html)
-        page.write_text(html, encoding='utf-8')
+        page.write_text(html.rstrip() + '\n', encoding='utf-8')
     print('Generated PESUDA.AI SVG logos, PNG icons, multi-resolution Windows ICO and platform resources.')
 
 if __name__ == '__main__':

@@ -36,8 +36,8 @@ class VoiceImeService : InputMethodService() {
     override fun onCreateInputView(): View {
         val layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(16, 12, 16, 12); setBackgroundColor(VoiceColors.body) }
         fun text(value: String, size: Float) = TextView(this).apply { text = value; textSize = size; setTextColor(VoiceColors.ink); layout.addView(this) }
-        fun button(value: String, action: () -> Unit) = Button(this).apply { text = value; setOnClickListener { action() }; layout.addView(this) }
-        text("◒ FlowType", 20f)
+        fun button(value: String, action: () -> Unit) = voiceButton(this,value,value == "● Record" || value == "Insert text",action).also { layout.addView(it,LinearLayout.LayoutParams(-1,dip(48)).apply { setMargins(0,dip(4),0,dip(4)) }) }
+        text("PESUDA.AI", 20f).apply { text = pesudaWordmark() }
         status = text("Tap to dictate · 60 seconds max", 12f)
         val styles = Spinner(this).apply { adapter = ArrayAdapter(this@VoiceImeService, android.R.layout.simple_spinner_dropdown_item, arrayOf("Clean English", "Faithful English", "Professional English")) }
         styles.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
@@ -73,7 +73,7 @@ class VoiceImeService : InputMethodService() {
     private fun startRecording() {
         if (busy || blocked) return
         val settings = Settings(this)
-        if (!settings.consent || !settings.credentialReady || checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { status.text = "Open FlowType: finish sign-in/setup, accept cloud processing and grant microphone permission."; return }
+        if (!settings.consent || !settings.credentialReady || checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { status.text = "Open PESUDA.AI: finish sign-in/setup, accept cloud processing and grant microphone permission."; return }
         wipeResult()
         val file = File.createTempFile("dictation-", ".m4a", cacheDir); recordingFile = file
         try {

@@ -35,7 +35,7 @@ class CaptureActivity: Activity() {
     override fun onWindowFocusChanged(hasFocus:Boolean){super.onWindowFocusChanged(hasFocus);if(hasFocus&&resumed&&gate.state==CaptureState.IDLE)startRecording()}
     private fun startRecording(){
         val settings=Settings(this)
-        if(!settings.consent||!settings.credentialReady||checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){Toast.makeText(this,"Open FlowType to finish setup and microphone permission.",Toast.LENGTH_LONG).show();startActivity(Intent(this,MainActivity::class.java));closeCapture();return}
+        if(!settings.consent||!settings.credentialReady||checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){Toast.makeText(this,"Open PESUDA.AI to finish setup and microphone permission.",Toast.LENGTH_LONG).show();startActivity(Intent(this,MainActivity::class.java));closeCapture();return}
         if(!gate.start())return
         try{
             audio?.delete();val file=File.createTempFile("overlay-dictation-",".m4a",cacheDir);audio=file
@@ -61,7 +61,7 @@ class CaptureActivity: Activity() {
     private fun editResult(){if(gate.state!=CaptureState.RESULT)return;val input=EditText(this).apply{setText(result);filters=arrayOf(android.text.InputFilter.LengthFilter(20000));minLines=3;maxLines=8;inputType=android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE}
         AlertDialog.Builder(this).setTitle("Edit English").setView(input).setNegativeButton("Cancel",null).setPositiveButton("Apply"){_,_->result=input.text.toString();source=result;card?.text?.text=result}.show()
     }
-    private fun copyResult(){if(gate.state!=CaptureState.RESULT||result.isBlank())return;val clip=ClipData.newPlainText("FlowType",result);clip.description.extras=PersistableBundle().apply{putBoolean("android.content.extra.IS_SENSITIVE",true)};(getSystemService(CLIPBOARD_SERVICE)as ClipboardManager).setPrimaryClip(clip);Toast.makeText(this,"Copied. Paste into your app.",Toast.LENGTH_SHORT).show();closeCapture()}
+    private fun copyResult(){if(gate.state!=CaptureState.RESULT||result.isBlank())return;val clip=ClipData.newPlainText("PESUDA.AI",result);clip.description.extras=PersistableBundle().apply{putBoolean("android.content.extra.IS_SENSITIVE",true)};(getSystemService(CLIPBOARD_SERVICE)as ClipboardManager).setPrimaryClip(clip);Toast.makeText(this,"Copied. Paste into your app.",Toast.LENGTH_SHORT).show();closeCapture()}
     private fun error(message:String){val root=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(dip(20),dip(20),dip(20),dip(16));background=voiceBackground(this@CaptureActivity,VoiceColors.body,24,true)};root.addView(TextView(this).apply{text=message;textSize=16f;setTextColor(VoiceColors.ink)});root.addView(voiceButton(this,"Try again",true){source="";result="";showPill();if(gate.state==CaptureState.RESULT||gate.state==CaptureState.ERROR)startRecording()});root.addView(voiceButton(this,"Close",false){closeCapture()});panelHost.show(root,FloatingSizes.errorWidth)}
     private fun closeCapture(){gate.cancel();releaseRecorder();client?.cancel();rewriter?.cancel();cloudRewriter?.cancel();audio?.delete();audio=null;finish()}
     override fun onPause(){super.onPause();resumed=false;if(!isFinishing)closeCapture()}

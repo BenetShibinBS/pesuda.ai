@@ -27,12 +27,13 @@ class MainActivity:Activity(){
         fun addButton(parent:LinearLayout,value:String,primary:Boolean=false,action:()->Unit)=voiceButton(this,value,primary,action).also{parent.addView(it,LinearLayout.LayoutParams(-1,dip(50)).apply{setMargins(0,dip(7),0,0)})}
         fun secret(value:String)=EditText(this).apply{hint=value;setHintTextColor(VoiceColors.muted);setTextColor(VoiceColors.ink);inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD;setSingleLine();importantForAutofill=View.IMPORTANT_FOR_AUTOFILL_NO;imeOptions=EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or EditorInfo.IME_FLAG_NO_EXTRACT_UI;filters=arrayOf(InputFilter.LengthFilter(2048))}
         val header=LinearLayout(this).apply{gravity=Gravity.CENTER_VERTICAL}
-        header.addView(ImageView(this).apply{setImageResource(R.drawable.flowtype_brand);contentDescription="FlowType icon"},LinearLayout.LayoutParams(dip(36),dip(36)).apply{marginEnd=dip(8)})
-        label(header,"FlowType",21f);root.addView(header)
+        header.addView(ImageView(this).apply{setImageResource(R.drawable.flowtype_brand);contentDescription="PESUDA.AI icon"},LinearLayout.LayoutParams(dip(36),dip(36)).apply{marginEnd=dip(8)})
+        label(header,"PESUDA.AI",21f).text=pesudaWordmark();root.addView(header)
         root.addView(SageHero(this),LinearLayout.LayoutParams(-1,dip(124)))
         label(root,"Your voice.",29f).apply{gravity=Gravity.CENTER;setTextColor(VoiceColors.muted);setPadding(0,0,0,0)}
         label(root,"Clear English.",29f).apply{gravity=Gravity.CENTER;setPadding(0,0,0,dip(8))}
         label(root,"Speak in your own language.").apply{gravity=Gravity.CENTER;setTextColor(VoiceColors.muted)}
+        label(root,getString(R.string.brand_tagline),13f).apply{gravity=Gravity.CENTER;setTextColor(VoiceColors.accent)}
         val start=addButton(root,"Start recording",true){}
         val account=label(root,"")
         val google=addButton(root,"Continue with Google",true){}
@@ -48,7 +49,7 @@ class MainActivity:Activity(){
         fun enable(show:Boolean){
             if(!SystemSettings.canDrawOverlays(this)||checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){message.text="Finish app permissions first.";startActivity(Intent(this,AccessSetupActivity::class.java));return}
             if(!settings.credentialReady||!settings.consent){message.text="Sign in and accept voice processing first.";return}
-            try{startForegroundService(Intent(this,ShakeOverlayService::class.java).apply{if(show)action=ShakeOverlayService.SHOW});message.text="Shortcut is on. Tap the small side mic to record."}catch(_:Exception){message.text="Could not enable the shortcut. Try opening FlowType again."}
+            try{startForegroundService(Intent(this,ShakeOverlayService::class.java).apply{if(show)action=ShakeOverlayService.SHOW});message.text="Shortcut is on. Tap the small side mic to record."}catch(_:Exception){message.text="Could not enable the shortcut. Try opening PESUDA.AI again."}
         }
         addButton(root,"Enable shake shortcut",false){enable(false)}
         val more=addButton(root,"More settings"){}
@@ -72,7 +73,7 @@ class MainActivity:Activity(){
         val signup=addButton(emailPanel,"Create cloud account"){}
         val signout=addButton(advanced,"Sign out"){settings.clearCloudSession();ShakeOverlayService.disable(this);CaptureActivity.stopActive();message.text="Signed out on this phone.";refreshAccount?.invoke()}
         label(advanced,"Keyboard insertion (optional)",17f)
-        addButton(advanced,"Enable FlowType keyboard"){startActivity(Intent(SystemSettings.ACTION_INPUT_METHOD_SETTINGS))}
+        addButton(advanced,"Enable PESUDA.AI keyboard"){startActivity(Intent(SystemSettings.ACTION_INPUT_METHOD_SETTINGS))}
         addButton(advanced,"Choose keyboard"){(getSystemService(INPUT_METHOD_SERVICE)as InputMethodManager).showInputMethodPicker()}
         addButton(advanced,"Preview design (microphone off)"){startActivity(Intent(this,VoicePreviewActivity::class.java))}
         addButton(advanced,"Delete saved keys and sign-in"){settings.clearCloudSession();settings.apiKey="";settings.token="";settings.consent=false;apiKey.setText("");password.setText("");consent.isChecked=false;ShakeOverlayService.disable(this);CaptureActivity.stopActive();message.text="Local keys, sign-in and current processing consent removed.";refreshAccount?.invoke()}
@@ -88,7 +89,7 @@ class MainActivity:Activity(){
             permissions.visibility=if(SystemSettings.canDrawOverlays(this)&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)View.GONE else View.VISIBLE
             consent.visibility=if((ready||!cloud)&&(!settings.consent||advanced.visibility==View.VISIBLE))View.VISIBLE else View.GONE
             save.visibility=if(consent.visibility==View.VISIBLE||advanced.visibility==View.VISIBLE)View.VISIBLE else View.GONE
-            consent.text=if(cloud)"I agree to send my recordings to FlowType and OpenAI for English conversion. I will review the result."else"I agree to send my recordings directly to OpenAI using my own API credits. I will review the result."
+            consent.text=if(cloud)"I agree to send my recordings to PESUDA.AI and OpenAI for English conversion. I will review the result."else"I agree to send my recordings directly to OpenAI using my own API credits. I will review the result."
             signout.visibility=if(cloud&&ready)View.VISIBLE else View.GONE
         }
         refreshAccount={
@@ -112,7 +113,7 @@ class MainActivity:Activity(){
             io.execute{try{val signedIn=SupabaseVoiceClient(settings).signUp(user,pass);settings.cloudEmail=user;runOnUiThread{if(!isFinishing){password.setText("");message.text=if(signedIn)"Account created. Accept voice processing and save setup."else"Confirm this account using your email, then return and sign in.";refresh()}}}catch(e:Exception){runOnUiThread{if(!isFinishing)message.text=e.message?:"Could not create the account."}}finally{runOnUiThread{if(!isFinishing)signup.isEnabled=true}}}
         }
         save.setOnClickListener{
-            try{if(!settings.cloudMode){val value=apiKey.text.toString().trim();require(value.length in 20..2048&&value.none{it.isWhitespace()}){"Enter your own OpenAI API key."};settings.apiKey=value}else require(settings.credentialReady){"Sign in to FlowType first."};settings.directMode=true;settings.consent=consent.isChecked;message.text=if(settings.consent)"Saved. Enable the shake shortcut when you are ready."else"Saved. Accept voice processing before recording.";refresh()}catch(e:Exception){message.text=e.message?:"Could not save setup."}
+            try{if(!settings.cloudMode){val value=apiKey.text.toString().trim();require(value.length in 20..2048&&value.none{it.isWhitespace()}){"Enter your own OpenAI API key."};settings.apiKey=value}else require(settings.credentialReady){"Sign in to PESUDA.AI first."};settings.directMode=true;settings.consent=consent.isChecked;message.text=if(settings.consent)"Saved. Enable the shake shortcut when you are ready."else"Saved. Accept voice processing before recording.";refresh()}catch(e:Exception){message.text=e.message?:"Could not save setup."}
         }
         refresh()
         val scroll=ScrollView(this).apply{addView(root)};if(Build.VERSION.SDK_INT>=35)scroll.setOnApplyWindowInsetsListener{view,insets->val bars=insets.getInsets(WindowInsets.Type.systemBars());view.setPadding(0,bars.top,0,bars.bottom);insets};setContentView(scroll)

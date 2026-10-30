@@ -51,7 +51,7 @@ class GoogleSignInFlow(private val store:GoogleSignInStore,private val now:()->L
     private fun decode(value:String):String=try{URLDecoder.decode(value,"UTF-8")}catch(_:Exception){throw IllegalArgumentException(invalid)}
     companion object {
         const val callback="com.flowtype.app://auth/google"
-        private const val invalid="Invalid Google sign-in response. Please start again from FlowType."
+        private const val invalid="Invalid Google sign-in response. Please start again from PESUDA.AI."
         private val lock=Any()
         private fun encode(value:String)=URLEncoder.encode(value,"UTF-8")
         fun challenge(verifier:String):String=Base64.getUrlEncoder().withoutPadding().encodeToString(MessageDigest.getInstance("SHA-256").digest(verifier.toByteArray(Charsets.US_ASCII)))

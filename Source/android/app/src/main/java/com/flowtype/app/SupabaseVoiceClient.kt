@@ -49,7 +49,7 @@ class SupabaseVoiceClient(private val store:CloudSessionStore,private val open:(
     private fun access(force:Boolean=false):String=synchronized(authLock){
         active();val token=store.cloudAccess
         if(!force&&token.isNotBlank()&&!CloudTokenClock.needsRefresh(token))return@synchronized token
-        val refresh=store.cloudRefresh;require(refresh.isNotBlank()){ "Sign in to FlowType cloud first." };val epoch=store.cloudEpoch
+        val refresh=store.cloudRefresh;require(refresh.isNotBlank()){ "Sign in to PESUDA.AI cloud first." };val epoch=store.cloudEpoch
         val response=json("/auth/v1/token?grant_type=refresh_token",JSONObject().put("refresh_token",refresh),null)
         active();val access=response.getString("access_token");store.saveCloudSession(access,response.getString("refresh_token"),epoch);access
     }

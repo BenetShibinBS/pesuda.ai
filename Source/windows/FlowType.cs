@@ -27,7 +27,7 @@ namespace FlowType {
         }
         public static void Run() {
             string[] arguments = Environment.GetCommandLineArgs();RequestGoogle=arguments.Length==2&&arguments[1]=="--cloud-sign-in"; bool callback = arguments.Length == 3 && arguments[1] == "--cloud-callback";
-            if(callback) { try { CloudAuth.StageCallback(arguments[2]); } catch(InvalidOperationException e) { MessageBox.Show(e.Message,"FlowType sign-in"); return; } }
+            if(callback) { try { CloudAuth.StageCallback(arguments[2]); } catch(InvalidOperationException e) { MessageBox.Show(e.Message,"PESUDA.AI sign-in"); return; } }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
@@ -35,7 +35,7 @@ namespace FlowType {
             bool first;
             using (var single = new Mutex(true, "Local\\FlowType.Floating." + identity, out first)) {
                 if (!first) {
-                    var window = Native.FindWindow(null, "FlowType");
+                    var window = Native.FindWindow(null, "PESUDA.AI");
                     if (window != IntPtr.Zero) Native.PostMessage(window, callback ? AppMessages.AuthReady : (RequestGoogle ? AppMessages.BeginSignIn : AppMessages.Open), IntPtr.Zero, IntPtr.Zero);
                     return;
                 }
@@ -81,8 +81,8 @@ namespace FlowType {
                                 address="http://localhost:"+Port+first[1];var uri=new Uri(address);if(uri.AbsolutePath!="/")throw new InvalidOperationException();
                                 accepted=validate(address);
                             } catch { accepted=false; }
-                            string message=accepted?"Sign-in returned to FlowType. You can close this tab and return to the app.":"This sign-in link is not valid. Return to FlowType and choose Continue with Google again.";
-                            byte[] body=Encoding.UTF8.GetBytes("<!doctype html><html><head><meta charset=\"utf-8\"><title>FlowType</title></head><body><h2>FlowType</h2><p>"+message+"</p></body></html>");
+                            string message=accepted?"Sign-in returned to PESUDA.AI. You can close this tab and return to the app.":"This sign-in link is not valid. Return to PESUDA.AI and choose Continue with Google again.";
+                            byte[] body=Encoding.UTF8.GetBytes("<!doctype html><html><head><meta charset=\"utf-8\"><title>PESUDA.AI</title></head><body><h2>PESUDA.AI</h2><p>"+message+"</p></body></html>");
                             byte[] response=Encoding.ASCII.GetBytes("HTTP/1.1 "+(accepted?"200 OK":"400 Bad Request")+"\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: default-src 'none'; frame-ancestors 'none'\r\nConnection: close\r\nContent-Length: "+body.Length+"\r\n\r\n");
                             try{await socket.WriteAsync(response,0,response.Length,requestLimit.Token).ConfigureAwait(false);await socket.WriteAsync(body,0,body.Length,requestLimit.Token).ConfigureAwait(false);}catch{}
                             if(accepted)return address;
@@ -146,12 +146,12 @@ namespace FlowType {
         }
         public static string ValidateCallback(string address, CloudAccount a, long now) {
             Uri uri;
-            if(String.IsNullOrEmpty(address)||address.Length>8192||!Uri.TryCreate(address,UriKind.Absolute,out uri)||!((uri.Scheme=="com.flowtype.app"&&uri.Authority=="auth"&&uri.AbsolutePath=="/google"&&uri.Port==-1)||(uri.Scheme=="http"&&uri.Host=="localhost"&&uri.Port==3000&&uri.AbsolutePath=="/"))||uri.UserInfo!=""||uri.Fragment!="") throw new InvalidOperationException("Invalid Google sign-in link. Start again in FlowType.");
-            if(String.IsNullOrEmpty(a.Verifier)||String.IsNullOrEmpty(a.State)||now<a.Began||now-a.Began>TimeSpan.FromMinutes(10).Ticks) throw new InvalidOperationException("Google sign-in expired. Start again in FlowType.");
+            if(String.IsNullOrEmpty(address)||address.Length>8192||!Uri.TryCreate(address,UriKind.Absolute,out uri)||!((uri.Scheme=="com.flowtype.app"&&uri.Authority=="auth"&&uri.AbsolutePath=="/google"&&uri.Port==-1)||(uri.Scheme=="http"&&uri.Host=="localhost"&&uri.Port==3000&&uri.AbsolutePath=="/"))||uri.UserInfo!=""||uri.Fragment!="") throw new InvalidOperationException("Invalid Google sign-in link. Start again in PESUDA.AI.");
+            if(String.IsNullOrEmpty(a.Verifier)||String.IsNullOrEmpty(a.State)||now<a.Began||now-a.Began>TimeSpan.FromMinutes(10).Ticks) throw new InvalidOperationException("Google sign-in expired. Start again in PESUDA.AI.");
             var values=new Dictionary<string,string>();
             foreach(string part in uri.Query.TrimStart('?').Split('&')) { if(part.Length==0)continue; var pair=part.Split(new char[]{'='},2); string key=Uri.UnescapeDataString(pair[0].Replace('+',' ')); if(values.ContainsKey(key))throw new InvalidOperationException("Invalid Google sign-in link."); values[key]=Uri.UnescapeDataString((pair.Length>1?pair[1]:"").Replace('+',' ')); }
             string state, code;
-            if(!values.TryGetValue("flow_state",out state)||state!=a.State||values.ContainsKey("access_token")||values.ContainsKey("refresh_token"))throw new InvalidOperationException("Invalid Google sign-in state. Start again in FlowType.");
+            if(!values.TryGetValue("flow_state",out state)||state!=a.State||values.ContainsKey("access_token")||values.ContainsKey("refresh_token"))throw new InvalidOperationException("Invalid Google sign-in state. Start again in PESUDA.AI.");
             if(values.ContainsKey("error"))throw new InvalidOperationException("Google sign-in was cancelled. Please try again.");
             if(!values.TryGetValue("code",out code)||code.Length<1||code.Length>2048)throw new InvalidOperationException("Google sign-in returned no code.");
             foreach(char c in code)if(Char.IsWhiteSpace(c)||Char.IsControl(c))throw new InvalidOperationException("Invalid Google sign-in code.");
@@ -160,7 +160,7 @@ namespace FlowType {
         public static void StageCallback(string address) { var a=Load(); ValidateCallback(address,a,DateTime.UtcNow.Ticks); a.Callback=address; Save(a); }
         public static void RegisterProtocol() {
             // Per-user registration; no administrator privileges and no provider secret.
-            using(var key=Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\Classes\com.flowtype.app")) { key.SetValue("", "URL:FlowType sign-in"); key.SetValue("URL Protocol", ""); using(var command=key.CreateSubKey(@"shell\open\command")) command.SetValue("", "\""+Application.ExecutablePath+"\" --cloud-callback \"%1\""); }
+            using(var key=Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\Classes\com.flowtype.app")) { key.SetValue("", "URL:PESUDA.AI sign-in"); key.SetValue("URL Protocol", ""); using(var command=key.CreateSubKey(@"shell\open\command")) command.SetValue("", "\""+Application.ExecutablePath+"\" --cloud-callback \"%1\""); }
         }
         static async Task<CloudTokens> TokenRequest(HttpClient client, string grant, byte[] body, CancellationToken cancellation) {
             using(var request=new HttpRequestMessage(HttpMethod.Post, Url+"/auth/v1/token?grant_type="+grant)) {
@@ -204,7 +204,7 @@ namespace FlowType {
                 // Method names/error codes only: do not persist exception messages, speech or credentials.
                 File.WriteAllText(path, DateTime.UtcNow.ToString("o") + "\r\n" + error.GetType().FullName + "\r\nHResult: " + error.HResult + "\r\nNative code: " + (native == null ? 0 : native.NativeErrorCode) + "\r\n" + error.StackTrace);
             } catch { }
-            try { MessageBox.Show("FlowType could not open its window. Close it and start it again. If it happens again, send the last-error.txt file from your local FlowType settings folder.", "FlowType", MessageBoxButtons.OK, MessageBoxIcon.Information); } catch { }
+            try { MessageBox.Show("PESUDA.AI could not open its window. Close it and start it again. If it happens again, send the last-error.txt file from your local FlowType settings folder.", "PESUDA.AI", MessageBoxButtons.OK, MessageBoxIcon.Information); } catch { }
             Application.Exit();
         }
     }
@@ -292,12 +292,12 @@ namespace FlowType {
             foreach (var candidate in candidates) {
                 cancellation.ThrowIfCancellationRequested(); var state = await probe(candidate);
                 if (state == ProbeState.Ready) return candidate;
-                if (state == ProbeState.Unrecognized) throw new InvalidOperationException("Another service is using the saved connection. Reconnect with the FlowType setup command.");
+                if (state == ProbeState.Unrecognized) throw new InvalidOperationException("Another service is using the saved connection. Reconnect with the PESUDA.AI setup command.");
             }
             return null;
         }
         public static async Task<string> EnsureAsync(string endpoint, Func<string, Task<ProbeState>> probe, Action launch, CancellationToken cancellation, int attempts = 12, int delayMs = 250) {
-            if (!LocalSettings.ValidEndpoint(endpoint)) throw new InvalidOperationException("Reconnect FlowType with the setup command.");
+            if (!LocalSettings.ValidEndpoint(endpoint)) throw new InvalidOperationException("Reconnect PESUDA.AI with the setup command.");
             var candidates = Candidates(endpoint); string ready = await ProbeCandidates(candidates, probe, cancellation);
             if (ready != null) return ready;
             if (!IsLocal(endpoint) || new Uri(endpoint).Scheme != "http") throw new InvalidOperationException("The connected server is unavailable. Check its connection and try again.");
@@ -306,7 +306,7 @@ namespace FlowType {
                 await Task.Delay(delayMs, cancellation); ready = await ProbeCandidates(candidates, probe, cancellation);
                 if (ready != null) return ready;
             }
-            throw new InvalidOperationException("The local backend could not start. Run the FlowType setup command to reconnect.");
+            throw new InvalidOperationException("The local backend could not start. Run the PESUDA.AI setup command to reconnect.");
         }
         public static async Task<ProbeState> Probe(string endpoint, CancellationToken cancellation) {
             using (var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellation))
@@ -326,7 +326,7 @@ namespace FlowType {
             }
         }
         public static void LaunchLocal(string backendDirectory) {
-            if (!File.Exists(Path.Combine(backendDirectory, ".env")) || !File.Exists(Path.Combine(backendDirectory, "src", "main.mjs"))) throw new InvalidOperationException("Local backend setup is missing. Run the FlowType setup command first.");
+            if (!File.Exists(Path.Combine(backendDirectory, ".env")) || !File.Exists(Path.Combine(backendDirectory, "src", "main.mjs"))) throw new InvalidOperationException("Local backend setup is missing. Run the PESUDA.AI setup command first.");
             var start = new ProcessStartInfo {
                 FileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "cmd.exe"),
                 Arguments = "/d /c node.exe --env-file=.env src/main.mjs >NUL 2>NUL",
@@ -371,7 +371,7 @@ namespace FlowType {
         public DictationForm(bool previewOnly) : this(previewOnly, null) { }
         public DictationForm(bool previewOnly, bool? lightOverride) {
             visualPreview = previewOnly; palette = new UiPalette(lightOverride); green = palette.Accent;
-            Text = "FlowType"; ShowIcon = false; ClientSize = new Size(400, 502); MinimumSize = new Size(384, 500);
+            Text = "PESUDA.AI"; ShowIcon = true; Icon = FloatingButton.MakeTrayIcon(); ClientSize = new Size(400, 502); MinimumSize = new Size(384, 500);
             AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; KeyPreview = true; StartPosition = FormStartPosition.CenterScreen;
             BackColor = palette.Background; ForeColor = palette.Text; Font = new Font("Segoe UI", 10);
             var settings = LocalSettings.Load(); endpoint.Text = settings.Endpoint; token.Text = settings.Token;
@@ -387,7 +387,7 @@ namespace FlowType {
             Controls.Add(root);
             var header = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
             assistant.Dock = DockStyle.Fill; assistant.Margin = Padding.Empty; assistant.BackColor = palette.Background; assistant.LightTheme = palette.Light; root.Controls.Add(assistant, 0, 1);
-            header.Controls.Add(new Label { Text = "FlowType", Font = new Font("Segoe UI", 18, FontStyle.Regular), AutoSize = true, Location = new Point(0, -2) });
+            header.Controls.Add(new BrandWordmark { Size = new Size(198, 32), Location = new Point(0, 0), ForeColor = palette.Text, AiColor = palette.Accent, AccessibleName = "PESUDA.AI", AccessibleRole = AccessibleRole.StaticText });
             var badge = new SurfacePanel { Dock = DockStyle.Fill, BackColor = palette.Card, EdgeColor = palette.Border, Padding = new Padding(2), Margin = Padding.Empty };
             // A short badge fits the top row without expanding the compact header.
             var badgeHost = new Panel { Dock = DockStyle.Right, Width = 92, Padding = new Padding(0, 3, 0, 4) };
@@ -409,7 +409,7 @@ namespace FlowType {
             var editor = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
             preview.Multiline = true; preview.ScrollBars = ScrollBars.Vertical; preview.MaxLength = 24000; preview.Font = new Font("Segoe UI", 12);
             preview.BorderStyle = BorderStyle.None; preview.BackColor = card.BackColor; preview.ForeColor = ForeColor; preview.Dock = DockStyle.Fill; editor.Controls.Add(preview);
-            emptyHint.Text = "Speak in your own language.\n\nYour English appears here after recording.";
+            emptyHint.Text = "Speak naturally.\n\nYour English will appear here, ready to review and edit.";
             emptyHint.Font = new Font("Segoe UI", 11); emptyHint.ForeColor = palette.Muted; emptyHint.Dock = DockStyle.Fill;
             emptyHint.Click += delegate { preview.Focus(); }; editor.Controls.Add(emptyHint); emptyHint.BringToFront();
             preview.TextChanged += delegate { emptyHint.Visible = preview.TextLength == 0; UpdateActions(); }; resultLayout.Controls.Add(editor, 0, 1);
@@ -436,7 +436,7 @@ namespace FlowType {
             FormClosing += delegate(object sender, FormClosingEventArgs e) {
                 if (floatingMode && !exiting && e.CloseReason == CloseReason.UserClosing) {
                     e.Cancel = true;
-                    if (recording) { CancelRecording(); SetStatus("Recording cancelled. Open FlowType to try again."); }
+                    if (recording) { CancelRecording(); SetStatus("Recording cancelled. Open PESUDA.AI to try again."); }
                     Hide(); return;
                 }
                 if(cloudLogin!=null)cloudLogin.Dispose();lifetime.Cancel(); CancelRecording(); if (!visualPreview) Native.UnregisterHotKey(Handle, 1); original = ""; preview.Clear(); tips.Dispose(); lifetime.Dispose();
@@ -494,15 +494,15 @@ namespace FlowType {
         async Task FinishGoogle() {
             if(busy||recording)return;
             busy=true;record.Enabled=false;SetPhase("CONNECTING");
-            try { using(var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false})) { client.Timeout=TimeSpan.FromSeconds(25); await CloudAuth.CompletePending(client,lifetime.Token);consent.Checked=CloudAuth.Load().Consented; if(CloudAuth.SignedIn) { await CloudAuth.Access(client,lifetime.Token); SetPhase("READY");SetStatus("Connected to FlowType cloud. Ready to record.");OpenPanel(); } else { SetPhase("SIGN IN");SetStatus("Continue with Google. No API key is needed on this PC."); OpenPanel(); } } }
+            try { using(var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false})) { client.Timeout=TimeSpan.FromSeconds(25); await CloudAuth.CompletePending(client,lifetime.Token);consent.Checked=CloudAuth.Load().Consented; if(CloudAuth.SignedIn) { await CloudAuth.Access(client,lifetime.Token); SetPhase("READY");SetStatus("Connected to PESUDA.AI cloud. Ready to record.");OpenPanel(); } else { SetPhase("SIGN IN");SetStatus("Continue with Google. No API key is needed on this PC."); OpenPanel(); } } }
             catch(InvalidOperationException e) { if(!IsDisposed)SetStatus(e.Message); }
             catch { if(!IsDisposed)SetStatus("Cloud sign-in could not complete. Please try again."); }
             finally { busy=false;if(!IsDisposed){record.Enabled=true;UpdateActions();} }
         }
         void ShowCloudConnection() {
-            using(var dialog=new Form{Text="FlowType account",ClientSize=new Size(360,190),StartPosition=FormStartPosition.CenterParent,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false,Font=Font}) {
+            using(var dialog=new Form{Text="PESUDA.AI account",ClientSize=new Size(360,190),StartPosition=FormStartPosition.CenterParent,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false,Font=Font}) {
                 var layout=new FlowLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(16),FlowDirection=FlowDirection.TopDown,WrapContents=false};dialog.Controls.Add(layout);
-                layout.Controls.Add(new Label{Text=CloudAuth.SignedIn?"Signed in to FlowType cloud":"Use your Google account",AutoSize=true});
+                layout.Controls.Add(new Label{Text=CloudAuth.SignedIn?"Signed in to PESUDA.AI cloud":"Use your Google account",AutoSize=true});
                 var google=new Button{Text="Continue with Google",Width=320,Height=36};layout.Controls.Add(google);google.Click+=async delegate{dialog.Close();await BeginGoogle();};
                 var forget=new Button{Text="Disconnect this PC",Width=320,Height=32};layout.Controls.Add(forget);forget.Click+=delegate{CloudAuth.Forget();preview.Clear();dialog.Close();UpdateActions();SetPhase("SIGN IN");SetStatus("Disconnected on this PC.");};
                 var local=new Button{Text="Local backend settings (advanced)",Width=320,Height=30};layout.Controls.Add(local);local.Click+=delegate{CloudAuth.SetEnabled(false);dialog.Close();UpdateActions();ShowConnection();};dialog.ShowDialog(this);
@@ -541,7 +541,7 @@ namespace FlowType {
             base.OnHandleCreated(e);
             if (visualPreview) return;
             hotkeyReady = Native.RegisterHotKey(Handle, 1, 0x4003, 0x20);
-            if (!hotkeyReady) SetStatus("Ctrl+Alt+Space is already in use. Close the conflicting app and restart FlowType, or use Record and Copy.");
+            if (!hotkeyReady) SetStatus("Ctrl+Alt+Space is already in use. Close the conflicting app and restart PESUDA.AI, or use Record and Copy.");
         }
         protected override void WndProc(ref Message m) {
             if ((uint)m.Msg == AppMessages.BeginSignIn) { OpenPanel(); BeginGoogleFromMessage(); return; }
@@ -583,7 +583,7 @@ namespace FlowType {
                 ValidateSettings();
                 if (!consent.Checked) {
                     if (floatingMode && !Visible) OpenPanel();
-                    if (MessageBox.Show(this, "Your recordings are sent to your connected server and, in live mode, to OpenAI for speech recognition and English rewriting. Review the result before pasting. FlowType does not keep transcript history.\n\nAllow cloud processing?", "Before your first recording", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK) return;
+                    if (MessageBox.Show(this, "Your recordings are sent to your connected server and, in live mode, to OpenAI for speech recognition and English rewriting. Review the result before pasting. PESUDA.AI does not keep transcript history.\n\nAllow cloud processing?", "Before your first recording", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK) return;
                     consent.Checked = true; SaveConnection();
                 }
                 preview.Clear(); original = ""; totalMetric.Text = speechMetric.Text = englishMetric.Text = "--";
@@ -686,7 +686,7 @@ namespace FlowType {
                     }
                 }
             } catch (OperationCanceledException) { SetStatus("Request cancelled or timed out. Please try again."); }
-            catch (HttpRequestException) { SetStatus(CloudAuth.Enabled?"Cannot connect to cloud. Check your internet connection.":"Cannot connect. Start the FlowType backend and try again."); }
+            catch (HttpRequestException) { SetStatus(CloudAuth.Enabled?"Cannot connect to cloud. Check your internet connection.":"Cannot connect. Start the PESUDA.AI backend and try again."); }
             catch (Exception e) { SetStatus(e is InvalidOperationException ? e.Message : "Could not process this recording."); }
             finally { if (audio != null) Array.Clear(audio, 0, audio.Length); if (capture != null) { capture.Dispose(); capture = null; } busy = false; if (!IsDisposed) { if (!responseComplete) { preview.Clear(); original = ""; } preview.ReadOnly = false; record.Enabled = true; record.Text = "Start recording"; record.BackColor = green; record.ForeColor = palette.PrimaryInk; SetPhase(responseComplete ? "READY" : "RETRY"); UpdateActions(); } }
         }
@@ -751,12 +751,12 @@ namespace FlowType {
             panel = new DictationForm(); panel.EnableFloating();
             bubble = new FloatingButton(false);
             menu = new ContextMenuStrip();
-            menu.Items.Add("Open FlowType", null, delegate { panel.OpenPanel(); });
+            menu.Items.Add("Open PESUDA.AI", null, delegate { panel.OpenPanel(); });
             menu.Items.Add("Move button to right edge", null, delegate { bubble.ResetToRightEdge(); if (!panel.Visible) bubble.Show(); });
-            menu.Items.Add(new ToolStripSeparator()); menu.Items.Add("Exit FlowType", null, delegate { ExitApplication(); });
+            menu.Items.Add(new ToolStripSeparator()); menu.Items.Add("Exit PESUDA.AI", null, delegate { ExitApplication(); });
             bubble.ContextMenuStrip = menu;
             icon = FloatingButton.MakeTrayIcon();
-            tray = new NotifyIcon { Icon = icon, Text = "FlowType - click the floating button to open", ContextMenuStrip = menu, Visible = true };
+            tray = new NotifyIcon { Icon = icon, Text = "PESUDA.AI - click the floating button to open", ContextMenuStrip = menu, Visible = true };
             tray.DoubleClick += delegate { panel.OpenPanel(); };
             bubble.OpenRequested += async delegate { if (panel.IsRecording) await panel.StopFloatingRecording(); else panel.OpenPanel(); };
             panel.PhaseChanged += delegate(string state) { bubble.SetState(state); };
@@ -785,7 +785,7 @@ namespace FlowType {
         public event Action OpenRequested;
         public FloatingButton(bool preview) {
             previewOnly = preview;
-            Text = "FlowType Floating"; FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; TopMost = true;
+            Text = "PESUDA.AI Floating"; FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; TopMost = true;
             StartPosition = FormStartPosition.Manual; AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi; ClientSize = new Size(48, 48);
             BackColor = Color.Black; DoubleBuffered = true; Cursor = Cursors.Hand;
             var saved = previewOnly ? null : FloatingSettings.Load();
@@ -833,7 +833,7 @@ namespace FlowType {
         }
         public void SetState(string next) { state = next; if (!IsDisposed) { UpdateSurface(); RefreshHint(); } }
         public void SetHint(string message) { if (message == lastHint) return; lastHint = message; RefreshHint(); }
-        void RefreshHint() { if (!IsDisposed) hint.SetToolTip(this, "FlowType: " + lastHint + (state == "LISTENING" ? "\nClick to stop recording. Drag to move. Right-click to exit." : "\nClick to open. Drag to move. Right-click to exit.")); }
+        void RefreshHint() { if (!IsDisposed) hint.SetToolTip(this, "PESUDA.AI: " + lastHint + (state == "LISTENING" ? "\nClick to stop recording. Drag to move. Right-click to exit." : "\nClick to open. Drag to move. Right-click to exit.")); }
         protected override void OnMouseDown(MouseEventArgs e) {
             base.OnMouseDown(e); if (e.Button != MouseButtons.Left) return;
             pressed = true; dragging = false; pointerStart = Cursor.Position; windowStart = Location; Capture = true;
@@ -997,6 +997,19 @@ namespace FlowType {
         }
         public static bool HasArtwork { get { return artwork != null; } }
     }
+    public sealed class BrandWordmark : Control {
+        public Color AiColor;
+        public BrandWordmark() { DoubleBuffered = true; }
+        protected override void OnPaint(PaintEventArgs e) {
+            using (var name = new Font("Segoe UI", 17, FontStyle.Bold))
+            using (var ai = new Font("Segoe UI", 14, FontStyle.Regular)) {
+                var flags = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine;
+                int width = TextRenderer.MeasureText(e.Graphics, "PESUDA", name, Size.Empty, flags).Width;
+                TextRenderer.DrawText(e.Graphics, "PESUDA", name, new Point(0, 0), ForeColor, flags);
+                TextRenderer.DrawText(e.Graphics, ".AI", ai, new Point(width, 5), AiColor, flags);
+            }
+        }
+    }
     public sealed class AssistantOrb : Control {
         public bool Listening, LightTheme;
         public AssistantOrb() { DoubleBuffered = true; }
@@ -1012,7 +1025,7 @@ namespace FlowType {
             }
             BrandMark.Draw(g, new RectangleF(cx - 19, 1, 38, 38));
             if (Listening) using (var pen = new Pen(Color.FromArgb(142, 58, 57), 2)) g.DrawEllipse(pen, cx - 21, 0, 42, 42);
-            using (var font = new Font("Segoe UI", 12, FontStyle.Regular)) TextRenderer.DrawText(g, "Your voice. Clear English.", font, new Rectangle(0, 44, Width, 26), LightTheme ? Color.FromArgb(32, 49, 42) : Color.FromArgb(237, 244, 238), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            using (var font = new Font("Segoe UI", 10, FontStyle.Regular)) TextRenderer.DrawText(g, "Nee Pesu. Naan Ezhuthuren.", font, new Rectangle(0, 44, Width, 26), LightTheme ? Color.FromArgb(32, 49, 42) : Color.FromArgb(237, 244, 238), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         }
     }
     public sealed class AudioCapture : IDisposable {
