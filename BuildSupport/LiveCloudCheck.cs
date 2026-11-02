@@ -9,7 +9,7 @@ using FlowType;
 // Default: configure live speech, then close without microphone access or audio.
 // Optional --synthetic <PCM24k WAV>: sends a generated fixture and exercises billable APIs.
 class LiveCloudCheck {
-    static int Main(string[] args){try{Run(args.Length==2&&args[0]=="--synthetic"?args[1]:null).GetAwaiter().GetResult();return 0;}catch(Exception e){Console.WriteLine(e is InvalidOperationException?e.Message:"Live connection check failed: "+e.GetType().Name);var socket=e as System.Net.WebSockets.WebSocketException;if(socket!=null)Console.WriteLine("WebSocket status: "+socket.WebSocketErrorCode);var web=e.InnerException as System.Net.WebException;if(web!=null){Console.WriteLine("Transport status: "+web.Status);var response=web.Response as System.Net.HttpWebResponse;if(response!=null)Console.WriteLine("HTTP status: "+(int)response.StatusCode);}return 1;}}
+    static int Main(string[] args){try{Run(args.Length==2&&(args[0]=="--synthetic"||args[0]=="--synthetic-buffered")?args[1]:null,args.Length==2&&args[0]=="--synthetic-buffered").GetAwaiter().GetResult();return 0;}catch(Exception e){Console.WriteLine(e is InvalidOperationException?e.Message:"Live connection check failed: "+e.GetType().Name);var socket=e as System.Net.WebSockets.WebSocketException;if(socket!=null)Console.WriteLine("WebSocket status: "+socket.WebSocketErrorCode);var web=e.InnerException as System.Net.WebException;if(web!=null){Console.WriteLine("Transport status: "+web.Status);var response=web.Response as System.Net.HttpWebResponse;if(response!=null)Console.WriteLine("HTTP status: "+(int)response.StatusCode);}return 1;}}
     static byte[] Pcm(string file){
         using(var input=new BinaryReader(File.OpenRead(file))){
             if(new string(input.ReadChars(4))!="RIFF")throw new InvalidOperationException("Use a PCM24k WAV fixture.");input.ReadInt32();if(new string(input.ReadChars(4))!="WAVE")throw new InvalidOperationException("Invalid WAV fixture.");
@@ -17,7 +17,7 @@ class LiveCloudCheck {
             throw new InvalidOperationException("Missing WAV audio.");
         }
     }
-    static async Task Run(string fixture){
+    static async Task Run(string fixture,bool buffered){
         System.Net.ServicePointManager.SecurityProtocol=System.Net.SecurityProtocolType.Tls12;
         if(!CloudAuth.SignedIn)throw new InvalidOperationException("Sign in to the Windows app before the live connection check.");
         using(var cancellation=new CancellationTokenSource(TimeSpan.FromSeconds(35)))
@@ -25,6 +25,7 @@ class LiveCloudCheck {
         using(var live=new LiveDictationClient(cancellation.Token)){
             http.Timeout=TimeSpan.FromSeconds(20);
             string access=await CloudAuth.Access(http,cancellation.Token);
+            if(buffered){var audio=Pcm(fixture);try{for(int offset=0;offset<audio.Length;offset+=4800){var chunk=new byte[Math.Min(4800,audio.Length-offset)];Array.Copy(audio,offset,chunk,0,chunk.Length);live.AddAudio(chunk);Array.Clear(chunk,0,chunk.Length);}var clock=System.Diagnostics.Stopwatch.StartNew();var connecting=live.Connect(access,"clean");var finishing=live.Finish();await connecting;var result=await finishing;Console.WriteLine("Buffered-before-connection test completed. No microphone used.");Console.WriteLine("Source: "+result.Raw);Console.WriteLine("English: "+result.Text);Console.WriteLine("Client wait after early Stop: "+clock.ElapsedMilliseconds+"ms");}finally{Array.Clear(audio,0,audio.Length);}return;}
             await live.Connect(access,"clean");
             Console.WriteLine("Authenticated live relay and gpt-live-transcribe session configured successfully. No microphone was used.");
             if(fixture!=null){

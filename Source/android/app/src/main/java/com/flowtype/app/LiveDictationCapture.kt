@@ -18,7 +18,8 @@ class LiveDictationCapture(
     private val onStarted:()->Unit,private val onProgress:(String,String?)->Unit,
     private val onComplete:(Dictation)->Unit,private val onError:(String)->Unit
 ) {
-    private val executor=Executors.newSingleThreadExecutor()
+    private val executor=Executors.newFixedThreadPool(3)
+    private val pending=LiveAudioBuffer()
     private val timers=Executors.newSingleThreadScheduledExecutor()
     private val terminal=AtomicBoolean(false);private val stopping=AtomicBoolean(false);private val lock=Any()
     private val cloud=SupabaseVoiceClient(settings);private val epoch=settings.cloudEpoch
@@ -26,11 +27,14 @@ class LiveDictationCapture(
     @Volatile private var socket:WebSocket?=null
     @Volatile private var recorder:AudioRecord?=null
     @Volatile private var started=false
+    @Volatile var isReady=false;private set
     @Volatile var amplitude=0f;private set
     private var received=0;private var previewLength=0
     private val setupDeadline=timers.schedule({fail("Live speech could not connect. Please try again.")},15,TimeUnit.SECONDS)
     init { timers.schedule({fail("Live recording timed out. Please try again.")},110,TimeUnit.SECONDS) }
     fun start(){
+        if(!settings.cloudMode||!settings.consent||!settings.credentialReady){fail("Sign in and accept cloud processing first.");return}
+        executor.execute{capture()};executor.execute{sendAudio()}
         executor.execute{try{
             require(settings.cloudMode&&settings.consent&&settings.credentialReady){"Sign in and accept cloud processing first."}
             val token=cloud.liveAccess();if(terminal.get())return@execute
@@ -44,7 +48,7 @@ class LiveDictationCapture(
                         received+=text.length;require(received<=4*1024*1024&&text.length<=262144){"Live response too large."}
                         val item=JSONObject(text)
                         when(item.optString("type")){
-                            "ready"->{check(!started&&!stopping.get());setupDeadline.cancel(false);executor.execute{capture()}}
+                            "ready"->{check(!isReady);setupDeadline.cancel(false);isReady=true;pending.ready();onProgress("connected",null)}
                             "transcript"->{val value=item.optString("text");require(value.length<=20000);onProgress("transcript",value)}
                             "status"->onProgress(item.optString("stage"),null)
                             "delta"->{val delta=item.optString("delta");previewLength+=delta.length;require(previewLength<=24000);onProgress("delta",delta)}
@@ -72,19 +76,29 @@ class LiveDictationCapture(
             try{
                 while(!terminal.get()&&!stopping.get()){
                     val count=capture.read(buffer,0,buffer.size,AudioRecord.READ_BLOCKING)
-                    if(stopping.get()||terminal.get())break
+                    if(terminal.get())break
+                    if(count<=0&&stopping.get())break
                     check(count>0&&count%2==0&&settings.cloudEpoch==epoch)
                     total+=count;require(total<=24000*2*60)
                     var peak=0;for(i in 0 until count step 2){val sample=((buffer[i].toInt()and 255)or(buffer[i+1].toInt()shl 8)).toShort().toInt();peak=maxOf(peak,abs(sample))};amplitude=peak/32768f
-                    val active=socket?:error("Live socket missing");check(active.queueSize()<=96000&&active.send(buffer.toByteString(0,count)))
+                    pending.append(buffer,count)
                 }
             }finally{buffer.fill(0)}
             if(stopping.get()&&!terminal.get()){
                 check(total>=4800){"Recording too short."}
-                check(socket?.send("{\"type\":\"finish\"}")==true)
+                pending.finish()
             }
         }catch(_:Exception){if(!terminal.get())fail("Live recording failed. Check your microphone or turn off live mode to use recorded speech.")}
         finally{synchronized(lock){try{capture?.stop()}catch(_:Exception){};capture?.release();if(recorder===capture)recorder=null};amplitude=0f}
+    }
+    private fun sendAudio(){
+        try{
+            while(!terminal.get()){
+                val bytes=pending.take()
+                if(bytes==null){check(socket?.send("{\"type\":\"finish\"}")==true);return}
+                try{val active=socket?:error("Live socket missing");while(!terminal.get()&&active.queueSize()>96000)Thread.sleep(10);if(terminal.get())return;check(active.send(bytes.toByteString()))}finally{bytes.fill(0)}
+            }
+        }catch(_:Exception){if(!terminal.get())fail("Live audio connection failed. Please try again.")}
     }
     fun finish(){
         if(terminal.get()||!stopping.compareAndSet(false,true))return
@@ -93,6 +107,6 @@ class LiveDictationCapture(
         if(!terminal.get())try{timers.schedule({fail("Live speech did not finish. Please try again.")},30,TimeUnit.SECONDS)}catch(_:java.util.concurrent.RejectedExecutionException){}
     }
     private fun fail(message:String){if(terminal.compareAndSet(false,true)){try{onError(message)}finally{release()}}}
-    private fun release(){stopping.set(true);cloud.cancel();synchronized(lock){try{recorder?.stop()}catch(_:Exception){}};socket?.cancel();timers.shutdownNow();executor.shutdownNow();http.dispatcher.executorService.shutdown();http.connectionPool.evictAll()}
+    private fun release(){stopping.set(true);pending.cancel();cloud.cancel();synchronized(lock){try{recorder?.stop()}catch(_:Exception){}};socket?.cancel();timers.shutdownNow();executor.shutdownNow();http.dispatcher.executorService.shutdown();http.connectionPool.evictAll()}
     fun cancel(){if(terminal.compareAndSet(false,true))release()}
 }

@@ -12,6 +12,7 @@ class LiveWindowChecks {
     [STAThread] static int Main(){
         try{
             Application.EnableVisualStyles();
+            using(var token=new CancellationTokenSource())using(var waiting=new LiveDictationClient(token.Token)){waiting.AddAudio(new byte[4800]);Check(!waiting.IsReady,"Audio should buffer before the model is ready.");var finish=waiting.Finish();Check(!finish.IsCompleted,"Stopping before connection must wait for readiness, not lose buffered audio.");waiting.Dispose();Check(finish.IsCanceled,"Cancellation must release a pending early Stop.");}
             using(var form=new DictationForm(true,true))using(var token=new CancellationTokenSource()){
                 form.StartPosition=FormStartPosition.Manual;form.Location=new System.Drawing.Point(-32000,-32000);form.ShowInTaskbar=false;
                 form.Show();Application.DoEvents();

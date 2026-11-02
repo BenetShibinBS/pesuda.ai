@@ -435,7 +435,7 @@ namespace FlowType {
             UpdateActions();
             if (!visualPreview) Shown += async delegate { await ConnectAtStartup(); };
             timer.Interval = 40;
-            timer.Tick += async delegate { if (recording) { try { capture.Poll(); SetStatus("Listening  " + (int)elapsed.Elapsed.TotalSeconds + " / 60 seconds"); if (elapsed.Elapsed.TotalSeconds >= 60) await StopAndTranscribe(); } catch { CancelRecording(); SetStatus("Recording failed. Check your microphone."); } } };
+            timer.Tick += async delegate { if (recording) { try { capture.Poll(); SetStatus("Listening  " + (int)elapsed.Elapsed.TotalSeconds + " / 60 seconds" + (live!=null&&!live.IsReady?" · connecting to cloud":"")); if (elapsed.Elapsed.TotalSeconds >= 60) await StopAndTranscribe(); } catch(Exception e) { CancelRecording(); SetStatus(e is InvalidOperationException?e.Message:"Recording failed. Check your microphone."); } } };
             KeyDown += delegate(object sender, KeyEventArgs e) { if (e.Control && e.Shift && e.KeyCode == Keys.Oemcomma && !busy && !recording) { e.SuppressKeyPress = true; ShowConnection(); } };
             FormClosing += delegate(object sender, FormClosingEventArgs e) {
                 if (floatingMode && !exiting && e.CloseReason == CloseReason.UserClosing) {
@@ -596,17 +596,18 @@ namespace FlowType {
                 }
                 preview.Clear(); original = ""; totalMetric.Text = speechMetric.Text = englishMetric.Text = "--";
                 if(CloudAuth.Enabled && useLive && !visualPreview) {
-                    busy=true;record.Enabled=false;SetPhase("CONNECTING");SetStatus("Connecting live speech...");
                     var request=new LiveDictationClient(lifetime.Token);live=request;starting=request;
                     request.Progress=item=>{if(IsDisposed)return;try{BeginInvoke((Action)delegate{if(IsDisposed||live!=request)return;if(item.Type=="transcript"&&recording){resultTitle.Text="Live transcript";preview.Text=item.Text??"";}else if(item.Type=="status"&&item.Stage=="writing"){resultTitle.Text="Your English";preview.Clear();SetPhase("ENGLISH");SetStatus("Writing natural English...");}else if(item.Type=="delta"){if(preview.TextLength+(item.Delta??"").Length<=24000)preview.AppendText(item.Delta??"");}});}catch(InvalidOperationException){}};
-                    using(var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false})){client.Timeout=TimeSpan.FromSeconds(25);string access=await CloudAuth.Access(client,lifetime.Token);await request.Connect(access,new string[]{"clean","verbatim","professional"}[style.SelectedIndex]);}
-                    if(IsDisposed||lifetime.IsCancellationRequested||live!=request)return;
                     capture=new AudioCapture(24000,false);capture.AudioAvailable=request.AddAudio;resultTitle.Text="Live transcript";preview.ReadOnly=true;
+                    BeginCaptureUi("Listening · connecting to cloud...");
+                    using(var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false})){client.Timeout=TimeSpan.FromSeconds(25);string access=await CloudAuth.Access(client,request.Token);await request.Connect(access,new string[]{"clean","verbatim","professional"}[style.SelectedIndex]);}
+                    if(!IsDisposed&&live==request&&recording)SetStatus("Listening live...");
+                    return;
                 } else capture = new AudioCapture();
-                capture.Start();busy=false;record.Enabled=true;recording = true; elapsed.Restart(); timer.Start();
-                record.Text = "Stop recording"; record.BackColor = Color.FromArgb(142, 58, 57); record.ForeColor = Color.White; SetPhase("LISTENING"); UpdateActions(); SetStatus("Listening...");
+                BeginCaptureUi("Listening...");
             } catch (Exception e) { if(starting!=null&&live!=starting){starting.Dispose();return;}busy=false;if(IsDisposed)return;record.Enabled=true;CancelRecording();SetStatus(e is InvalidOperationException?e.Message:"Live speech could not connect. Turn off Live transcription in account settings to use recorded speech."); }
         }
+        void BeginCaptureUi(string message){capture.Start();busy=false;record.Enabled=true;recording=true;elapsed.Restart();timer.Start();record.Text="Stop recording";record.BackColor=Color.FromArgb(142,58,57);record.ForeColor=Color.White;SetPhase("LISTENING");UpdateActions();SetStatus(message);}
         void CancelRecording() {
             timer.Stop(); elapsed.Stop(); recording = false;
             if (capture != null) { capture.Dispose(); capture = null; }
@@ -709,12 +710,13 @@ namespace FlowType {
             finally { if (audio != null) Array.Clear(audio, 0, audio.Length); if (capture != null) { capture.Dispose(); capture = null; } busy = false; if (!IsDisposed) { if (!responseComplete) { preview.Clear(); original = ""; } preview.ReadOnly = false; record.Enabled = true; record.Text = "Start recording"; record.BackColor = green; record.ForeColor = palette.PrimaryInk; SetPhase(responseComplete ? "READY" : "RETRY"); UpdateActions(); } }
         }
         async Task StopLiveRecording() {
+            var afterStop=Stopwatch.StartNew();
             var request=live;bool complete=false;recording=false;timer.Stop();elapsed.Stop();busy=true;record.Enabled=false;preview.ReadOnly=true;preview.Clear();resultTitle.Text="Your English";SetPhase("PROCESSING");SetStatus("Finishing live speech...");UpdateActions();
             try{
                 byte[] unused=capture.Stop();Array.Clear(unused,0,unused.Length);capture.Dispose();capture=null;
                 var result=await request.Finish();if(IsDisposed||live!=request)return;
                 original=result.Raw??"";preview.Text=result.Text??"";complete=true;
-                if(result.Timings!=null){totalMetric.Text=(result.Timings.TotalMs/1000.0).ToString("0.0")+"s";speechMetric.Text=(result.Timings.SpeechMs/1000.0).ToString("0.0")+"s";englishMetric.Text=(result.Timings.RewriteMs/1000.0).ToString("0.0")+"s";}
+                if(result.Timings!=null){totalMetric.Text=afterStop.Elapsed.TotalSeconds.ToString("0.0")+"s";speechMetric.Text=(Math.Max(0,afterStop.Elapsed.TotalMilliseconds-result.Timings.RewriteMs)/1000.0).ToString("0.0")+"s";englishMetric.Text=(result.Timings.RewriteMs/1000.0).ToString("0.0")+"s";}
                 SetStatus("Ready. Review your English, then copy or paste.");
             }catch(Exception e){if(!IsDisposed&&live==request)SetStatus(e is InvalidOperationException?e.Message:"Live recording was interrupted. Please try again.");}
             finally{FinishLiveUi(request,complete);}
@@ -1075,15 +1077,18 @@ namespace FlowType {
         CancellationTokenRegistration registration;int queued;bool finishing,disposed;Exception failure;
         Task ReceiveLoop {get;set;} Task SendLoop {get;set;}
         public Action<StreamEvent> Progress;
+        public bool IsReady {get{return ready.Task.Status==TaskStatus.RanToCompletion;}}
+        public CancellationToken Token {get{return cancellation.Token;}}
         public LiveDictationClient(CancellationToken token){cancellation=CancellationTokenSource.CreateLinkedTokenSource(token);cancellation.CancelAfter(TimeSpan.FromSeconds(110));registration=cancellation.Token.Register(delegate{ready.TrySetCanceled();result.TrySetCanceled();socket.Abort();});}
         public async Task Connect(string access,string style){
             socket.Options.SetRequestHeader("Authorization","Bearer "+access);socket.Options.SetRequestHeader("apikey",CloudAuth.PublicKey);socket.Options.KeepAliveInterval=TimeSpan.FromSeconds(15);
             await socket.ConnectAsync(new Uri(CloudAuth.Url.Replace("https://","wss://")+"/functions/v1/flowtype-live?style="+Uri.EscapeDataString(style)),cancellation.Token);
-            ReceiveLoop=Task.Run((Func<Task>)Receive);SendLoop=Task.Run((Func<Task>)Send);
+            ReceiveLoop=Task.Run((Func<Task>)Receive);
             if(await Task.WhenAny(ready.Task,Task.Delay(15000,cancellation.Token))!=ready.Task)throw new InvalidOperationException("Live speech could not connect. Please try again.");
             await ready.Task;
+            SendLoop=Task.Run((Func<Task>)Send);
         }
-        public void AddAudio(byte[] bytes){lock(gate){if(failure!=null)throw new InvalidOperationException(failure.Message);if(disposed||finishing)throw new InvalidOperationException("Live recording ended.");if(queued+bytes.Length>96000)throw new InvalidOperationException("Live connection cannot keep up. Please try again.");var copy=(byte[])bytes.Clone();audio.Enqueue(copy);queued+=copy.Length;available.Release();}}
+        public void AddAudio(byte[] bytes){lock(gate){if(failure!=null)throw new InvalidOperationException(failure.Message);if(disposed||finishing)throw new InvalidOperationException("Live recording ended.");if(queued+bytes.Length>768000)throw new InvalidOperationException("Live connection cannot keep up. Please try again.");var copy=(byte[])bytes.Clone();audio.Enqueue(copy);queued+=copy.Length;available.Release();}}
         public async Task<DictationResponse> Finish(){lock(gate){if(!finishing){finishing=true;audio.Enqueue(null);available.Release();}}return await result.Task;}
         async Task Send(){try{while(true){await available.WaitAsync(cancellation.Token);byte[] bytes;lock(gate){bytes=audio.Dequeue();if(bytes!=null)queued-=bytes.Length;}if(bytes==null){var control=Encoding.UTF8.GetBytes("{\"type\":\"finish\"}");await socket.SendAsync(new ArraySegment<byte>(control),WebSocketMessageType.Text,true,cancellation.Token);return;}try{await socket.SendAsync(new ArraySegment<byte>(bytes),WebSocketMessageType.Binary,true,cancellation.Token);}finally{Array.Clear(bytes,0,bytes.Length);}}}catch(Exception){Fail("Live audio connection failed. Please record again.");}}
         async Task Receive(){try{var buffer=new byte[8192];int total=0,previewLength=0;while(!cancellation.IsCancellationRequested){using(var message=new MemoryStream()){WebSocketReceiveResult packet;do{packet=await socket.ReceiveAsync(new ArraySegment<byte>(buffer),cancellation.Token);if(packet.MessageType==WebSocketMessageType.Close){if(!result.Task.IsCompleted)Fail("Live connection ended. Please record again.");return;}if(packet.MessageType!=WebSocketMessageType.Text||message.Length+packet.Count>262144||(total+=packet.Count)>4*1024*1024)throw new InvalidOperationException("Invalid live response.");message.Write(buffer,0,packet.Count);}while(!packet.EndOfMessage);var item=Json.Decode<StreamEvent>(message.ToArray());if(item.Type=="ready")ready.TrySetResult(true);else if(item.Type=="error"){Fail(item.Message??"Live speech failed. Please try again.");return;}else if(item.Type=="complete"){if(String.IsNullOrWhiteSpace(item.Text)||item.Text.Length>24000||(item.Raw??"").Length>20000)throw new InvalidOperationException("Invalid live result.");result.TrySetResult(item);return;}else if(item.Type=="transcript"&&(item.Text??"").Length>20000)throw new InvalidOperationException("Live transcript too long.");else if(item.Type=="delta"&&(previewLength+=(item.Delta??"").Length)>24000)throw new InvalidOperationException("English preview too long.");if(Progress!=null)Progress(item);}}}catch(Exception){Fail("Live speech was interrupted. Please try again.");}}

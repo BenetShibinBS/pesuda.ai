@@ -22,7 +22,7 @@ class CaptureActivity: Activity() {
     private var restoreIcon=false
     private var restoreGeneration=-1
     private var source="";private var result="";private var tone="clean";private var began=0L;private var resumed=false
-    private val tick=object:Runnable {override fun run(){if(gate.state==CaptureState.RECORDING){val elapsed=SystemClock.elapsedRealtime()-began;pill.caption.text=if(live!=null&&liveText.isNotBlank())liveText else "${elapsed/1000}s / 60s";pill.wave.amplitude=live?.amplitude?:try{(recorder?.maxAmplitude?:0)/32767f}catch(_:Exception){0f};if(elapsed>=60000)stopRecording() else main.postDelayed(this,80)}}}
+    private val tick=object:Runnable {override fun run(){if(gate.state==CaptureState.RECORDING){val elapsed=SystemClock.elapsedRealtime()-began;pill.caption.text=if(live!=null&&liveText.isNotBlank())liveText else if(live?.isReady==false)"${elapsed/1000}s · connecting" else "${elapsed/1000}s / 60s";pill.wave.amplitude=live?.amplitude?:try{(recorder?.maxAmplitude?:0)/32767f}catch(_:Exception){0f};if(elapsed>=60000)stopRecording() else main.postDelayed(this,80)}}}
     override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);active=WeakReference(this)
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);window.addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL)
         setFinishOnTouchOutside(false)

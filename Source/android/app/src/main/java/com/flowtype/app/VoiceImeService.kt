@@ -126,11 +126,11 @@ class VoiceImeService : InputMethodService() {
     private fun startLive(settings:Settings){
         val session=generation;val provisional=StringBuilder();status.text="Connecting live speech…";record.text="■ Stop & transcribe"
         lateinit var request:LiveDictationCapture
-        request=LiveDictationCapture(this,settings,style,{main.post{if(session==generation&&live===request){status.text="Listening live… tap Stop when ready.";main.postDelayed(stopAtLimit,60000)}}},{stage,delta->
+        request=LiveDictationCapture(this,settings,style,{main.post{if(session==generation&&live===request){status.text=if(request.isReady)"Listening live… tap Stop when ready."else"Listening… connecting to cloud";main.postDelayed(stopAtLimit,60000)}}},{stage,delta->
             if(stage=="writing")provisional.setLength(0)
             if(stage=="delta")provisional.append(delta?:"")
             val snapshot=provisional.toString()
-            main.post{if(session==generation&&live===request&&isInputViewShown){if(stage=="transcript")preview.text=delta?:"" else if(stage=="delta")preview.text=snapshot else if(stage=="writing")preview.text="";status.text=when(stage){"transcript"->"Live transcript · keep speaking";"writing"->"Writing natural English…";else->"English preview arriving… wait before inserting."}}}
+            main.post{if(session==generation&&live===request&&isInputViewShown){if(stage=="transcript")preview.text=delta?:"" else if(stage=="delta")preview.text=snapshot else if(stage=="writing")preview.text="";status.text=when(stage){"connected"->if(busy)"Finishing live speech…"else"Listening live… tap Stop when ready.";"transcript"->"Live transcript · keep speaking";"writing"->"Writing natural English…";else->"English preview arriving… wait before inserting."}}}
         },{response->main.post{if(session==generation&&live===request&&isInputViewShown){live=null;result=response;selectedText=response.text;preview.text=selectedText;busy=false;record.text="● Record";updateControls();status.text="Review, then insert."}}},{message->main.post{if(session==generation&&live===request){live=null;main.removeCallbacks(stopAtLimit);busy=false;record.text="● Record";wipeResult();status.text=message}}})
         live=request;request.start()
     }
