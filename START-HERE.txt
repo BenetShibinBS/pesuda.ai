@@ -16,6 +16,14 @@ Private repository: https://github.com/BenetShibinBS/pesuda.ai
 Feature branch: feature/pesuda-branding
 The existing sage green theme is preserved.
 
+Android APPLY + COPY feature candidate (separate from stable delivery above):
+Releases\PESUDA.AI-Android-APPLY-candidate.apk
+Report: Reports\PESUDA-Android-Floating-Apply.md
+Branch: feature/android-floating-apply
+Production version remains 0.3.14 / code 17; stable APK aliases are preserved.
+Optional setup: More settings -> Set up floating APPLY -> Android Accessibility.
+Only an explicit APPLY inserts into a validated original field. COPY keeps edits.
+
 The Windows executable and package identifiers keep their existing technical
 names so stored settings, sign-in callbacks and the installer remain compatible.
 Close the already running installed app before launching this rebuilt executable.

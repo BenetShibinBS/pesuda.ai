@@ -12,6 +12,17 @@ Speak in any language → transcribe → translate into grammatical English → 
 
 This starter includes a **compiled Windows application**, its C# source, an **Android IME project**, and a Node.js backend with a browser preview. The supported scope is **Windows and Android only**.
 
+## Android APPLY + COPY candidate
+
+The separate `feature/android-floating-apply` candidate adds an optional,
+explicitly user-enabled AccessibilityService for floating insertion. The result
+is editable inline; APPLY revalidates the original field and acts only on a
+deliberate click. COPY keeps the preview open and works without field access.
+Stable release APKs and production version 0.3.14/code 17 remain unchanged.
+See [candidate setup, architecture and verification](../Reports/PESUDA-Android-Floating-Apply.md)
+and `../Releases/PESUDA.AI-Android-APPLY-candidate.apk`. Real-app device
+compatibility remains to be tested.
+
 ## Current delivery: live speech and Android long-press Close
 
 Current cloud clients record locally while connecting, stream speech through
