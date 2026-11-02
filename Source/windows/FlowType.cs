@@ -379,9 +379,9 @@ namespace FlowType {
             refreshToken = settings.RefreshToken ?? ""; consent.Checked = !visualPreview && CloudAuth.Enabled ? CloudAuth.Load().Consented : settings.CloudConsent;
             style.Items.AddRange(new object[] { "Clean English", "Faithful English", "Professional English" }); style.SelectedIndex = 0;
 
-            var root = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(18, 14, 18, 10), ColumnCount = 1, RowCount = 7, BackColor = BackColor };
+            var root = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(20, 16, 20, 12), ColumnCount = 1, RowCount = 7, BackColor = BackColor };
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 36)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 72)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 54));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 36)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 72)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 58));
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 30)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
             Controls.Add(root);
@@ -404,13 +404,14 @@ namespace FlowType {
             var resultLayout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, Margin = Padding.Empty };
             resultLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 31)); resultLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); resultLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 21));
             var resultHeader = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
-            resultHeader.Controls.Add(new Label { Text = "Your English", Dock = DockStyle.Fill, ForeColor = palette.Purple, Font = new Font("Segoe UI", 9, FontStyle.Regular) });
+            resultHeader.Controls.Add(new Label { Text = "Your English", Dock = DockStyle.Fill, ForeColor = palette.Purple, Font = new Font("Segoe UI", 9, FontStyle.Bold) });
+            resultHeader.Controls.Add(new Label { Text = "EDITABLE PREVIEW", Dock = DockStyle.Right, Width = 112, TextAlign = ContentAlignment.TopRight, ForeColor = palette.Muted, Font = new Font("Segoe UI", 7) });
             resultLayout.Controls.Add(resultHeader, 0, 0);
             var editor = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
             preview.Multiline = true; preview.ScrollBars = ScrollBars.Vertical; preview.MaxLength = 24000; preview.Font = new Font("Segoe UI", 12);
             preview.BorderStyle = BorderStyle.None; preview.BackColor = card.BackColor; preview.ForeColor = ForeColor; preview.Dock = DockStyle.Fill; editor.Controls.Add(preview);
-            emptyHint.Text = "Speak naturally.\n\nYour English will appear here, ready to review and edit.";
-            emptyHint.Font = new Font("Segoe UI", 11); emptyHint.ForeColor = palette.Muted; emptyHint.Dock = DockStyle.Fill;
+            emptyHint.Text = "A clear space for your words.\n\nSpeak naturally, then review\nand edit your English here.";
+            emptyHint.Font = new Font("Segoe UI", 10); emptyHint.ForeColor = palette.Muted; emptyHint.Dock = DockStyle.Fill; emptyHint.TextAlign = ContentAlignment.MiddleCenter;
             emptyHint.Click += delegate { preview.Focus(); }; editor.Controls.Add(emptyHint); emptyHint.BringToFront();
             preview.TextChanged += delegate { emptyHint.Visible = preview.TextLength == 0; UpdateActions(); }; resultLayout.Controls.Add(editor, 0, 1);
             targetLabel.Text = "Review, edit, make it yours."; targetLabel.Dock = DockStyle.Fill; targetLabel.Font = new Font("Segoe UI", 8); targetLabel.ForeColor = palette.Muted; targetLabel.AutoEllipsis = true; resultLayout.Controls.Add(targetLabel, 0, 2);
@@ -462,7 +463,7 @@ namespace FlowType {
             var modern = (ModernButton)button; modern.Primary = primary; modern.BorderColor = palette.Border;
             modern.DisabledInk = palette.Muted; button.BackColor = primary ? green : palette.Secondary;
             button.ForeColor = primary ? palette.PrimaryInk : palette.Text;
-            button.Font = new Font("Segoe UI", 9, FontStyle.Regular); button.Cursor = Cursors.Hand;
+            button.Font = new Font("Segoe UI", 9, FontStyle.Bold); button.Cursor = Cursors.Hand;
             button.FlatStyle = FlatStyle.Flat; button.FlatAppearance.BorderSize = 0;
         }
         void AddMetric(TableLayoutPanel parent, int column, string caption, Label value) {
@@ -1015,17 +1016,23 @@ namespace FlowType {
         public AssistantOrb() { DoubleBuffered = true; }
         protected override void OnPaint(PaintEventArgs e) {
             var g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias;
-            float cx = Width / 2f;
+            float scale = DeviceDpi / 96f;
+            float mark = 44 * scale, top = 10 * scale;
             using (var halo = new GraphicsPath()) {
-                halo.AddEllipse(cx - 80, 0, 160, 72);
+                halo.AddEllipse(-16 * scale, 0, 88 * scale, 66 * scale);
                 using (var glow = new PathGradientBrush(halo)) {
                     glow.CenterColor = Color.FromArgb(LightTheme ? 150 : 85, 145, 174, 154);
                     glow.SurroundColors = new Color[] { Color.FromArgb(0, BackColor) }; g.FillPath(glow, halo);
                 }
             }
-            BrandMark.Draw(g, new RectangleF(cx - 19, 1, 38, 38));
-            if (Listening) using (var pen = new Pen(Color.FromArgb(142, 58, 57), 2)) g.DrawEllipse(pen, cx - 21, 0, 42, 42);
-            using (var font = new Font("Segoe UI", 10, FontStyle.Regular)) TextRenderer.DrawText(g, "Nee Pesu. Naan Ezhuthuren.", font, new Rectangle(0, 44, Width, 26), LightTheme ? Color.FromArgb(32, 49, 42) : Color.FromArgb(237, 244, 238), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            BrandMark.Draw(g, new RectangleF(0, top, mark, mark));
+            if (Listening) using (var pen = new Pen(Color.FromArgb(142, 58, 57), 2 * scale)) g.DrawEllipse(pen, -scale, top - scale, mark + 2 * scale, mark + 2 * scale);
+            int left = (int)(58 * scale), width = Math.Max(1, Width - (int)(58 * scale));
+            Color ink = LightTheme ? Color.FromArgb(32, 49, 42) : Color.FromArgb(237, 244, 238);
+            Color muted = LightTheme ? Color.FromArgb(101, 119, 108) : Color.FromArgb(183, 199, 189);
+            var flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine;
+            using (var font = new Font("Segoe UI", 9, FontStyle.Bold)) TextRenderer.DrawText(g, "Nee Pesu. Naan Ezhuthuren.", font, new Rectangle(left, (int)(9 * scale), width, (int)(24 * scale)), ink, flags);
+            using (var font = new Font("Segoe UI", 8)) TextRenderer.DrawText(g, "Speak naturally. Write clearly.", font, new Rectangle(left, (int)(33 * scale), width, (int)(22 * scale)), muted, flags);
         }
     }
     public sealed class AudioCapture : IDisposable {
