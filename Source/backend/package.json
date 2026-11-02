@@ -5,6 +5,7 @@
     "setup": "node scripts/setup.mjs",
     "start": "node --env-file=.env src/main.mjs",
     "token": "node --env-file=.env scripts/token.mjs",
-    "test": "node --test test/server.test.mjs test/rewrite-tier.test.mjs test/groq-speech.test.mjs"
+    "test": "node --test test/server.test.mjs test/rewrite-tier.test.mjs test/groq-speech.test.mjs",
+    "test:cloud": "node --test ../supabase/test/handler.test.mjs ../supabase/test/provider.test.mjs ../supabase/test/live.test.mjs"
   }
 }

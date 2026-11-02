@@ -2,3 +2,7 @@ project_id = "flowtype"
 [functions.flowtype]
 # Auth is validated by the function against Supabase Auth, including asymmetric JWTs.
 verify_jwt = false
+
+[functions.flowtype-live]
+# The relay validates Supabase Auth, confirmed-email allowlist and quota before upgrading.
+verify_jwt = false
