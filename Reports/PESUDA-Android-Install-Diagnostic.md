@@ -2,7 +2,9 @@
 
 Date: 2 November 2026. Device reported by the owner: **OPPO K13 5G, Android 16**.
 
-The owner reports **“App not installed.”** for the floating APPLY candidate, including after uninstalling the existing app. The supplied screenshot shows the standard generic error over WhatsApp, with the APPLY candidate document visible. It does not expose an Android PackageInstaller error code. USB debugging/device access is unavailable, so the actual device-side cause remains **unconfirmed**.
+The owner reported **“App not installed.”** for both APPLY candidates, including after uninstalling the existing app. The supplied screenshots showed a generic error without an Android error code. The phone was subsequently paired over owner-authorized wireless ADB.
+
+**Resolved on the reported phone:** the preserved 0.3.14 APK installed successfully, followed by a normal same-certificate update to the full **0.3.15-apply.1 / code 18 APPLY APK**. The updated app opens successfully. No verifier, security service or permission protection was disabled; app data was retained through the update. The exact verifier's reason for rejecting the earlier fresh-install attempt remains unattributed.
 
 ## Findings
 
@@ -16,7 +18,7 @@ The owner reports **“App not installed.”** for the floating APPLY candidate,
 
 Output: [PESUDA.AI-Android-APPLY-install.apk](../Releases/PESUDA.AI-Android-APPLY-install.apk).
 
-This follow-up is a controlled packaging trial, **not a confirmed device fix**:
+The packaging change alone did **not** resolve the initial fresh installation. The same candidate later installed successfully through the baseline-then-update sequence recorded below:
 
 - Version **0.3.15-apply.1 / code 18**, applied only to the staging project.
 - `debuggable=false`, with the Gradle test-only injection explicitly disabled.
@@ -48,17 +50,32 @@ python BuildSupport/verify_android_apk.py Releases/PESUDA.AI-Android-APPLY-insta
 | Candidate SHA-256 | `3d55816c9f573f40418f429ff2672df4f4fec78043a8060e9b8394f73b737d61` |
 | Source boundary | Git comparison against `672ad90` confirms Android application source/configuration, Windows, backend and Supabase unchanged. Only build/verification helpers and delivery documentation change |
 | Previous files | Original APPLY candidate and stable Android alias hashes remain unchanged |
-| Device | **Not installed/tested here**. Actual OPPO installation failure code and root cause remain unknown |
+| Device | **OPPO K13 5G / CPH2729, Android 16 / API 36**, confirmed through the authorized connection |
+| First full-candidate device attempt | Failed: `INSTALL_FAILED_VERIFICATION_FAILURE: Install not allowed for file:///data/app/vmdl…tmp` |
+| Preserved baseline | Stable **0.3.14 / code 17** installed successfully and MainActivity opened |
+| Full APPLY update | Same non-debuggable **0.3.15-apply.1 / code 18** APK installed successfully using a normal `install -r --no-streaming` update |
+| Updated launch | `am start -W` returned **Status: ok**, cold MainActivity launch **574 ms**; app process confirmed running |
+| Optional service | Installed manifest registers `FloatingApplyService` with `BIND_ACCESSIBILITY_SERVICE`; it was **not enabled by the tools** |
+| Protection/data | `verifier_verify_adb_installs` remained **1** before and after; no verification setting changed, no security service disabled, no app-data clear/uninstall command issued. App data-directory identity was retained between the baseline and update |
+| Remaining physical checks | Microphone recording, sign-in, live speech, Accessibility opt-in and actual cross-app Apply/Copy behavior were not exercised in this installation check |
 
 An adjacent `.sha256` file is provided. Build/support changes and this report are backed up on the existing private `feature/android-floating-apply` branch. APK binaries remain local release artifacts excluded from Git.
 
-## Phone installation steps
+## Physical-device diagnostic result
+
+The phone advertises both Google Play's verification receiver and OPPO's `com.oplus.stdsp` package verification receiver. This establishes the configured verifiers, **not which one rejected the APK**. The initial full-candidate rejection was a package-verification failure, not an inferred signing/version failure from the generic dialog.
+
+The retained baseline succeeded with the same package/signing identity. The full APPLY APK then succeeded as a standard update without changing any verifier settings or granting protected access. This is an observed successful recovery sequence on this device; it does not establish why the verification decision differed, nor prove all fresh installations of the full APK will succeed.
+
+Google documents that sideloaded apps requesting accessibility access may be blocked in some markets. The new AccessibilityService is therefore a plausible factor, **not a proven classification or attribution in this case**. No appeal, APK upload to a scanning/review service, or change to the accessibility-tool designation was performed.
+
+## File installation steps for future testing
 
 1. Transfer the **new** `PESUDA.AI-Android-APPLY-install.apk` as a document and save/download it completely.
 2. Open it through the phone's **File Manager**, locating it by filename in Downloads, Recent files or WhatsApp Documents.
 3. Allow installations for **File Manager** in Android/OPPO settings if prompted; authorization for a different browser/messaging app does not authorize File Manager.
 4. Complete the system installer. After a successful fresh install, sign in again, accept processing, and restore microphone/floating-icon access. Enable optional floating APPLY access separately when desired.
 
-If the same generic error persists, a device-side installation status is needed to distinguish policy, storage, package conflict, file integrity or another platform failure. No physical-device installation success or single root cause is claimed from desktop APK checks.
+The reported phone now has code 18 installed. Further trials should update that installation without removing its data. The file-manager route remains a separate manual installation path; the confirmed recovery above used authorized wireless ADB. Installation and launch are verified; actual voice/field-insertion functionality still needs deliberate user testing.
 
-References: [OPPO third-party installation instructions](https://support.oppo.com/en/answer/?aid=2241417), [Android app versioning](https://developer.android.com/studio/publish/versioning), [Android 16 compatibility definition](https://source.android.com/docs/compatibility/16/android-16-cdd), [Android command-line builds](https://developer.android.com/build/building-cmdline).
+References: [OPPO third-party installation instructions](https://support.oppo.com/en/answer/?aid=2241417), [Android app versioning](https://developer.android.com/studio/publish/versioning), [Android 16 compatibility definition](https://source.android.com/docs/compatibility/16/android-16-cdd), [Android command-line builds](https://developer.android.com/build/building-cmdline), [Play Protect developer guidance](https://developers.google.com/android/play-protect/warning-dev-guidance).

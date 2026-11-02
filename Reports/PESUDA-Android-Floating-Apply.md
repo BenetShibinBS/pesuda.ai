@@ -8,7 +8,7 @@ The floating result now supports inline editing, explicit **APPLY** to a validat
 
 Candidate APK: [PESUDA.AI-Android-APPLY-candidate.apk](../Releases/PESUDA.AI-Android-APPLY-candidate.apk). This is a separate test delivery; the existing stable 0.3.14 APK aliases and Windows installer are preserved. The production version remains **0.3.14 / code 17** while physical-device compatibility is evaluated. No production backend deployment or store publication is performed.
 
-Installation follow-up: the owner reported a generic OPPO/Android 16 installation failure for this original candidate. A separate **0.3.15-apply.1 / code 18 non-debuggable installation trial** is documented in [the installation report](PESUDA-Android-Install-Diagnostic.md). Its device installation remains unconfirmed; the original verification below is not a claim that the APK installed on that phone.
+Installation follow-up: the owner reported generic OPPO/Android 16 installation failures. The separate **0.3.15-apply.1 / code 18 non-debuggable APPLY build is now installed and opens on the reported OPPO K13 5G** after restoring the baseline and applying a normal update. Verification remained enabled and data was retained. See [the installation report](PESUDA-Android-Install-Diagnostic.md) for the actual failure code and successful recovery. Voice capture and real cross-app insertion remain untested in that device check.
 
 ## Architecture discovered
 
@@ -122,7 +122,7 @@ Windows code/binaries, backend/Supabase functions and migrations, Google/Auth im
 | Existing deliveries | Stable Android aliases still hash to `912ee7df535d9c0e4e5f4ef99472f1a874051300cfaedc5c86e14d32376d7ffd`; Windows installer remains `2583f9eee37ce0eb023b68452d552834b6fa1308dabcffebf22c3ad61293ab31` |
 | Visuals | Native light, dark and Copy-only renders inspected; narrow large-text action layout tests pass |
 | Credential scan | No provider token, GitHub token or private-key pattern findings in the source/report scan; values were not printed |
-| Physical device | **Not executed**. No third-party application compatibility or real Accessibility Binder/IME behavior is claimed as passed |
+| Physical device | Installation and MainActivity launch of **0.3.15-apply.1 / code 18** passed on OPPO K13 5G / Android 16. No microphone/live-speech or actual Accessibility/IME insertion compatibility is claimed as passed |
 
 Candidate SHA-256: **`a28ea0459d150aa84d31eeb4b037d5bd1b9177cc886bc40d93dcd7ea361360e6`**. Adjacent checksum: `Releases/PESUDA.AI-Android-APPLY-candidate.apk.sha256`.
 
@@ -159,7 +159,7 @@ python BuildSupport/verify_android_apk.py Releases/PESUDA.AI-Android-APPLY-candi
 
 ## Physical-device test plan
 
-Not executed in this task. Before promoting this candidate, test real focused fields and cursor/selection replacement in WhatsApp, Gmail, Chrome, Messages, Word, a standard EditText app and an app with incomplete metadata. Include existing text, nonempty selections, Unicode, preview edits, unsupported/private fields, app/field switching, keyboard open/close, rotation, lock/unlock, access off/interruption, cancel/retry, Copy after failure and repeated Apply taps. Confirm no Send/Enter/form submission occurs and verify the destination after every action.
+Installation and MainActivity launch have passed on the reported OPPO. Before promoting this candidate, test real focused fields and cursor/selection replacement in WhatsApp, Gmail, Chrome, Messages, Word, a standard EditText app and an app with incomplete metadata. Include existing text, nonempty selections, Unicode, preview edits, unsupported/private fields, app/field switching, keyboard open/close, rotation, lock/unlock, access off/interruption, cancel/retry, Copy after failure and repeated Apply taps. Confirm no Send/Enter/form submission occurs and verify the destination after every action.
 
 Android 8+ and OEM-specific window/IME behavior require device coverage. The automated suite uses Robolectric nodes and a simulated window/focus environment for insertion-policy cases; it does not prove cross-app Binder interactions or third-party compatibility on hardware.
 

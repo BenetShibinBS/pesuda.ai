@@ -28,7 +28,9 @@ OPPO installation follow-up: Releases\PESUDA.AI-Android-APPLY-install.apk
 Separate non-debuggable candidate 0.3.15-apply.1 / code 18; same signing identity.
 Report: Reports\PESUDA-Android-Install-Diagnostic.md
 Open the saved APK through File Manager with that source authorized.
-Phone installation is not yet confirmed; production/stable files are preserved.
+Installation and app launch confirmed on OPPO K13 5G / Android 16 after a normal
+update over the baseline. Verification stayed enabled; production/stable files
+are preserved. Device microphone and actual cross-app Apply tests remain pending.
 
 The Windows executable and package identifiers keep their existing technical
 names so stored settings, sign-in callbacks and the installer remain compatible.
