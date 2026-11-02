@@ -56,10 +56,18 @@ class MainActivity:Activity(){
         val advanced=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;visibility=View.GONE;setPadding(0,dip(14),0,0)};root.addView(advanced)
         addButton(advanced,"Show mic now"){enable(true)}
         addButton(advanced,"Turn off shortcut"){ShakeOverlayService.disable(this);message.text="Shake shortcut is off."}
+        label(advanced,"Floating APPLY (optional)",17f)
+        label(advanced,"Enable field access only if you want APPLY in the floating result. COPY works without it. Text is inserted only after you press APPLY.",12f)
+        addButton(advanced,"Set up floating APPLY"){
+            android.app.AlertDialog.Builder(this).setTitle("Optional floating APPLY")
+                .setMessage(getString(R.string.floating_apply_description))
+                .setNegativeButton("Not now",null)
+                .setPositiveButton("Open Android settings"){_,_->try{startActivity(Intent(SystemSettings.ACTION_ACCESSIBILITY_SETTINGS))}catch(_:Exception){message.text="Open Android Settings → Accessibility → PESUDA.AI floating APPLY."}}.show()
+        }
         start.setOnClickListener{
             if(!settings.credentialReady||!settings.consent){message.text="Sign in and accept voice processing first.";return@setOnClickListener}
             if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){startActivity(Intent(this,AccessSetupActivity::class.java));return@setOnClickListener}
-            if(!ShakeOverlayService.startFromApp())startActivity(Intent(this,CaptureActivity::class.java))
+            if(!ShakeOverlayService.startFromApp())startActivity(Intent(this,CaptureActivity::class.java).putExtra(CaptureActivity.INSERTION_SESSION,FloatingInsertion.begin()))
         }
         val ownKey=Switch(this).apply{text="Use my own OpenAI key";setTextColor(VoiceColors.muted);isChecked=!settings.cloudMode};advanced.addView(ownKey)
         val liveOption=Switch(this).apply{text="Live transcription while speaking";setTextColor(VoiceColors.muted);isChecked=settings.liveMode;setOnCheckedChangeListener{_,enabled->settings.liveMode=enabled}};advanced.addView(liveOption)

@@ -145,11 +145,12 @@ class ShakeOverlayService:Service(),SensorEventListener{
             if(shortcutMenu!=null){dismissShortcutMenu();return@setOnClickListener}
             if(!unlocked()||!visibility.beginCapture())return@setOnClickListener
             remember(view);val generation=visibility.generation
+            val insertionSession=FloatingInsertion.begin()
             try{
-                startActivity(Intent(this,CaptureActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS).putExtra(CaptureActivity.ANCHOR_X,anchor.x).putExtra(CaptureActivity.ANCHOR_Y,anchor.y).putExtra(CaptureActivity.RESTORE_ICON,true).putExtra(CAPTURE_GENERATION,generation))
+                startActivity(Intent(this,CaptureActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS).putExtra(CaptureActivity.ANCHOR_X,anchor.x).putExtra(CaptureActivity.ANCHOR_Y,anchor.y).putExtra(CaptureActivity.RESTORE_ICON,true).putExtra(CAPTURE_GENERATION,generation).putExtra(CaptureActivity.INSERTION_SESSION,insertionSession))
                 hideBubble()
                 main.postDelayed({if(foreground&&visibility.generation==generation&&!CaptureActivity.isOpen()){visibility.captureEnded(generation);showBubble()}},1500)
-            }catch(_:Exception){visibility.captureEnded();Toast.makeText(this,"Open PESUDA.AI to start the recorder on this device.",Toast.LENGTH_LONG).show()}
+            }catch(_:Exception){FloatingInsertion.end(insertionSession);visibility.captureEnded();Toast.makeText(this,"Open PESUDA.AI to start the recorder on this device.",Toast.LENGTH_LONG).show()}
         }
         view.setOnTouchListener{_,event->when(event.actionMasked){
             MotionEvent.ACTION_DOWN->{cancelLongPress();idle.touchStarted(SystemClock.elapsedRealtime());scheduleIdle();downX=event.rawX;downY=event.rawY;startX=layout.x;startY=layout.y;moved=false;longPressed=false;if(shortcutMenu==null){val action=Runnable{longPressAction=null;if(bubble===view&&!moved)view.performLongClick()};longPressAction=action;main.postDelayed(action,ViewConfiguration.getLongPressTimeout().toLong())};true}

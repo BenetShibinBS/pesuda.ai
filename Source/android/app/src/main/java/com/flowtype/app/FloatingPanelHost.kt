@@ -22,7 +22,7 @@ class FloatingPanelHost(private val activity:Activity,private val anchor:Floatin
         content.addOnLayoutChangeListener(sizeListener)
         val scroll=ScrollView(activity).apply{isFillViewport=false;isVerticalScrollBarEnabled=false;addView(content,ViewGroup.LayoutParams(-1,-2));setOnApplyWindowInsetsListener{_,insets->post{position()};insets}}
         activity.setContentView(scroll)
-        activity.window.apply{addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);setGravity(Gravity.TOP or Gravity.LEFT);setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)}
+        activity.window.apply{addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);setGravity(Gravity.TOP or Gravity.LEFT);setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING or WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)}
         position();scroll.post{position()}
     }
     @Suppress("DEPRECATION") fun position(){
