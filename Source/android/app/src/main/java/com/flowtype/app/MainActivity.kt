@@ -89,7 +89,7 @@ class MainActivity:Activity(){
             permissions.visibility=if(SystemSettings.canDrawOverlays(this)&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)View.GONE else View.VISIBLE
             consent.visibility=if((ready||!cloud)&&(!settings.consent||advanced.visibility==View.VISIBLE))View.VISIBLE else View.GONE
             save.visibility=if(consent.visibility==View.VISIBLE||advanced.visibility==View.VISIBLE)View.VISIBLE else View.GONE
-            consent.text=if(cloud)"I agree to send my recordings to PESUDA.AI and OpenAI for English conversion. I will review the result."else"I agree to send my recordings directly to OpenAI using my own API credits. I will review the result."
+            consent.text=if(cloud)"I agree to cloud speech recognition by OpenAI or Groq and English conversion by OpenAI. I will review the result."else"I agree to send my recordings directly to OpenAI using my own API credits. I will review the result."
             signout.visibility=if(cloud&&ready)View.VISIBLE else View.GONE
         }
         refreshAccount={

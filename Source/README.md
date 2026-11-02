@@ -73,6 +73,8 @@ REWRITE_EFFORT=none
 
 Restart `Start-Backend.cmd`. The server uploads recordings to OpenAI's Transcriptions API, then sends every non-empty transcript to the Responses API for grammatical English output. **Faithful English** preserves detail and tone; **Clean English** also removes disfluencies; **Professional English** polishes the tone. The original speech language is auto-detected, including mixed-language speech. Model access is account-dependent; both names are configurable. See [verified sources](docs/SOURCES.md).
 
+Optional Groq speech trial: save a server-only `GROQ_API_KEY` and set `STT_PROVIDER=groq`. Audio then goes to Groq Whisper Large v3 Turbo; English rewriting stays on OpenAI. Keep `STT_PROVIDER=openai` for the original speech service. Free-tier rate limits do not trigger automatic paid fallback. See [trial setup and validation](../Reports/PESUDA-Groq-Trial.md).
+
 In backend mode, only the backend receives the provider API key; Windows and Android clients use expiring session tokens. Android also offers a personal phone-only mode: the owner enters their own OpenAI key in the app, stored encrypted with Android Keystore. Never bundle a real key inside an APK or commit `.env`. See [phone-only setup and its security boundaries](docs/ANDROID-STANDALONE.md).
 
 ## Android setup

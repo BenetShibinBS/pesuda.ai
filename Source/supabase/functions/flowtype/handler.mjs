@@ -7,11 +7,13 @@ async function body(req){const declared=Number(req.headers.get('content-length')
 function audioOf(input){if(!['audio/mp4','audio/wav'].includes(input.mimeType))throw new Problem(400,'Use an M4A or WAV recording.');const text=input.audioBase64;if(typeof text!=='string'||text.length>Math.ceil(MAX_AUDIO/3)*4||text.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(text))throw new Problem(400,'Invalid recording.');let binary;try{binary=atob(text);}catch{throw new Problem(400,'Invalid recording.');}const signature=input.mimeType==='audio/wav'?binary.length>=44&&binary.slice(0,4)==='RIFF'&&binary.slice(8,12)==='WAVE':binary.slice(4,8)==='ftyp';if(binary.length<16||binary.length>MAX_AUDIO||!signature)throw new Problem(400,'Invalid recording container.');return Uint8Array.from(binary,c=>c.charCodeAt(0));}
 export function createHandler(config,{fetcher=fetch,provider,logger=()=>{}}={}){
     const allowed=new Set((config.allowedEmails||[]).map(x=>x.trim().toLowerCase()).filter(Boolean));
-    const ready=Boolean(config.apiKey&&config.supabaseUrl&&config.publishableKey&&allowed.size);
-    const speech=provider||createProvider({apiKey:config.apiKey,sttModel:config.sttModel||'gpt-transcribe',cleanupModel:config.cleanupModel||'gpt-6.1-terra',rewriteEffort:config.rewriteEffort||'none',rewriteServiceTier:config.rewriteServiceTier,sttLanguages:config.sttLanguages||['ml','ta','en']},fetcher);
+    const speechProvider=config.sttProvider||'openai';
+    const speechKeyConfigured=Boolean(speechProvider==='groq'?config.groqApiKey:config.apiKey);
+    const ready=Boolean(config.apiKey&&speechKeyConfigured&&config.supabaseUrl&&config.publishableKey&&allowed.size);
+    const speech=provider||createProvider({apiKey:config.apiKey,groqApiKey:config.groqApiKey,sttProvider:speechProvider,sttModel:config.sttModel||'gpt-transcribe',cleanupModel:config.cleanupModel||'gpt-6.1-terra',rewriteEffort:config.rewriteEffort||'none',rewriteServiceTier:config.rewriteServiceTier,sttLanguages:config.sttLanguages||['ml','ta','en']},fetcher);
     return async function handle(req){
         if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
-        if(req.method==='GET')return json(200,{status:'ok',service:'flowtype',configured:ready,apiKeyConfigured:Boolean(config.apiKey),allowlistConfigured:Boolean(allowed.size)});
+        if(req.method==='GET')return json(200,{status:'ok',service:'flowtype',configured:ready,apiKeyConfigured:Boolean(config.apiKey),allowlistConfigured:Boolean(allowed.size),speechProvider,speechKeyConfigured,groqKeyConfigured:Boolean(config.groqApiKey)});
         if(req.method!=='POST')return json(405,{error:'Use POST.'});
         try{
             if(!ready)throw new Problem(503,'Cloud voice setup is incomplete.');

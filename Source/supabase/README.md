@@ -8,6 +8,8 @@ Models: STT_MODEL defaults to gpt-transcribe; CLEANUP_MODEL defaults to gpt-6.1-
 
 Rewrite speed setting: `REWRITE_SERVICE_TIER=fast` selects OpenAI Fast mode for English rewriting only, retaining the same model and prompt. GPT-6.1 Terra Fast token prices are twice Standard prices. The owner approved this premium on 2 November 2026, so the cloud entrypoint now defaults to `fast`. Set `REWRITE_SERVICE_TIER=default` for Standard. This setting is server-only and is not accepted from client request bodies. The standalone local backend retains its project-tier default. See [the measured baseline and activation notes](../../Reports/PESUDA-Rewrite-Speed.md).
 
+Groq speech trial: `STT_PROVIDER=groq` selects Groq Whisper Large v3 Turbo for audio transcription. Save `GROQ_API_KEY` in function secrets first; `OPENAI_API_KEY` is still required for the unchanged English rewrite. The owner saved the key and authorized the trial on 2 November 2026, so the cloud entrypoint now defaults to `groq`; the standalone local backend still defaults to `openai`. `STT_MODEL` and `STT_LANGUAGES` apply only to OpenAI speech; Groq uses automatic language detection and does not receive OpenAI's `languages[]` parameter. No automatic fallback or retry submits audio to another provider when Groq fails or reaches its free-tier limit. `STT_PROVIDER=openai` restores OpenAI speech. GET health returns provider/key-presence flags only. See [trial status and setup](../../Reports/PESUDA-Groq-Trial.md).
+
 To deploy source changes with a separately installed authenticated Supabase CLI:
 
 ```powershell

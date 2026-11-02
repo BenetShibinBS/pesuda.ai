@@ -584,7 +584,7 @@ namespace FlowType {
                 ValidateSettings();
                 if (!consent.Checked) {
                     if (floatingMode && !Visible) OpenPanel();
-                    if (MessageBox.Show(this, "Your recordings are sent to your connected server and, in live mode, to OpenAI for speech recognition and English rewriting. Review the result before pasting. PESUDA.AI does not keep transcript history.\n\nAllow cloud processing?", "Before your first recording", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK) return;
+                    if (MessageBox.Show(this, "Your recordings are sent through your connected server to the configured speech provider, OpenAI or Groq. OpenAI rewrites the transcript into English. Review the result before pasting. PESUDA.AI does not keep transcript history.\n\nAllow cloud processing?", "Before your first recording", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK) return;
                     consent.Checked = true; SaveConnection();
                 }
                 preview.Clear(); original = ""; totalMetric.Text = speechMetric.Text = englishMetric.Text = "--";

@@ -6,7 +6,16 @@ const failureMessages={
   provider_request:'The speech service rejected the request format. Ask the app owner to check setup.',
   provider_busy:'The speech service is busy. Wait briefly and try again.',
   provider_timeout:'The speech service timed out. Please try again.',
-  provider_unavailable:'Cloud transcription or English rewriting failed. Please try again.'
+  provider_unavailable:'Cloud transcription or English rewriting failed. Please try again.',
+  groq_config:'Groq speech is not configured. Ask the app owner to add the server Groq key.',
+  groq_auth:'The server Groq key was rejected. Ask the app owner to update it.',
+  groq_billing:'Groq credits or a usage limit need attention. Check the Groq account.',
+  groq_model:'The Groq speech model is unavailable to the server account.',
+  groq_permission:'The server Groq key does not have access to speech transcription.',
+  groq_request:'Groq rejected the recording format. Ask the app owner to check setup.',
+  groq_busy:'Groq speech limit reached or service busy. Wait briefly and try again.',
+  groq_timeout:'Groq speech timed out. Please try again.',
+  groq_unavailable:'Groq speech is unavailable. Please try again.'
 };
 export class ProviderFailure extends Error {
   constructor(code='provider_unavailable',status=0){super(failureMessages[code]||failureMessages.provider_unavailable);this.code=code in failureMessages?code:'provider_unavailable';this.status=Number.isInteger(status)&&status>=0&&status<=599?status:0;}
@@ -35,26 +44,40 @@ const STYLES = {
   professional: 'Rewrite the intended meaning as polished, professional conversational English suitable for a workplace message. Be clear, courteous and natural, without stiff or inflated wording. Remove accidental repetitions and false starts. Preserve meaning, names, numbers and important details. Add no greeting, sign-off or facts.'
 };
 export function createProvider(config, fetcher = fetch) {
+  const speechProvider = config.sttProvider || 'openai';
+  if (!['openai', 'groq'].includes(speechProvider)) throw new Error('STT_PROVIDER must be openai or groq.');
   if (config.rewriteServiceTier && !['default', 'fast'].includes(config.rewriteServiceTier)) throw new Error('REWRITE_SERVICE_TIER must be default or fast.');
-  async function call(path, body, signal, json = false, streaming = false) {
-    const response = await fetcher(`https://api.openai.com/v1/${path}`, {
-      method: 'POST', redirect: 'error',
-      headers: { Authorization: `Bearer ${config.apiKey}`, ...(json ? { 'Content-Type': 'application/json' } : {}) },
-      body: json ? JSON.stringify(body) : body,
-      signal: AbortSignal.any([signal, AbortSignal.timeout(45000)])
-    });
-    if (!response.ok) throw await rejected(response);
-    return streaming ? response : response.json();
+  async function call(path, body, signal, json = false, streaming = false, groqSpeech = false) {
+    if (groqSpeech && !config.groqApiKey) throw new ProviderFailure('groq_config');
+    try {
+      const response = await fetcher(groqSpeech ? 'https://api.groq.com/openai/v1/audio/transcriptions' : `https://api.openai.com/v1/${path}`, {
+        method: 'POST', redirect: 'error',
+        headers: { Authorization: `Bearer ${groqSpeech ? config.groqApiKey : config.apiKey}`, ...(json ? { 'Content-Type': 'application/json' } : {}) },
+        body: json ? JSON.stringify(body) : body,
+        signal: AbortSignal.any([signal, AbortSignal.timeout(45000)])
+      });
+      if (!response.ok) throw await rejected(response);
+      return streaming ? response : response.json();
+    } catch (error) {
+      if (!groqSpeech) throw error;
+      const failure = safeProviderFailure(error);
+      throw new ProviderFailure(failure.code.replace(/^provider_/, 'groq_'), failure.status);
+    }
   }
   return {
     async transcribe(audio, mime, extension, signal) {
       const form = new FormData();
-      form.set('model', config.sttModel);
+      const groqSpeech = speechProvider === 'groq';
+      form.set('model', groqSpeech ? 'whisper-large-v3-turbo' : config.sttModel);
       form.set('file', new Blob([audio], { type: mime }), `dictation.${extension}`);
       form.set('prompt', 'Informal conversations, greetings and workplace dictation. Speakers may use colloquial Malayalam, Tamil, English or a mixture of languages. Personal names may appear.');
       // Optional expected-language hints; output translation remains a separate stage.
-      for (const language of config.sttLanguages || []) form.append('languages[]', language);
-      const result = await call('audio/transcriptions', form, signal);
+      if (groqSpeech) {
+        // Whisper accepts one optional language, not a multilingual list. Auto-detect mixed speech.
+        form.set('response_format', 'json');
+        form.set('temperature', '0');
+      } else for (const language of config.sttLanguages || []) form.append('languages[]', language);
+      const result = await call('audio/transcriptions', form, signal, false, false, groqSpeech);
       if (typeof result.text !== 'string' || result.text.length > 20000) throw new Error('Invalid transcript');
       return result.text.trim();
     },

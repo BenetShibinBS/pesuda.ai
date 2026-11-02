@@ -16,6 +16,9 @@ export function configFromEnv(env = process.env) {
   const host = env.HOST || '127.0.0.1';
   if (demo && !['127.0.0.1', '::1', 'localhost'].includes(host)) throw new Error('Demo mode must bind to loopback.');
   const sttModel = env.STT_MODEL || 'gpt-transcribe';
+  const sttProvider = env.STT_PROVIDER || 'openai';
+  if (!['openai', 'groq'].includes(sttProvider)) throw new Error('STT_PROVIDER must be openai or groq.');
+  if (!demo && sttProvider === 'groq' && !env.GROQ_API_KEY) throw new Error('Groq speech requires a server-only GROQ_API_KEY.');
   const sttLanguages = [...new Set((env.STT_LANGUAGES || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean))];
   if (sttLanguages.length > 8 || sttLanguages.some(x => !/^[a-z]{2}$/.test(x))) throw new Error('STT_LANGUAGES must contain at most eight comma-separated two-letter language codes.');
   if (sttLanguages.length && sttModel !== 'gpt-transcribe') throw new Error('STT_LANGUAGES is supported by this adapter only with gpt-transcribe.');
@@ -25,7 +28,7 @@ export function configFromEnv(env = process.env) {
   if (rewriteServiceTier && !['default', 'fast'].includes(rewriteServiceTier)) throw new Error('REWRITE_SERVICE_TIER must be default or fast.');
   if (!['none', 'low'].includes(rewriteEffort)) throw new Error('REWRITE_EFFORT must be none or low.');
   if (env.REWRITE_EFFORT && cleanupModel !== 'gpt-6.1-terra') throw new Error('REWRITE_EFFORT is supported by this adapter only with gpt-6.1-terra.');
-  return { secret: env.AUTH_SECRET, demo, host, port: Number(env.PORT || 8787), origin: env.WEB_ORIGIN || 'http://localhost:8787', apiKey: env.OPENAI_API_KEY, sttModel, sttLanguages, cleanupModel, rewriteEffort, rewriteServiceTier };
+  return { secret: env.AUTH_SECRET, demo, host, port: Number(env.PORT || 8787), origin: env.WEB_ORIGIN || 'http://localhost:8787', apiKey: env.OPENAI_API_KEY, groqApiKey: env.GROQ_API_KEY, sttProvider, sttModel, sttLanguages, cleanupModel, rewriteEffort, rewriteServiceTier };
 }
 function audioFrom(body) {
   const types = { 'audio/mp4': 'm4a', 'audio/m4a': 'm4a', 'audio/webm': 'webm', 'audio/wav': 'wav' };
