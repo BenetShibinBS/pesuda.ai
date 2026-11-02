@@ -24,6 +24,12 @@ Production version remains 0.3.14 / code 17; stable APK aliases are preserved.
 Optional setup: More settings -> Set up floating APPLY -> Android Accessibility.
 Only an explicit APPLY inserts into a validated original field. COPY keeps edits.
 
+OPPO installation follow-up: Releases\PESUDA.AI-Android-APPLY-install.apk
+Separate non-debuggable candidate 0.3.15-apply.1 / code 18; same signing identity.
+Report: Reports\PESUDA-Android-Install-Diagnostic.md
+Open the saved APK through File Manager with that source authorized.
+Phone installation is not yet confirmed; production/stable files are preserved.
+
 The Windows executable and package identifiers keep their existing technical
 names so stored settings, sign-in callbacks and the installer remain compatible.
 Close the already running installed app before launching this rebuilt executable.

@@ -13,8 +13,10 @@ Current application source and test suites live in `Source`. Retained files here
 From the project root:
 
 - Build Android: `python BuildSupport/build_android_apk.py`
+- Separate non-debuggable install trial: `python BuildSupport/build_android_apk.py --install-candidate --candidate-version-code 18 --candidate-version-name 0.3.15-apply.1 --output Releases/PESUDA.AI-Android-APPLY-install.apk`. Overrides affect staging only; keep the existing signing identity and production source version. See [OPPO installation follow-up](../Reports/PESUDA-Android-Install-Diagnostic.md).
 - First build after adding pinned dependencies: `python BuildSupport/build_android_apk.py --online`; subsequent builds stay offline by default.
 - Verify the retained latest APK: `python BuildSupport/verify_android_apk.py`
+- Verify an install trial: `python BuildSupport/verify_android_apk.py Releases/PESUDA.AI-Android-APPLY-install.apk --installable`.
 - Build Windows: run `Source/windows/Build.cmd` from its folder.
 - Build Windows installer: `python BuildSupport/build_floating_installer.py`
 - Refresh source ZIP: `python BuildSupport/package_project.py`

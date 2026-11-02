@@ -8,6 +8,8 @@ The floating result now supports inline editing, explicit **APPLY** to a validat
 
 Candidate APK: [PESUDA.AI-Android-APPLY-candidate.apk](../Releases/PESUDA.AI-Android-APPLY-candidate.apk). This is a separate test delivery; the existing stable 0.3.14 APK aliases and Windows installer are preserved. The production version remains **0.3.14 / code 17** while physical-device compatibility is evaluated. No production backend deployment or store publication is performed.
 
+Installation follow-up: the owner reported a generic OPPO/Android 16 installation failure for this original candidate. A separate **0.3.15-apply.1 / code 18 non-debuggable installation trial** is documented in [the installation report](PESUDA-Android-Install-Diagnostic.md). Its device installation remains unconfirmed; the original verification below is not a claim that the APK installed on that phone.
+
 ## Architecture discovered
 
 | Component | Existing responsibility / finding |
