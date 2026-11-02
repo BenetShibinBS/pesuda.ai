@@ -13,6 +13,9 @@ import javax.crypto.spec.GCMParameterSpec
 
 class Settings(context: Context): GoogleSignInStore {
     private val prefs = context.getSharedPreferences("flowtype", Context.MODE_PRIVATE)
+    var liveMode:Boolean
+        get()=prefs.getBoolean("live_transcription",true)
+        set(value){prefs.edit().putBoolean("live_transcription",value).apply()}
     var endpoint: String
         get() = prefs.getString("endpoint", "https://your-server.example")!!
         set(value) { require(validEndpoint(value)) { "Use HTTPS (debug builds also allow loopback HTTP)." }; prefs.edit().putString("endpoint", value.trimEnd('/')).apply() }

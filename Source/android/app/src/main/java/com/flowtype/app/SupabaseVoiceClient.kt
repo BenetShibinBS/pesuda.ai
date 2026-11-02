@@ -46,6 +46,7 @@ class SupabaseVoiceClient(private val store:CloudSessionStore,private val open:(
         active();val access=response.getString("access_token");val refresh=response.getString("refresh_token");require(access.isNotBlank()&&refresh.isNotBlank()){"Google did not return a cloud session."};store.saveCloudSession(access,refresh,exchange.epoch)
         return response.optJSONObject("user")?.optString("email")?:""
     }
+    internal fun liveAccess():String=access()
     private fun access(force:Boolean=false):String=synchronized(authLock){
         active();val token=store.cloudAccess
         if(!force&&token.isNotBlank()&&!CloudTokenClock.needsRefresh(token))return@synchronized token

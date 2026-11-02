@@ -13,6 +13,7 @@ Current application source and test suites live in `Source`. Retained files here
 From the project root:
 
 - Build Android: `python BuildSupport/build_android_apk.py`
+- First build after adding pinned dependencies: `python BuildSupport/build_android_apk.py --online`; subsequent builds stay offline by default.
 - Verify the retained latest APK: `python BuildSupport/verify_android_apk.py`
 - Build Windows: run `Source/windows/Build.cmd` from its folder.
 - Build Windows installer: `python BuildSupport/build_floating_installer.py`
@@ -21,5 +22,7 @@ From the project root:
 Android staging is created automatically at `Tools/fa/project`. Build output uses the version declared in the Android project. Keep the SDK, JDK, dependency caches and `Tools/fa/android-user/debug.keystore`. Existing Java/Gradle paths are recorded in `Tools/fa/environment.json`; the shared Gradle distribution remains on C:.
 
 To rebuild C# diagnostic helpers, compile their retained `.cs` source with the .NET Framework compiler, referencing `Source/windows/FlowType.exe` and the system assemblies used by the helper, and place a copy of that app assembly beside the diagnostic executable. Those generated binaries can be removed again after use.
+
+Live transcription: [implementation and verified limits](../Reports/PESUDA-Live-Transcription.md). `LiveCloudCheck.cs` uses the existing encrypted Windows sign-in to check the authenticated relay/model without audio. Optional `--synthetic <mono PCM16 24kHz WAV>` exercises billable speech and rewrite APIs with an explicit fixture. `LiveWindowChecks.cs` checks cancellation/provisional-text safety without microphone, clipboard or network access. Pass `-ScreenshotDirectory <path>` to the Windows verification script to keep new renders separate from earlier reports. Run `npm run test:cloud` in `Source/backend` for cloud/relay fixtures.
 
 Historical validation details: `Source/docs/VALIDATION.md`. Current completed-work and cleanup report: `Reports/FlowType-Completed-Work-Report.md`.

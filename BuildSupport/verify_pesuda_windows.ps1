@@ -1,7 +1,8 @@
+param([string]$ScreenshotDirectory = '')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $taskFolder = Join-Path $projectRoot 'Tools/PesudaValidation/windows'
-$screenshots = Join-Path $projectRoot 'Reports/PESUDA-Branding'
+$screenshots = if ($ScreenshotDirectory) { [System.IO.Path]::GetFullPath($ScreenshotDirectory) } else { Join-Path $projectRoot 'Reports/PESUDA-Branding' }
 New-Item -ItemType Directory -Force -Path $taskFolder, $screenshots | Out-Null
 $framework = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319'
 if (!(Test-Path "$framework/csc.exe")) { $framework = Join-Path $env:WINDIR 'Microsoft.NET/Framework/v4.0.30319' }
@@ -19,8 +20,9 @@ $checks = @{
     FloatingUiChecks = "$PSScriptRoot/FloatingUiChecks.cs"
     PremiumIconChecks = "$PSScriptRoot/PremiumIconChecks.cs"
     RenderWindows = "$PSScriptRoot/RenderWindows.cs"
+    LiveWindowChecks = "$PSScriptRoot/LiveWindowChecks.cs"
 }
-foreach ($name in @('CoreTests', 'CloudAuthChecks', 'CloudLoopbackChecks', 'WindowLifecycleChecks', 'FloatingUiChecks', 'PremiumIconChecks', 'RenderWindows')) {
+foreach ($name in @('CoreTests', 'CloudAuthChecks', 'CloudLoopbackChecks', 'WindowLifecycleChecks', 'FloatingUiChecks', 'PremiumIconChecks', 'RenderWindows', 'LiveWindowChecks')) {
     $executable = Join-Path $taskFolder "$name.exe"
     $sourceFile = [System.IO.Path]::GetFullPath($checks[$name])
     & "$framework/csc.exe" /nologo /target:exe "/out:$executable" @references $sourceFile
@@ -34,4 +36,4 @@ foreach ($name in @('CoreTests', 'CloudAuthChecks', 'CloudLoopbackChecks', 'Wind
     & $executable @arguments
     if ($LASTEXITCODE -ne 0) { throw "Verification failed: $name" }
 }
-Write-Output 'Windows build and all seven retained verification helpers passed.'
+Write-Output 'Windows build and all eight verification helpers passed.'

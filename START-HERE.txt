@@ -3,6 +3,10 @@ PESUDA.AI — current project
 Nee Pesu. Naan Ezhuthuren.
 
 Branding report: Reports\PESUDA-Branding-Report.md
+Live transcription report: Reports\PESUDA-Live-Transcription.md
+Updated cloud clients use GPT-Live-Transcribe while speaking.
+Install the updated Windows setup / Android 0.3.12 APK to use live capture.
+Turn off Live transcription in account/More settings for recorded speech.
 Current Windows app: Source\windows\FlowType.exe
 Current Android APK: Releases\PESUDA.AI-Android.apk
 Private repository: https://github.com/BenetShibinBS/pesuda.ai
@@ -20,7 +24,7 @@ Android: Releases\FlowType-Android-0.3.11.apk
 Windows: Releases\FlowType-Cloud-Setup.exe
 Source ZIP: Releases\FlowType-Windows-Android-MVP.zip
 
-Install Android over the existing app. Open FlowType and enable shake after updating.
+Install Android over the existing app. Open PESUDA.AI and enable shake after updating.
 Windows uses Google sign-in and Supabase cloud voice; no local backend window is required.
 
 Source\        Application source, tests and engineering documentation.

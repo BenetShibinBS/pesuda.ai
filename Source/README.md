@@ -75,6 +75,8 @@ Restart `Start-Backend.cmd`. The server uploads recordings to OpenAI's Transcrip
 
 Optional Groq speech trial: save a server-only `GROQ_API_KEY` and set `STT_PROVIDER=groq`. Audio then goes to Groq Whisper Large v3 Turbo; English rewriting stays on OpenAI. Keep `STT_PROVIDER=openai` for the original speech service. Free-tier rate limits do not trigger automatic paid fallback. See [trial setup and validation](../Reports/PESUDA-Groq-Trial.md).
 
+Updated Windows and Android 0.3.12 cloud clients default to live recognition with `gpt-live-transcribe` while speaking, through the authenticated `flowtype-live` relay. English rewriting keeps the existing model and Fast mode. Install the updated client to use this path; earlier clients continue on recorded speech. The live toggle in account/More settings returns to the recorded-speech backend. Live speech costs $0.017/audio minute, plus English rewriting. See [live setup, validation and limits](../Reports/PESUDA-Live-Transcription.md).
+
 In backend mode, only the backend receives the provider API key; Windows and Android clients use expiring session tokens. Android also offers a personal phone-only mode: the owner enters their own OpenAI key in the app, stored encrypted with Android Keystore. Never bundle a real key inside an APK or commit `.env`. See [phone-only setup and its security boundaries](docs/ANDROID-STANDALONE.md).
 
 ## Android setup

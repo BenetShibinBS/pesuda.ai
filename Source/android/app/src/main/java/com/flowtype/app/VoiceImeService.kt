@@ -21,6 +21,7 @@ class VoiceImeService : InputMethodService() {
     private val executor = Executors.newSingleThreadExecutor()
     private var client: DictationClient? = null
     private var recorder: MediaRecorder? = null
+    private var live:LiveDictationCapture?=null
     private var recordingFile: File? = null
     private var generation = 0
     private var busy = false
@@ -44,7 +45,7 @@ class VoiceImeService : InputMethodService() {
             override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) { style = arrayOf("clean", "verbatim", "professional")[position] }
             override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
         }; layout.addView(styles)
-        record = button("● Record") { if (recorder == null) startRecording() else finishRecording() }
+        record = button("● Record") { if (recorder == null && live==null) startRecording() else finishRecording() }
         preview = text("Your transcript appears here.", 16f).apply { maxLines = 4; minHeight = 60 }
         insert = button("Insert text") {
             if (!blocked && selectedText.isNotBlank() && isInputViewShown) {
@@ -75,6 +76,7 @@ class VoiceImeService : InputMethodService() {
         val settings = Settings(this)
         if (!settings.consent || !settings.credentialReady || checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { status.text = "Open PESUDA.AI: finish sign-in/setup, accept cloud processing and grant microphone permission."; return }
         wipeResult()
+        if(settings.cloudMode&&settings.liveMode){startLive(settings);return}
         val file = File.createTempFile("dictation-", ".m4a", cacheDir); recordingFile = file
         try {
             @Suppress("DEPRECATION")
@@ -88,6 +90,7 @@ class VoiceImeService : InputMethodService() {
         } catch (_: Exception) { cancelSession(); status.text = "Microphone unavailable. Check permission or another recording app." }
     }
     private fun finishRecording() {
+        live?.let{request->main.removeCallbacks(stopAtLimit);busy=true;record.text="● Record";updateControls();status.text="Finishing live speech…";request.finish();return}
         val capture = recorder ?: return
         main.removeCallbacks(stopAtLimit)
         var valid = true
@@ -120,10 +123,21 @@ class VoiceImeService : InputMethodService() {
             finally { file.delete() }
         }
     }
+    private fun startLive(settings:Settings){
+        val session=generation;val provisional=StringBuilder();status.text="Connecting live speech…";record.text="■ Stop & transcribe"
+        lateinit var request:LiveDictationCapture
+        request=LiveDictationCapture(this,settings,style,{main.post{if(session==generation&&live===request){status.text="Listening live… tap Stop when ready.";main.postDelayed(stopAtLimit,60000)}}},{stage,delta->
+            if(stage=="writing")provisional.setLength(0)
+            if(stage=="delta")provisional.append(delta?:"")
+            val snapshot=provisional.toString()
+            main.post{if(session==generation&&live===request&&isInputViewShown){if(stage=="transcript")preview.text=delta?:"" else if(stage=="delta")preview.text=snapshot else if(stage=="writing")preview.text="";status.text=when(stage){"transcript"->"Live transcript · keep speaking";"writing"->"Writing natural English…";else->"English preview arriving… wait before inserting."}}}
+        },{response->main.post{if(session==generation&&live===request&&isInputViewShown){live=null;result=response;selectedText=response.text;preview.text=selectedText;busy=false;record.text="● Record";updateControls();status.text="Review, then insert."}}},{message->main.post{if(session==generation&&live===request){live=null;main.removeCallbacks(stopAtLimit);busy=false;record.text="● Record";wipeResult();status.text=message}}})
+        live=request;request.start()
+    }
     private fun updateControls() { if (::record.isInitialized) { record.isEnabled = !busy && !blocked; insert.isEnabled = !blocked && !busy && selectedText.isNotBlank() } }
     private fun wipeResult() { result = null; selectedText = ""; if (::preview.isInitialized) preview.text = "Your transcript appears here."; updateControls() }
     private fun cancelSession() {
-        generation++; main.removeCallbacks(stopAtLimit); client?.cancel(); client = null
+        generation++; main.removeCallbacks(stopAtLimit);live?.cancel();live=null;client?.cancel(); client = null
         recorder?.let { try { it.stop() } catch (_: Exception) {} finally { it.release() } }; recorder = null
         recordingFile?.delete(); recordingFile = null; busy = false; wipeResult()
         if (::record.isInitialized) record.text = "● Record"

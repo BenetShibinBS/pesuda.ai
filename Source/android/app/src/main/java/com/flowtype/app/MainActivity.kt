@@ -62,6 +62,8 @@ class MainActivity:Activity(){
             if(!ShakeOverlayService.startFromApp())startActivity(Intent(this,CaptureActivity::class.java))
         }
         val ownKey=Switch(this).apply{text="Use my own OpenAI key";setTextColor(VoiceColors.muted);isChecked=!settings.cloudMode};advanced.addView(ownKey)
+        val liveOption=Switch(this).apply{text="Live transcription while speaking";setTextColor(VoiceColors.muted);isChecked=settings.liveMode;setOnCheckedChangeListener{_,enabled->settings.liveMode=enabled}};advanced.addView(liveOption)
+        val liveNote=label(advanced,"Live speech: $0.017/min; English rewrite extra. Turn off to use recorded speech.",12f)
         val personal=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL};advanced.addView(personal)
         label(personal,"Personal API key")
         val apiKey=secret("Your own OpenAI API key").apply{setText(settings.apiKey)};personal.addView(apiKey)
@@ -80,6 +82,7 @@ class MainActivity:Activity(){
         label(root,"Mic hides after 30 seconds idle. Shake to show it again. Screen-off and locked states pause the shortcut.",12f).apply{setTextColor(VoiceColors.muted);setLineSpacing(dip(2).toFloat(),1f);setPadding(dip(14),dip(12),dip(14),dip(12));background=voiceBackground(this@MainActivity,VoiceColors.body,18,true);(layoutParams as LinearLayout.LayoutParams).topMargin=dip(12)}
         fun refresh(){
             val cloud=settings.cloudMode;val ready=settings.credentialReady
+            liveOption.visibility=if(cloud)View.VISIBLE else View.GONE;liveNote.visibility=liveOption.visibility
             personal.visibility=if(cloud)View.GONE else View.VISIBLE
             emailPanel.visibility=if(cloud)View.VISIBLE else View.GONE
             google.visibility=if(cloud&&!ready)View.VISIBLE else View.GONE

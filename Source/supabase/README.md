@@ -10,6 +10,8 @@ Rewrite speed setting: `REWRITE_SERVICE_TIER=fast` selects OpenAI Fast mode for 
 
 Groq speech trial: `STT_PROVIDER=groq` selects Groq Whisper Large v3 Turbo for audio transcription. Save `GROQ_API_KEY` in function secrets first; `OPENAI_API_KEY` is still required for the unchanged English rewrite. The owner saved the key and authorized the trial on 2 November 2026, so the cloud entrypoint now defaults to `groq`; the standalone local backend still defaults to `openai`. `STT_MODEL` and `STT_LANGUAGES` apply only to OpenAI speech; Groq uses automatic language detection and does not receive OpenAI's `languages[]` parameter. No automatic fallback or retry submits audio to another provider when Groq fails or reaches its free-tier limit. `STT_PROVIDER=openai` restores OpenAI speech. GET health returns provider/key-presence flags only. See [trial status and setup](../../Reports/PESUDA-Groq-Trial.md).
 
+The separate `flowtype-live` WebSocket relay serves updated Windows/Android live clients using `gpt-live-transcribe`, PCM16 mono at 24 kHz, and the same Auth/confirmed-email allowlist/shared quota. It uses the existing server OpenAI key. Native clients pass Supabase JWT/public key in headers; the relay validates identity before upgrading and never accepts upstream configuration from clients. `verify_jwt=false` delegates verification to this explicit Auth check, including asymmetric JWTs. Existing recorded-speech `flowtype` remains available. See [live verification and deployment notes](../../Reports/PESUDA-Live-Transcription.md).
+
 To deploy source changes with a separately installed authenticated Supabase CLI:
 
 ```powershell
