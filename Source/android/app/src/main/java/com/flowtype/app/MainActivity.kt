@@ -29,13 +29,13 @@ class MainActivity:Activity(){
         val header=LinearLayout(this).apply{gravity=Gravity.CENTER_VERTICAL}
         header.addView(ImageView(this).apply{setImageResource(R.drawable.flowtype_brand);contentDescription="PESUDA.AI icon"},LinearLayout.LayoutParams(dip(36),dip(36)).apply{marginEnd=dip(8)})
         label(header,"PESUDA.AI",21f).text=pesudaWordmark();root.addView(header)
-        root.addView(SageHero(this),LinearLayout.LayoutParams(-1,dip(124)))
-        label(root,"Your voice.",29f).apply{gravity=Gravity.CENTER;setTextColor(VoiceColors.muted);setPadding(0,0,0,0)}
-        label(root,"Clear English.",29f).apply{gravity=Gravity.CENTER;setPadding(0,0,0,dip(8))}
+        root.addView(SageHero(this),LinearLayout.LayoutParams(-1,dip(88)))
+        label(root,"Your voice.",25f).apply{gravity=Gravity.CENTER;setTextColor(VoiceColors.muted);setPadding(0,0,0,0)}
+        label(root,"Clear English.",28f).apply{gravity=Gravity.CENTER;typeface=android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL);setPadding(0,0,0,dip(4))}
         label(root,"Speak in your own language.").apply{gravity=Gravity.CENTER;setTextColor(VoiceColors.muted)}
-        label(root,getString(R.string.brand_tagline),13f).apply{gravity=Gravity.CENTER;setTextColor(VoiceColors.accent)}
+        label(root,getString(R.string.brand_tagline),13f).apply{gravity=Gravity.CENTER;setTextColor(VoiceColors.accent);setPadding(0,dip(4),0,dip(12))}
         val start=addButton(root,"Start recording",true){}
-        val account=label(root,"")
+        val account=label(root,"",12f).apply{setTextColor(VoiceColors.muted);gravity=Gravity.CENTER}
         val google=addButton(root,"Continue with Google",true){}
         val consent=CheckBox(this).apply{isChecked=settings.consent;setTextColor(VoiceColors.muted);buttonTintList=android.content.res.ColorStateList.valueOf(VoiceColors.accent)};root.addView(consent)
         val message=label(root,"").apply{visibility=View.GONE}
@@ -77,7 +77,7 @@ class MainActivity:Activity(){
         addButton(advanced,"Choose keyboard"){(getSystemService(INPUT_METHOD_SERVICE)as InputMethodManager).showInputMethodPicker()}
         addButton(advanced,"Preview design (microphone off)"){startActivity(Intent(this,VoicePreviewActivity::class.java))}
         addButton(advanced,"Delete saved keys and sign-in"){settings.clearCloudSession();settings.apiKey="";settings.token="";settings.consent=false;apiKey.setText("");password.setText("");consent.isChecked=false;ShakeOverlayService.disable(this);CaptureActivity.stopActive();message.text="Local keys, sign-in and current processing consent removed.";refreshAccount?.invoke()}
-        label(root,"Mic hides after 30 seconds idle. Shake to show it again. Screen-off and locked states pause the shortcut.",12f).setTextColor(VoiceColors.muted)
+        label(root,"Mic hides after 30 seconds idle. Shake to show it again. Screen-off and locked states pause the shortcut.",12f).apply{setTextColor(VoiceColors.muted);setLineSpacing(dip(2).toFloat(),1f);setPadding(dip(14),dip(12),dip(14),dip(12));background=voiceBackground(this@MainActivity,VoiceColors.body,18,true);(layoutParams as LinearLayout.LayoutParams).topMargin=dip(12)}
         fun refresh(){
             val cloud=settings.cloudMode;val ready=settings.credentialReady
             personal.visibility=if(cloud)View.GONE else View.VISIBLE

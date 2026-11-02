@@ -16,7 +16,7 @@ fun voiceBackground(context: Context, color: Int, radius: Int = 26, stroke: Bool
 }
 fun voiceButton(context: Context, value: String, primary: Boolean = false, action: () -> Unit) = Button(context).apply {
     text = value; isAllCaps = false; textSize = 16f; setTextColor(if (primary) VoiceColors.onAccent else VoiceColors.ink)
-    typeface = Typeface.create("sans-serif",Typeface.NORMAL); minWidth = 0; minimumWidth = 0; minHeight = 0; minimumHeight = 0
+    typeface = Typeface.create(if(primary)"sans-serif-medium" else "sans-serif",Typeface.NORMAL); minWidth = 0; minimumWidth = 0; minHeight = 0; minimumHeight = 0
     setPadding(context.dip(20),context.dip(10),context.dip(20),context.dip(10))
     background = RippleDrawable(ColorStateList.valueOf(Color.argb(40,101,119,108)),GlossVoiceSurface(context,if(primary)VoiceColors.accent else VoiceColors.secondary,40),null)
     setOnClickListener { action() }
@@ -75,7 +75,7 @@ class ToneIcon(context: Context, private val index: Int): View(context) {
     }
 }
 class VoiceResultCard(context:Context,close:()->Unit,edit:()->Unit,copy:()->Unit,tone:(String)->Unit):LinearLayout(context){
-    val text=TextView(context).apply{textSize=14f;setTextColor(VoiceColors.ink);setTextIsSelectable(true);minLines=1;setPadding(context.dip(8),context.dip(4),context.dip(8),context.dip(4))}
+    val text=TextView(context).apply{textSize=14f;setTextColor(VoiceColors.ink);setTextIsSelectable(true);minLines=1;setLineSpacing(context.dip(2).toFloat(),1f);setPadding(context.dip(8),context.dip(4),context.dip(8),context.dip(4))}
     val caption=TextView(context).apply{text="English";textSize=10f;maxLines=1;ellipsize=android.text.TextUtils.TruncateAt.END;setTextColor(VoiceColors.muted);setPadding(context.dip(8),context.dip(2),context.dip(8),0);visibility=View.GONE}
     private val editButton=compactVoiceButton(context,"Edit",false,edit)
     private val copyButton=compactVoiceButton(context,"Copy",true,copy)
