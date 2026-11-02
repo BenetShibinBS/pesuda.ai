@@ -21,9 +21,11 @@ export function configFromEnv(env = process.env) {
   if (sttLanguages.length && sttModel !== 'gpt-transcribe') throw new Error('STT_LANGUAGES is supported by this adapter only with gpt-transcribe.');
   const cleanupModel = env.CLEANUP_MODEL || 'gpt-6.1-terra';
   const rewriteEffort = env.REWRITE_EFFORT || 'none';
+  const rewriteServiceTier = env.REWRITE_SERVICE_TIER || '';
+  if (rewriteServiceTier && !['default', 'fast'].includes(rewriteServiceTier)) throw new Error('REWRITE_SERVICE_TIER must be default or fast.');
   if (!['none', 'low'].includes(rewriteEffort)) throw new Error('REWRITE_EFFORT must be none or low.');
   if (env.REWRITE_EFFORT && cleanupModel !== 'gpt-6.1-terra') throw new Error('REWRITE_EFFORT is supported by this adapter only with gpt-6.1-terra.');
-  return { secret: env.AUTH_SECRET, demo, host, port: Number(env.PORT || 8787), origin: env.WEB_ORIGIN || 'http://localhost:8787', apiKey: env.OPENAI_API_KEY, sttModel, sttLanguages, cleanupModel, rewriteEffort };
+  return { secret: env.AUTH_SECRET, demo, host, port: Number(env.PORT || 8787), origin: env.WEB_ORIGIN || 'http://localhost:8787', apiKey: env.OPENAI_API_KEY, sttModel, sttLanguages, cleanupModel, rewriteEffort, rewriteServiceTier };
 }
 function audioFrom(body) {
   const types = { 'audio/mp4': 'm4a', 'audio/m4a': 'm4a', 'audio/webm': 'webm', 'audio/wav': 'wav' };

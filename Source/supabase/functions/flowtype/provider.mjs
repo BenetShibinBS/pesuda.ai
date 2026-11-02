@@ -46,6 +46,7 @@ const STYLES = {
   professional: 'Rewrite the intended meaning as polished, professional conversational English suitable for a workplace message. Be clear, courteous and natural, without stiff or inflated wording. Remove accidental repetitions and false starts. Preserve meaning, names, numbers and important details. Add no greeting, sign-off or facts.'
 };
 export function createProvider(config, fetcher = fetch) {
+  if (config.rewriteServiceTier && !['default', 'fast'].includes(config.rewriteServiceTier)) throw new Error('REWRITE_SERVICE_TIER must be default or fast.');
   async function call(path, body, signal, json = false, streaming = false) {
     const response = await fetcher(`https://api.openai.com/v1/${path}`, {
       method: 'POST', redirect: 'error',
@@ -72,6 +73,7 @@ export function createProvider(config, fetcher = fetch) {
       const streaming = typeof onDelta === 'function';
       const response = await call('responses', {
         model: config.cleanupModel, store: false,
+        ...(config.rewriteServiceTier ? { service_tier: config.rewriteServiceTier } : {}),
         ...(streaming ? { stream: true } : {}),
         max_output_tokens: config.cleanupModel === 'gpt-6.1-terra' ? 8192 : 4096,
         ...(config.cleanupModel === 'gpt-6.1-terra' ? { reasoning: { effort: config.rewriteEffort || 'low' } } : {}),

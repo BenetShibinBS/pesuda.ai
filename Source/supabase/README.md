@@ -6,6 +6,8 @@ The quota migration has been applied and the `flowtype` Edge Function is deploye
 
 Models: STT_MODEL defaults to gpt-transcribe; CLEANUP_MODEL defaults to gpt-6.1-terra; REWRITE_EFFORT defaults to none; STT_LANGUAGES defaults to ml,ta,en. Model access depends on the provider account. Both requests remain cloud processing. No transcript/audio storage is performed.
 
+Optional rewrite speed setting: `REWRITE_SERVICE_TIER=fast` selects OpenAI Fast mode for English rewriting only, retaining the same model and prompt. GPT-6.1 Terra Fast token prices are twice Standard prices. Leave blank to retain the project tier, or use `default` for Standard. This setting is server-only and is not accepted from client request bodies. See [the measured baseline and activation notes](../../Reports/PESUDA-Rewrite-Speed.md). Fast mode is not enabled by this source change.
+
 To deploy source changes with a separately installed authenticated Supabase CLI:
 
 ```powershell

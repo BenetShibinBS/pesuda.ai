@@ -7,6 +7,7 @@ const handler=createHandler({
     sttModel:Deno.env.get('STT_MODEL')||'gpt-transcribe',
     cleanupModel:Deno.env.get('CLEANUP_MODEL')||'gpt-6.1-terra',
     rewriteEffort:Deno.env.get('REWRITE_EFFORT')||'none',
+    rewriteServiceTier:Deno.env.get('REWRITE_SERVICE_TIER')||'',
     sttLanguages:(Deno.env.get('STT_LANGUAGES')||'ml,ta,en').split(',')
 },{logger:event=>console.warn(JSON.stringify(event))});
 Deno.serve(handler);

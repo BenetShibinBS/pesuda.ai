@@ -8,7 +8,7 @@ function audioOf(input){if(!['audio/mp4','audio/wav'].includes(input.mimeType))t
 export function createHandler(config,{fetcher=fetch,provider,logger=()=>{}}={}){
     const allowed=new Set((config.allowedEmails||[]).map(x=>x.trim().toLowerCase()).filter(Boolean));
     const ready=Boolean(config.apiKey&&config.supabaseUrl&&config.publishableKey&&allowed.size);
-    const speech=provider||createProvider({apiKey:config.apiKey,sttModel:config.sttModel||'gpt-transcribe',cleanupModel:config.cleanupModel||'gpt-6.1-terra',rewriteEffort:config.rewriteEffort||'none',sttLanguages:config.sttLanguages||['ml','ta','en']},fetcher);
+    const speech=provider||createProvider({apiKey:config.apiKey,sttModel:config.sttModel||'gpt-transcribe',cleanupModel:config.cleanupModel||'gpt-6.1-terra',rewriteEffort:config.rewriteEffort||'none',rewriteServiceTier:config.rewriteServiceTier,sttLanguages:config.sttLanguages||['ml','ta','en']},fetcher);
     return async function handle(req){
         if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
         if(req.method==='GET')return json(200,{status:'ok',service:'flowtype',configured:ready,apiKeyConfigured:Boolean(config.apiKey),allowlistConfigured:Boolean(allowed.size)});
