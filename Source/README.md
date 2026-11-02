@@ -12,17 +12,31 @@ Speak in any language → transcribe → translate into grammatical English → 
 
 This starter includes a **compiled Windows application**, its C# source, an **Android IME project**, and a Node.js backend with a browser preview. The supported scope is **Windows and Android only**.
 
-## Current: Windows cloud voice and Android shake recovery
+## Current delivery: live speech and Android long-press Close
+
+Current cloud clients record locally while connecting, stream speech through
+GPT-Live-Transcribe, then return reviewed English. Turn off Live transcription in
+account/More settings for the recorded Groq speech trial. Android **0.3.14 / code
+17** adds **hold floating mic → Close / Cancel**. Close disables the floating mic
+and shake until enabled again, preserving account/settings. This menu is Android
+only; Windows retains its existing tray/right-click Exit command.
+
+See the [complete Android and Windows functionality report](../Reports/PESUDA-Complete-Functionality-Report.md)
+for delivery files, every user workflow, verification and remaining device checks.
+The [live report](../Reports/PESUDA-Live-Transcription.md) records the startup-delay
+fix and actual synthetic transport evidence. Historical setup notes follow.
+
+## Earlier: Windows cloud voice and Android shake recovery
 
 Windows now supports **Continue with Google** and the same Supabase cloud backend as Android. Cloud mode keeps the OpenAI key on the server and automatically refreshes the user's session. See [Windows cloud setup](docs/WINDOWS-CLOUD.md). Android 0.3.11 smooths the floating microphone edge with native drawing and includes the 0.3.10 wake/shake recovery. See [smooth icon update](docs/ANDROID-SMOOTH-ICON.md) and [Android update](docs/ANDROID-SHAKE-RECOVERY.md).
 
 The older local-backend instructions below are for the optional advanced mode.
 
-## Current Android: compact glossy panels (0.3.8)
+## Earlier Android: compact glossy panels (0.3.8)
 
 Short English results now shrink to their content. Smaller rounded button faces retain comfortable touch areas, with adaptive width, large-text reflow and subtle gloss in light/dark mode. Existing sign-in, cloud voice processing and shake/idle behavior are preserved. Install the current `android/FlowType-Android.apk` over the existing app. See [compact Android setup](docs/ANDROID-COMPACT-GLOSS.md).
 
-## Current: Sage Mist with the refined voice mark
+## Existing appearance: Sage Mist with the refined voice mark
 
 Android and Windows use a refined sage microphone. Windows now draws the floating icon with smooth per-pixel transparency and opts in to per-monitor DPI scaling. The earlier editor/window-handle fix remains in place. Use the Premium setup executable so the display configuration is installed with the app. See [refined icon setup](docs/PREMIUM-ICON.md).
 
@@ -119,7 +133,7 @@ Optional automatic sessions for the existing Windows installation: the one-step 
 - The shortcut captures a target **before** opening FlowType. The target expires after five minutes. Insertion requires the same window/process and accessible focused element; a changed or protected field blocks insertion.
 - Windows input privilege rules block injection into higher-integrity/elevated applications. Secure desktops, protected fields, remote applications and apps with incomplete accessibility support may not work. Use the explicit Copy action when appropriate. Do not run as administrator to evade these limits.
 - No Enter or Tab shortcuts are synthesized. Line breaks/control characters are flattened for direct insertion to avoid submitting a message. Copy preserves the preview's original formatting.
-- A successfully inserted clip clears the local preview and hides the window. The global shortcut opens it for the next clip. Close the visible window to exit. If another app owns the shortcut, an error is shown; close that app and restart FlowType or use Record/Copy.
+- A successfully inserted clip clears the local preview and hides the window. The global shortcut opens it for the next clip. In floating mode, X hides the panel and cancels active recording; use the tray/right-click **Exit PESUDA.AI** command to quit. If another app owns the shortcut, an error is shown; close that app and restart FlowType or use Record/Copy.
 - Unicode insertion supports UTF-16 surrogate pairs. Some apps may interpret generated text differently. The UI does not submit messages automatically.
 
 ## Commands without the Windows shortcuts
@@ -166,14 +180,13 @@ Remove-Item Env:FLOWTYPE_HTTP_TESTS
 ## Verification status
 
 - Windows executable: **compiled successfully**. Core checks passed for native structure layouts, WAV encoding, Unicode event construction, endpoint validation and JSON handling.
-- Backend: **27/27 in-process tests passed**. The provider network calls were stubbed; no paid API call was made.
-- Real HTTP tests: not completed here because sandbox loopback connections were denied. The same suite supports HTTP mode locally.
+- Backend/cloud: **68 tests passed** on 2 November 2026. Automated provider-contract tests use stubs; separate actual synthetic live transport evidence is recorded in the live report.
 - Windows microphone capture and cross-app insertion: source implemented; interactive end-to-end testing remains.
-- Android: source and configuration implemented; not compiled here because this environment has no JDK/Android SDK. Physical-device testing remains.
+- Android: APK is compiled with the local JDK/Android SDK; unit tests, lint, signature and alignment checks are covered in the complete functionality report. Physical-device testing remains.
 - Browser visual and microphone testing: remains. The browser is a convenience preview, not the Windows application.
 
 This is a private-alpha implementation. Public distribution work is listed in the roadmap; it includes device coverage, provider evaluations, account/session lifecycle, signing, monitoring and store disclosures.
 
 ## Incremental English preview
 
-The included Windows build displays English text as it arrives after speech recognition, with separate speech/rewrite timings. Android source supports the same protocol. For an existing Windows installation, the one-step updater supports `--streaming-preview`; it installs the compiled client, restarts the backend and reopens FlowType. Selected models, language hints and credentials are preserved. See [streaming preview](docs/STREAMING-PREVIEW.md). Live latency improvement has not been measured here.
+The included Windows build displays English text as it arrives after speech recognition, with separate speech/rewrite timings. Android supports the same protocol. Current cloud clients also display provisional live speech during recording; see the [live report](../Reports/PESUDA-Live-Transcription.md) for measured synthetic results and their limits. The older optional local-backend updater's `--streaming-preview` mode and setup are documented in [streaming preview](docs/STREAMING-PREVIEW.md).

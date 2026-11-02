@@ -2,6 +2,8 @@
 
 Implemented the explicitly requested `gpt-live-transcribe` model for Windows and Android cloud dictation. Updated clients send mono PCM16 at 24 kHz while the user speaks, receive provisional transcript text, commit the audio on Stop, then receive the existing OpenAI English rewrite. The sage theme, branding, Google sign-in, provider keys, allowlist, quota database, package identity and signing certificate are preserved.
 
+Current Android delivery is **0.3.14 / code 17**, adding an Android-only floating-mic long-press Close menu on top of this live implementation. Windows delivery is unchanged by that follow-up. See the [complete Android and Windows functionality report](PESUDA-Complete-Functionality-Report.md) for current files, features, 121 Android tests and remaining device checks. References below to 0.3.13 describe the earlier immediate-recording change.
+
 ## Deployment and client behavior
 
 - Dedicated Supabase function `flowtype-live`, deployed version 2. Its own Auth verification rejects invalid, anonymous, unconfirmed and nonallowlisted users before WebSocket upgrade or provider connection. It claims the existing shared quota before opening the model connection.

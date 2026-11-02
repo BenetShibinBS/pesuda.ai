@@ -79,7 +79,7 @@ class MainActivity:Activity(){
         addButton(advanced,"Choose keyboard"){(getSystemService(INPUT_METHOD_SERVICE)as InputMethodManager).showInputMethodPicker()}
         addButton(advanced,"Preview design (microphone off)"){startActivity(Intent(this,VoicePreviewActivity::class.java))}
         addButton(advanced,"Delete saved keys and sign-in"){settings.clearCloudSession();settings.apiKey="";settings.token="";settings.consent=false;apiKey.setText("");password.setText("");consent.isChecked=false;ShakeOverlayService.disable(this);CaptureActivity.stopActive();message.text="Local keys, sign-in and current processing consent removed.";refreshAccount?.invoke()}
-        label(root,"Mic hides after 30 seconds idle. Shake to show it again. Screen-off and locked states pause the shortcut.",12f).apply{setTextColor(VoiceColors.muted);setLineSpacing(dip(2).toFloat(),1f);setPadding(dip(14),dip(12),dip(14),dip(12));background=voiceBackground(this@MainActivity,VoiceColors.body,18,true);(layoutParams as LinearLayout.LayoutParams).topMargin=dip(12)}
+        label(root,"Mic hides after 30 seconds idle. Shake to show it again. Long press the mic for Close. Screen-off and locked states pause the shortcut.",12f).apply{setTextColor(VoiceColors.muted);setLineSpacing(dip(2).toFloat(),1f);setPadding(dip(14),dip(12),dip(14),dip(12));background=voiceBackground(this@MainActivity,VoiceColors.body,18,true);(layoutParams as LinearLayout.LayoutParams).topMargin=dip(12)}
         fun refresh(){
             val cloud=settings.cloudMode;val ready=settings.credentialReady
             liveOption.visibility=if(cloud)View.VISIBLE else View.GONE;liveNote.visibility=liveOption.visibility

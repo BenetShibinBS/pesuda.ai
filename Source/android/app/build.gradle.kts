@@ -2,7 +2,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "com.flowtype.app"
     compileSdk = 35
-    defaultConfig { applicationId = "com.flowtype.app"; minSdk = 26; targetSdk = 35; versionCode = 16; versionName = "0.3.13"; manifestPlaceholders["cleartextAllowed"] = "false" }
+    defaultConfig { applicationId = "com.flowtype.app"; minSdk = 26; targetSdk = 35; versionCode = 17; versionName = "0.3.14"; manifestPlaceholders["cleartextAllowed"] = "false" }
     buildTypes { getByName("debug") { manifestPlaceholders["cleartextAllowed"] = "true" } }
     buildFeatures { buildConfig = true }
     testOptions { unitTests.isIncludeAndroidResources = true }

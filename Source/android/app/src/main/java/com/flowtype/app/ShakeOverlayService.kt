@@ -9,7 +9,7 @@ import android.os.*
 import android.provider.Settings as SystemSettings
 import android.util.DisplayMetrics
 import android.view.*
-import android.widget.Toast
+import android.widget.*
 import java.lang.ref.WeakReference
 
 class ShakeOverlayService:Service(),SensorEventListener{
@@ -21,6 +21,8 @@ class ShakeOverlayService:Service(),SensorEventListener{
     private val idle=IconIdleState()
     private val idleTimeout=Runnable{val remaining=idle.remaining(SystemClock.elapsedRealtime());if(bubble!=null&&remaining!=null){if(remaining==0L)hideBubble()else scheduleIdle()}}
     private var bubble:RoundVoiceAction?=null
+    private var shortcutMenu:View?=null
+    private var longPressAction:Runnable?=null
     private var position:WindowManager.LayoutParams?=null
     private var anchor=FloatingAnchor()
     private var listening=false
@@ -55,7 +57,7 @@ class ShakeOverlayService:Service(),SensorEventListener{
     }
     override fun onBind(intent:Intent?)=null
     override fun onStartCommand(intent:Intent?,flags:Int,startId:Int):Int{
-        if(intent?.action==STOP){saveEnabled(false);foreground=false;visibility.stop();stopSensor();hideBubble();CaptureActivity.stopActive();stopSelf();return START_NOT_STICKY}
+        if(intent?.action==STOP){closeShortcut();return START_NOT_STICKY}
         // A system restart may restore an explicitly enabled monitor, never a disabled one.
         if(intent==null&&!savedEnabled()){stopSelf();return START_NOT_STICKY}
         if(!SystemSettings.canDrawOverlays(this)){saveEnabled(false);Toast.makeText(this,"Allow PESUDA.AI to display over other apps first.",Toast.LENGTH_LONG).show();stopSelf();return START_NOT_STICKY}
@@ -102,6 +104,31 @@ class ShakeOverlayService:Service(),SensorEventListener{
         getSharedPreferences("flowtype_overlay",MODE_PRIVATE).edit().putFloat("x",anchor.x).putFloat("y",anchor.y).apply()
     }
     private fun scheduleIdle(){main.removeCallbacks(idleTimeout);idle.remaining(SystemClock.elapsedRealtime())?.let{main.postDelayed(idleTimeout,it)}}
+    private fun cancelLongPress(){longPressAction?.let{main.removeCallbacks(it)};longPressAction=null}
+    private fun closeShortcut(){saveEnabled(false);foreground=false;visibility.stop();stopSensor();hideBubble();CaptureActivity.stopActive();stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()}
+    private fun dismissShortcutMenu(resumeIdle:Boolean=true){
+        val menu=shortcutMenu;shortcutMenu=null;if(menu!=null)try{windows.removeView(menu)}catch(_:Exception){}
+        if(resumeIdle&&bubble!=null){idle.touchEnded(SystemClock.elapsedRealtime());scheduleIdle()}
+    }
+    private fun showShortcutMenu(view:View){
+        if(bubble!==view||!foreground||!unlocked()||CaptureActivity.isOpen())return
+        val icon=position?:return
+        idle.touchStarted(SystemClock.elapsedRealtime());main.removeCallbacks(idleTimeout)
+        if(shortcutMenu!=null)return
+        val metrics=screenSize();val width=dip(200).coerceAtMost(metrics.widthPixels-dip(16))
+        val menu=LinearLayout(this).apply{tag="pesuda-shortcut-menu";orientation=LinearLayout.VERTICAL;setPadding(dip(12),dip(12),dip(12),dip(10));background=voiceBackground(this@ShakeOverlayService,VoiceColors.body,18,true)}
+        menu.addView(TextView(this).apply{text="Voice shortcut";textSize=14f;setTextColor(VoiceColors.ink);typeface=android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL)})
+        menu.addView(TextView(this).apply{text="Close turns off the floating mic and shake shortcut.";textSize=12f;setTextColor(VoiceColors.muted);setPadding(0,dip(4),0,dip(8))})
+        menu.addView(voiceButton(this,"Close",true){closeShortcut()}.apply{minimumHeight=dip(48);contentDescription="Close floating mic and turn off shake shortcut"},LinearLayout.LayoutParams(-1,-2))
+        menu.addView(voiceButton(this,"Cancel",false){dismissShortcutMenu()}.apply{minimumHeight=dip(48)},LinearLayout.LayoutParams(-1,-2).apply{topMargin=dip(4)})
+        menu.measure(View.MeasureSpec.makeMeasureSpec(width,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec((metrics.heightPixels-dip(76)).coerceAtLeast(dip(100)),View.MeasureSpec.AT_MOST))
+        val layout=WindowManager.LayoutParams(width,WindowManager.LayoutParams.WRAP_CONTENT,WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT).apply{
+            gravity=Gravity.TOP or Gravity.LEFT;x=(icon.x+dip(24)-width/2).coerceIn(dip(8),(metrics.widthPixels-width-dip(8)).coerceAtLeast(dip(8)))
+            val above=icon.y-menu.measuredHeight-dip(8);y=(if(above>=dip(28))above else icon.y+dip(56)).coerceIn(dip(28),(metrics.heightPixels-menu.measuredHeight-dip(48)).coerceAtLeast(dip(28)))
+        }
+        menu.setOnTouchListener{_,event->if(event.actionMasked==MotionEvent.ACTION_OUTSIDE){dismissShortcutMenu();true}else false}
+        try{windows.addView(menu,layout);shortcutMenu=menu}catch(_:Exception){idle.touchEnded(SystemClock.elapsedRealtime());scheduleIdle();Toast.makeText(this,"Use Turn off in the PESUDA.AI notification to close the shortcut.",Toast.LENGTH_LONG).show()}
+    }
     private fun showBubble(){
         if(bubble!=null){repositionBubble();idle.interaction(SystemClock.elapsedRealtime());scheduleIdle();return}
         if(!visibility.mayShow(unlocked(),CaptureActivity.isOpen())||!SystemSettings.canDrawOverlays(this))return
@@ -110,8 +137,12 @@ class ShakeOverlayService:Service(),SensorEventListener{
         val layout=WindowManager.LayoutParams(size,size,WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT).apply{
             gravity=Gravity.TOP or Gravity.LEFT;x=(anchor.x*metrics.widthPixels-size/2).toInt().coerceIn(margin,(metrics.widthPixels-size-margin).coerceAtLeast(margin));y=(anchor.y*metrics.heightPixels-size/2).toInt().coerceIn(dip(28),(metrics.heightPixels-size-dip(48)).coerceAtLeast(dip(28)))
         }
-        var downX=0f;var downY=0f;var startX=0;var startY=0;var moved=false
+        var downX=0f;var downY=0f;var startX=0;var startY=0;var moved=false;var longPressed=false
+        view.contentDescription="Start voice dictation. Long press for Close."
+        view.tooltipText="Tap to record · Hold for Close"
+        view.setOnLongClickListener{longPressed=true;cancelLongPress();view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);showShortcutMenu(view);true}
         view.setOnClickListener{
+            if(shortcutMenu!=null){dismissShortcutMenu();return@setOnClickListener}
             if(!unlocked()||!visibility.beginCapture())return@setOnClickListener
             remember(view);val generation=visibility.generation
             try{
@@ -121,22 +152,22 @@ class ShakeOverlayService:Service(),SensorEventListener{
             }catch(_:Exception){visibility.captureEnded();Toast.makeText(this,"Open PESUDA.AI to start the recorder on this device.",Toast.LENGTH_LONG).show()}
         }
         view.setOnTouchListener{_,event->when(event.actionMasked){
-            MotionEvent.ACTION_DOWN->{idle.touchStarted(SystemClock.elapsedRealtime());scheduleIdle();downX=event.rawX;downY=event.rawY;startX=layout.x;startY=layout.y;moved=false;true}
-            MotionEvent.ACTION_MOVE->{val dx=event.rawX-downX;val dy=event.rawY-downY;if(kotlin.math.abs(dx)+kotlin.math.abs(dy)>ViewConfiguration.get(this).scaledTouchSlop)moved=true;if(moved){layout.x=(startX+dx.toInt()).coerceIn(margin,(metrics.widthPixels-size-margin).coerceAtLeast(margin));layout.y=(startY+dy.toInt()).coerceIn(dip(28),(metrics.heightPixels-size-dip(48)).coerceAtLeast(dip(28)));try{windows.updateViewLayout(view,layout)}catch(_:Exception){hideBubble()}};true}
-            MotionEvent.ACTION_UP->{idle.touchEnded(SystemClock.elapsedRealtime());scheduleIdle();if(moved){layout.x=if(layout.x<metrics.widthPixels/2)margin else metrics.widthPixels-size-margin;try{windows.updateViewLayout(view,layout);view.post{if(bubble===view)remember(view)}}catch(_:Exception){hideBubble()}}else view.performClick();true}
-            MotionEvent.ACTION_CANCEL->{idle.touchEnded(SystemClock.elapsedRealtime());scheduleIdle();true}
+            MotionEvent.ACTION_DOWN->{cancelLongPress();idle.touchStarted(SystemClock.elapsedRealtime());scheduleIdle();downX=event.rawX;downY=event.rawY;startX=layout.x;startY=layout.y;moved=false;longPressed=false;if(shortcutMenu==null){val action=Runnable{longPressAction=null;if(bubble===view&&!moved)view.performLongClick()};longPressAction=action;main.postDelayed(action,ViewConfiguration.getLongPressTimeout().toLong())};true}
+            MotionEvent.ACTION_MOVE->{val dx=event.rawX-downX;val dy=event.rawY-downY;if(kotlin.math.abs(dx)+kotlin.math.abs(dy)>ViewConfiguration.get(this).scaledTouchSlop){moved=true;cancelLongPress()};if(moved&&!longPressed){layout.x=(startX+dx.toInt()).coerceIn(margin,(metrics.widthPixels-size-margin).coerceAtLeast(margin));layout.y=(startY+dy.toInt()).coerceIn(dip(28),(metrics.heightPixels-size-dip(48)).coerceAtLeast(dip(28)));try{windows.updateViewLayout(view,layout)}catch(_:Exception){hideBubble()}};true}
+            MotionEvent.ACTION_UP->{cancelLongPress();if(shortcutMenu==null){idle.touchEnded(SystemClock.elapsedRealtime());scheduleIdle()};if(!longPressed){if(moved){layout.x=if(layout.x<metrics.widthPixels/2)margin else metrics.widthPixels-size-margin;try{windows.updateViewLayout(view,layout);view.post{if(bubble===view)remember(view)}}catch(_:Exception){hideBubble()}}else view.performClick()};true}
+            MotionEvent.ACTION_CANCEL->{cancelLongPress();if(shortcutMenu==null){idle.touchEnded(SystemClock.elapsedRealtime());scheduleIdle()};true}
             else->false
         }}
         try{windows.addView(view,layout);bubble=view;position=layout;idle.shown(SystemClock.elapsedRealtime());scheduleIdle()}catch(_:Exception){Toast.makeText(this,"Floating icon could not open. Check overlay permission.",Toast.LENGTH_SHORT).show()}
     }
-    override fun onConfigurationChanged(config:android.content.res.Configuration){super.onConfigurationChanged(config);repositionBubble()}
+    override fun onConfigurationChanged(config:android.content.res.Configuration){super.onConfigurationChanged(config);cancelLongPress();dismissShortcutMenu();repositionBubble()}
     private fun repositionBubble(){
         val view=bubble?:return;val layout=position?:return;val metrics=screenSize();val size=dip(48);val margin=dip(8)
         layout.x=(anchor.x*metrics.widthPixels-size/2).toInt().coerceIn(margin,(metrics.widthPixels-size-margin).coerceAtLeast(margin))
         layout.y=(anchor.y*metrics.heightPixels-size/2).toInt().coerceIn(dip(28),(metrics.heightPixels-size-dip(48)).coerceAtLeast(dip(28)))
         try{windows.updateViewLayout(view,layout)}catch(_:Exception){hideBubble()}
     }
-    private fun hideBubble(){main.removeCallbacks(idleTimeout);idle.hidden();bubble?.let{try{remember(it)}catch(_:Exception){};try{windows.removeView(it)}catch(_:Exception){}};bubble=null;position=null}
+    private fun hideBubble(){cancelLongPress();dismissShortcutMenu(false);main.removeCallbacks(idleTimeout);idle.hidden();bubble?.let{try{remember(it)}catch(_:Exception){};try{windows.removeView(it)}catch(_:Exception){}};bubble=null;position=null}
     override fun onDestroy(){if(activeService?.get()===this)activeService=null;foreground=false;visibility.stop();main.removeCallbacksAndMessages(null);stopSensor();hideBubble();CaptureActivity.stopActive();try{unregisterReceiver(screen)}catch(_:Exception){};stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy()}
     companion object{
         fun disable(context:Context){context.getSharedPreferences("flowtype_overlay",MODE_PRIVATE).edit().putBoolean("enabled",false).apply();context.stopService(Intent(context,ShakeOverlayService::class.java))}
