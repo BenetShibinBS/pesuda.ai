@@ -16,21 +16,15 @@ Private repository: https://github.com/BenetShibinBS/pesuda.ai
 Feature branch: feature/pesuda-branding
 The existing sage green theme is preserved.
 
-Android APPLY + COPY feature candidate (separate from stable delivery above):
-Releases\PESUDA.AI-Android-APPLY-candidate.apk
-Report: Reports\PESUDA-Android-Floating-Apply.md
+Android floating APPLY has been reverted. Record -> Convert -> Review -> Copy.
+Separate restored APK: Releases\PESUDA.AI-Android-Copy-restored.apk
+Update for the earlier code-18 phone build:
+Releases\PESUDA.AI-Android-Copy-restored-update.apk (staging-only version code 19)
+Report: Reports\PESUDA-Android-Floating-Apply-Revert.md
 Branch: feature/android-floating-apply
-Production version remains 0.3.14 / code 17; stable APK aliases are preserved.
-Optional setup: More settings -> Set up floating APPLY -> Android Accessibility.
-Only an explicit APPLY inserts into a validated original field. COPY keeps edits.
-
-OPPO installation follow-up: Releases\PESUDA.AI-Android-APPLY-install.apk
-Separate non-debuggable candidate 0.3.15-apply.1 / code 18; same signing identity.
-Report: Reports\PESUDA-Android-Install-Diagnostic.md
-Open the saved APK through File Manager with that source authorized.
-Installation and app launch confirmed on OPPO K13 5G / Android 16 after a normal
-update over the baseline. Verification stayed enabled; production/stable files
-are preserved. Device microphone and actual cross-app Apply tests remain pending.
+Production source remains 0.3.14 / code 17; stable APK aliases are preserved.
+Edit, tone selection, Close and the optional keyboard Insert text are retained.
+Earlier APPLY APKs are historical artifacts and should not be used for this workflow.
 
 The Windows executable and package identifiers keep their existing technical
 names so stored settings, sign-in callbacks and the installer remain compatible.

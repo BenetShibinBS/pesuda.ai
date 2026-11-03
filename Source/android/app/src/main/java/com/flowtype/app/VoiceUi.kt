@@ -74,20 +74,11 @@ class ToneIcon(context: Context, private val index: Int): View(context) {
         else{c.drawRoundRect(cx-r,cy-r*.55f,cx+r,cy+r*.65f,context.dip(3).toFloat(),context.dip(3).toFloat(),paint);c.drawRect(cx-r*.35f,cy-r*.9f,cx+r*.35f,cy-r*.55f,paint);c.drawLine(cx-r,cy,cx+r,cy,paint)}
     }
 }
-class VoiceResultCard(context:Context,close:()->Unit,edit:()->Unit,copy:()->Unit,tone:(String)->Unit,private val editable:Boolean=false,apply:(()->Unit)?=null):LinearLayout(context){
-    val text:TextView=(if(editable)EditText(context).apply{
-        inputType=android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-        imeOptions=android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI
-        importantForAutofill=View.IMPORTANT_FOR_AUTOFILL_NO;filters=arrayOf(android.text.InputFilter.LengthFilter(24000));contentDescription="Editable English preview"
-    }else TextView(context)).apply{textSize=14f;setTextColor(VoiceColors.ink);if(!editable)setTextIsSelectable(true);minLines=1;setLineSpacing(context.dip(2).toFloat(),1f);setPadding(context.dip(8),context.dip(4),context.dip(8),context.dip(4))}
+class VoiceResultCard(context:Context,close:()->Unit,edit:()->Unit,copy:()->Unit,tone:(String)->Unit):LinearLayout(context){
+    val text=TextView(context).apply{textSize=14f;setTextColor(VoiceColors.ink);setTextIsSelectable(true);minLines=1;setLineSpacing(context.dip(2).toFloat(),1f);setPadding(context.dip(8),context.dip(4),context.dip(8),context.dip(4))}
     val caption=TextView(context).apply{text="English";textSize=10f;maxLines=1;ellipsize=android.text.TextUtils.TruncateAt.END;setTextColor(VoiceColors.muted);setPadding(context.dip(8),context.dip(2),context.dip(8),0);visibility=View.GONE}
     private val editButton=compactVoiceButton(context,"Edit",false,edit)
-    private val copyButton=compactVoiceButton(context,if(editable)"COPY"else"Copy",!editable,copy)
-    private val applyButton=compactVoiceButton(context,"APPLY",true){apply?.invoke()}.apply{visibility=View.GONE;contentDescription="Apply edited English to the original text field"}
-    private val targetHint=TextView(context).apply{textSize=11f;setTextColor(VoiceColors.muted);setPadding(context.dip(8),context.dip(4),context.dip(8),context.dip(2));visibility=View.GONE;accessibilityLiveRegion=View.ACCESSIBILITY_LIVE_REGION_POLITE}
-    private var processing=false
-    private var canApply=false
-    private val firstAction get()=if(editable)applyButton else editButton
+    private val copyButton=compactVoiceButton(context,"Copy",true,copy)
     private val toneButton=compactVoiceButton(context,"Neutral ▾",false){}.apply{textSize=11f;contentDescription="Choose writing tone"}
     private val closeButton=compactVoiceButton(context,"×",false,close).apply{setPadding(0,0,0,0);textSize=20f;contentDescription="Close PESUDA.AI result"}
     private val title=TextView(context).apply{text=pesudaWordmark();textSize=13f;typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL);setTextColor(VoiceColors.ink);gravity=Gravity.CENTER_VERTICAL;includeFontPadding=false;maxLines=1;ellipsize=android.text.TextUtils.TruncateAt.END}
@@ -98,11 +89,10 @@ class VoiceResultCard(context:Context,close:()->Unit,edit:()->Unit,copy:()->Unit
     private var availableHeight=context.dip((resources.configuration.screenHeightDp-72).coerceAtLeast(160))
     var selectedTone="clean";private set
     init{
-        orientation=VERTICAL;background=GlossVoiceSurface(context,VoiceColors.body,24);setPadding(context.dip(4),context.dip(4),context.dip(4),context.dip(4));if(editable)isFocusableInTouchMode=true
+        orientation=VERTICAL;background=GlossVoiceSurface(context,VoiceColors.body,24);setPadding(context.dip(4),context.dip(4),context.dip(4),context.dip(4))
         addView(header,LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.WRAP_CONTENT))
         addView(caption);addView(scroll,LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.WRAP_CONTENT))
-        addView(targetHint,LayoutParams(-1,-2))
-        actions.addView(firstAction,LayoutParams(context.dip(72),context.dip(48)));actions.addView(spacer,LayoutParams(0,1,1f));actions.addView(copyButton,LayoutParams(context.dip(80),context.dip(48)));addView(actions)
+        actions.addView(editButton,LayoutParams(context.dip(64),context.dip(48)));actions.addView(spacer,LayoutParams(0,1,1f));actions.addView(copyButton,LayoutParams(context.dip(80),context.dip(48)));addView(actions)
         toneButton.setOnClickListener{
             val popup=PopupMenu(context,toneButton)
             listOf("Neutral" to "clean","Casual" to "casual","Formal" to "professional").forEachIndexed{index,entry->popup.menu.add(1,index,index,entry.first).apply{isCheckable=true;isChecked=selectedTone==entry.second}}
@@ -114,21 +104,19 @@ class VoiceResultCard(context:Context,close:()->Unit,edit:()->Unit,copy:()->Unit
     override fun onMeasure(widthSpec:Int,heightSpec:Int){
         val w=MeasureSpec.getSize(widthSpec);val inner=(w-paddingLeft-paddingRight).coerceAtLeast(1)
         fun desired(button:Button,minimum:Int)=maxOf(context.dip(minimum),kotlin.math.ceil(button.paint.measureText(button.text.toString())).toInt()+context.dip(20))
-        val editWidth=if(firstAction.visibility==View.GONE)0 else desired(firstAction,if(editable)72 else 64);val copyWidth=desired(copyButton,80);val rowHeight=maxOf(context.dip(48),kotlin.math.ceil(copyButton.paint.fontMetrics.descent-copyButton.paint.fontMetrics.ascent).toInt()+context.dip(14))
+        val editWidth=desired(editButton,64);val copyWidth=desired(copyButton,80);val rowHeight=maxOf(context.dip(48),kotlin.math.ceil(copyButton.paint.fontMetrics.descent-copyButton.paint.fontMetrics.ascent).toInt()+context.dip(14))
         val stacked=editWidth+copyWidth+actions.paddingLeft+actions.paddingRight+context.dip(4)>inner
         actions.orientation=if(stacked)VERTICAL else HORIZONTAL
-        (firstAction.layoutParams as LayoutParams).apply{width=if(stacked)LayoutParams.MATCH_PARENT else editWidth;height=rowHeight}
+        (editButton.layoutParams as LayoutParams).apply{width=if(stacked)LayoutParams.MATCH_PARENT else editWidth;height=rowHeight}
         (copyButton.layoutParams as LayoutParams).apply{width=if(stacked)LayoutParams.MATCH_PARENT else copyWidth;height=rowHeight}
         (spacer.layoutParams as LayoutParams).apply{width=if(stacked)1 else 0;height=if(stacked)context.dip(4)else 1;weight=if(stacked)0f else 1f}
         val footer=(if(stacked)rowHeight*2+context.dip(4)else rowHeight)+actions.paddingTop+actions.paddingBottom
         val captionHeight=if(caption.visibility==View.GONE)0 else kotlin.math.ceil(caption.paint.fontMetrics.bottom-caption.paint.fontMetrics.top).toInt()+caption.paddingTop
-        targetHint.measure(MeasureSpec.makeMeasureSpec(inner,MeasureSpec.EXACTLY),MeasureSpec.makeMeasureSpec(0,MeasureSpec.UNSPECIFIED))
-        val reserve=header.heightForWidth(inner)+footer+captionHeight+(if(targetHint.visibility==View.GONE)0 else targetHint.measuredHeight)+paddingTop+paddingBottom
+        val reserve=header.heightForWidth(inner)+footer+captionHeight+paddingTop+paddingBottom
         val preferred=context.dip(if(resources.configuration.fontScale>1.3f)96 else 72)
         scroll.viewportLimit=minOf(preferred,(availableHeight-reserve).coerceAtLeast(context.dip(20)))
         super.onMeasure(widthSpec,heightSpec)
     }
     fun selectTone(value:String){selectedTone=value;toneButton.text=when(value){"casual"->"Casual ▾";"professional"->"Formal ▾";else->"Neutral ▾"}}
-    fun applyAvailability(value:ApplyAvailability){canApply=value.available;targetHint.text=value.message;targetHint.visibility=if(editable&&!processing&&value.message.isNotBlank())View.VISIBLE else View.GONE;applyButton.visibility=if(editable&&canApply&&!processing)View.VISIBLE else View.GONE;applyButton.isEnabled=canApply&&!processing;requestLayout()}
-    fun busy(value:Boolean){processing=value;copyButton.isEnabled=!value;copyButton.alpha=if(value).4f else 1f;editButton.isEnabled=!value;editButton.alpha=copyButton.alpha;toneButton.isEnabled=!value;toneButton.alpha=copyButton.alpha;caption.visibility=if(value)View.VISIBLE else View.GONE;if(editable){text.isEnabled=!value;applyAvailability(ApplyAvailability(canApply,targetHint.text.toString()))}}
+    fun busy(value:Boolean){copyButton.isEnabled=!value;copyButton.alpha=if(value).4f else 1f;editButton.isEnabled=!value;editButton.alpha=copyButton.alpha;toneButton.isEnabled=!value;toneButton.alpha=copyButton.alpha;caption.visibility=if(value)View.VISIBLE else View.GONE}
 }

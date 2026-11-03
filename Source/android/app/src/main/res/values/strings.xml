@@ -2,6 +2,4 @@
     <string name="app_name">PESUDA.AI</string>
     <string name="keyboard_name">PESUDA.AI Voice</string>
     <string name="brand_tagline">Nee Pesu. Naan Ezhuthuren.</string>
-    <string name="floating_apply_label">PESUDA.AI floating APPLY</string>
-    <string name="floating_apply_description">Optional access to the selected text field for floating voice typing. PESUDA.AI reads the original field and cursor when you tap the floating microphone, and inserts your reviewed text only when you press APPLY. It does not send messages or submit forms. Password and protected fields are blocked. Field context stays on this device for the current session and is cleared when the preview closes. You can leave this off and use COPY or the PESUDA.AI keyboard.</string>
 </resources>

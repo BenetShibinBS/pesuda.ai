@@ -19,6 +19,14 @@ elif options.candidate_version_code is not None or options.candidate_version_nam
 tools = root / 'Tools/fa'
 project = tools / 'project'
 source = root / 'Source/android'
+# Synchronize staged application sources so removed features cannot survive copytree.
+staged_sources = (project / 'app/src').resolve()
+if not staged_sources.is_relative_to(project.resolve()): raise ValueError('Unexpected staging source directory')
+if staged_sources.exists():
+    for staged_file in staged_sources.rglob('*'):
+        if staged_file.is_file() and not (source / 'app/src' / staged_file.relative_to(staged_sources)).exists():
+            if not staged_file.resolve().is_relative_to(staged_sources): raise ValueError('Staged source escapes project')
+            staged_file.unlink()
 shutil.copytree(source, project, dirs_exist_ok=True, ignore=shutil.ignore_patterns('build','.gradle','.kotlin','local.properties','FlowType-Android.apk','FlowType-Android.apk.sha256'))
 if options.install_candidate:
     staged_build = project / 'app/build.gradle.kts'
