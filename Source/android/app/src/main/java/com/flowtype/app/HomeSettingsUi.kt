@@ -22,9 +22,9 @@ internal class HomeSettingsUi(private val context:Context) {
         setLineSpacing(context.dip(3).toFloat(),1f)
     }
     fun title(value:String,size:Float=28f)=text(value,size).apply{typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)}
-    fun section(parent:LinearLayout,value:String){parent.addView(text(value.uppercase(java.util.Locale.ROOT),11f,true).apply{
+    fun section(parent:LinearLayout,value:String,spaceBefore:Int=28){parent.addView(text(value.uppercase(java.util.Locale.ROOT),11f,true).apply{
         letterSpacing=.10f;typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)
-        setPadding(context.dip(4),context.dip(28),context.dip(4),context.dip(10));if(android.os.Build.VERSION.SDK_INT>=28)isAccessibilityHeading=true
+        setPadding(context.dip(4),context.dip(spaceBefore),context.dip(4),context.dip(10));if(android.os.Build.VERSION.SDK_INT>=28)isAccessibilityHeading=true
     })}
     fun separator(parent:LinearLayout){parent.addView(View(context).apply{setBackgroundColor(VoiceColors.border);importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO},LinearLayout.LayoutParams(-1,context.dip(1)).apply{marginStart=context.dip(44)})}
     private fun ripple(color:Int,radius:Int=14,border:Boolean=false)=RippleDrawable(
@@ -44,10 +44,13 @@ internal class HomeSettingsUi(private val context:Context) {
     fun outline(value:String,action:()->Unit)=primary(value,action).apply{
         setTextColor(VoiceColors.ink);background=ripple(surface,16,true)
     }
-    fun row(value:String,action:()->Unit)=Button(context).apply{
-        text=value;isAllCaps=false;textSize=14f;gravity=Gravity.START or Gravity.CENTER_VERTICAL;isSingleLine=false;maxLines=Int.MAX_VALUE;ellipsize=null
-        typeface=Typeface.create("sans-serif",Typeface.NORMAL);setTextColor(VoiceColors.ink)
-        minHeight=context.dip(56);minimumHeight=context.dip(56);minimumWidth=0;minWidth=0
+    // API-23 Layout constants equal the API-29 LineBreaker aliases; retain min-26 compatibility.
+    @android.annotation.SuppressLint("WrongConstant")
+    fun row(value:String,action:()->Unit,settingsRow:Boolean=false)=Button(context).apply{
+        text=value;isAllCaps=false;textSize=if(settingsRow)15f else 14f;gravity=Gravity.START or Gravity.CENTER_VERTICAL;isSingleLine=false;maxLines=Int.MAX_VALUE;ellipsize=null
+        typeface=Typeface.create(if(settingsRow)"sans-serif-medium"else"sans-serif",Typeface.NORMAL);setTextColor(VoiceColors.ink)
+        if(settingsRow){breakStrategy=android.text.Layout.BREAK_STRATEGY_BALANCED;hyphenationFrequency=android.text.Layout.HYPHENATION_FREQUENCY_NORMAL}
+        minHeight=context.dip(if(settingsRow)58 else 56);minimumHeight=minHeight;minimumWidth=0;minWidth=0
         setPadding(context.dip(10),context.dip(14),context.dip(10),context.dip(14))
         compoundDrawablePadding=context.dip(14)
         val destructive=value=="Sign out"||value=="Delete saved keys and sign-in"
@@ -57,9 +60,9 @@ internal class HomeSettingsUi(private val context:Context) {
         background=ripple(Color.TRANSPARENT,12);setOnClickListener{action()}
     }
     fun switch(value:String,checked:Boolean)=Switch(context).apply{
-        text=value;textSize=14f;setTextColor(VoiceColors.ink);isChecked=checked
-        minHeight=context.dip(64);minimumHeight=context.dip(64);setPadding(context.dip(10),context.dip(12),context.dip(4),context.dip(12))
-        switchPadding=context.dip(12);compoundDrawablePadding=context.dip(14)
+        text=value;textSize=15f;typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL);setTextColor(VoiceColors.ink);isChecked=checked
+        minHeight=context.dip(68);minimumHeight=context.dip(68);setPadding(context.dip(10),context.dip(14),context.dip(10),context.dip(14))
+        switchPadding=context.dip(14);compoundDrawablePadding=context.dip(14)
         setCompoundDrawablesRelativeWithIntrinsicBounds(HomeSettingsIcon(if(value.startsWith("Live"))"wave"else"key",context.dip(20),muted),null,null,null)
         thumbTintList=ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked),intArrayOf()),intArrayOf(VoiceColors.accent,muted))
         trackTintList=ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked),intArrayOf()),intArrayOf(VoiceColors.mist,VoiceColors.border))
