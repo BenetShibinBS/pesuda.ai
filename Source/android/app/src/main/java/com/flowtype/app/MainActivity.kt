@@ -25,7 +25,7 @@ class MainActivity:Activity(){
         val settings=Settings(this);applyVoiceSystemBars(this)
         cacheDir.listFiles()?.filter{it.name.startsWith("dictation-")||it.name.startsWith("overlay-dictation-")}?.forEach{it.delete()}
         val ui=HomeSettingsUi(this)
-        val root=HomeSettingsColumn(this).apply{setBackgroundColor(ui.background);isFocusableInTouchMode=true}
+        val root=HomeSettingsColumn(this).apply{background=HomeAmbientBackdrop(this@MainActivity);isFocusableInTouchMode=true}
         fun label(parent:LinearLayout,value:String,size:Float=14f)=ui.text(value,size).also{parent.addView(it,LinearLayout.LayoutParams(-1,-2))}
         fun addButton(parent:LinearLayout,value:String,primary:Boolean=false,settingsRow:Boolean=true,action:()->Unit)=(if(primary)ui.primary(value,action)else ui.row(value,action,settingsRow)).also{parent.addView(it,LinearLayout.LayoutParams(-1,-2))}
         fun secret(value:String)=EditText(this).apply{hint=value;setHintTextColor(ui.muted);setTextColor(VoiceColors.ink);inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD;setSingleLine();importantForAutofill=View.IMPORTANT_FOR_AUTOFILL_NO;imeOptions=EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or EditorInfo.IME_FLAG_NO_EXTRACT_UI;filters=arrayOf(InputFilter.LengthFilter(2048));ui.field(this)}
@@ -49,13 +49,13 @@ class MainActivity:Activity(){
         home.addView(ui.text("Your voice.",28f,true).apply{setPadding(dip(4),dip(20),0,dip(3))})
         home.addView(ui.title("Clear English.",30f).apply{setPadding(dip(4),0,0,dip(10))})
         home.addView(ui.text(getString(R.string.brand_tagline),13f,true).apply{setPadding(dip(4),0,0,dip(24))})
-        val recording=ui.column().apply{gravity=Gravity.CENTER_HORIZONTAL;setPadding(dip(20),dip(20),dip(20),dip(20));background=voiceBackground(this@MainActivity,VoiceColors.secondary,24,true);tag="home-recording"}
+        val recording=ui.column().apply{gravity=Gravity.CENTER_HORIZONTAL;setPadding(dip(20),dip(20),dip(20),dip(20));background=voiceBackground(this@MainActivity,ui.recordingSurface,24,true);tag="home-recording"}
         home.addView(recording,LinearLayout.LayoutParams(-1,-2))
         val statusHeader=LinearLayout(this).apply{gravity=Gravity.CENTER_VERTICAL}
         statusHeader.addView(ui.text("VOICE TO ENGLISH",10f,true).apply{letterSpacing=.10f},LinearLayout.LayoutParams(0,-2,1f))
         val readyStatus=ui.text("",11f).apply{tag="home-status";setPadding(dip(9),dip(6),dip(9),dip(6));background=voiceBackground(this@MainActivity,ui.surface,20)};statusHeader.addView(readyStatus)
         recording.addView(statusHeader)
-        recording.addView(ImageView(this).apply{setImageDrawable(HomeSettingsIcon("mic",dip(36),VoiceColors.accent));scaleType=ImageView.ScaleType.CENTER;importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO;setPadding(0,dip(12),0,dip(8))},LinearLayout.LayoutParams(-1,dip(68)))
+        recording.addView(ImageView(this).apply{setImageResource(R.drawable.pesuda_voice_illustration);scaleType=ImageView.ScaleType.FIT_CENTER;importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO;setPadding(0,dip(8),0,dip(8))},LinearLayout.LayoutParams(-1,dip(84)))
         label(recording,"Speak in your own language.",16f).apply{gravity=Gravity.CENTER;setPadding(0,dip(6),0,dip(8))}
         label(recording,"Review your English before copying.",12f).apply{gravity=Gravity.CENTER;setTextColor(ui.muted);setPadding(0,0,0,dip(20))}
         val start=addButton(recording,"Start recording",true){}.apply{textSize=17f;minHeight=dip(54);minimumHeight=dip(54)}
@@ -78,9 +78,9 @@ class MainActivity:Activity(){
         ui.separator(home)
         val more=addButton(home,"More settings",settingsRow=false){}
         label(home,"Mic hides after 30 seconds idle. Shake to show it again. Long press the mic for Close. Screen-off and locked states pause the shortcut.",12f).apply{setTextColor(ui.muted);setPadding(dip(4),dip(20),dip(4),dip(8))}
-        ui.section(advanced,"Account")
+        ui.section(advanced,"Account",icon="account")
         val settingsAccount=ui.column();advanced.addView(settingsAccount)
-        ui.section(advanced,"Voice processing")
+        ui.section(advanced,"Voice processing",icon="wave")
         start.setOnClickListener{
             if(!settings.credentialReady||!settings.consent){message.text="Sign in and accept voice processing first.";return@setOnClickListener}
             if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){startActivity(Intent(this,AccessSetupActivity::class.java));return@setOnClickListener}
@@ -95,21 +95,21 @@ class MainActivity:Activity(){
         val apiKey=secret("Your own OpenAI API key").apply{setText(settings.apiKey)};personal.addView(apiKey,LinearLayout.LayoutParams(-1,-2))
         val settingsProcessing=ui.column();advanced.addView(settingsProcessing)
         val emailPanel=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL};advanced.addView(emailPanel)
-        ui.section(emailPanel,"Email sign-in (optional)")
+        ui.section(emailPanel,"Email sign-in (optional)",icon="cloud")
         val email=EditText(this).apply{hint="Email";setText(settings.cloudEmail);setTextColor(VoiceColors.ink);setHintTextColor(ui.muted);inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;setSingleLine();ui.field(this)};emailPanel.addView(email,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=dip(10)})
         val password=secret("Password");emailPanel.addView(password,LinearLayout.LayoutParams(-1,-2))
         val login=addButton(emailPanel,"Sign in with email"){}
         val signup=addButton(emailPanel,"Create cloud account"){}
-        ui.section(advanced,"Floating microphone")
+        ui.section(advanced,"Floating microphone",icon="mic")
         addButton(advanced,"Show mic now"){enable(true)}
         ui.separator(advanced)
         addButton(advanced,"Turn off shortcut"){ShakeOverlayService.disable(this);message.text="Shake shortcut is off."}
-        ui.section(advanced,"Keyboard insertion (optional)")
+        ui.section(advanced,"Keyboard insertion (optional)",icon="keyboard")
         addButton(advanced,"Enable PESUDA.AI keyboard"){startActivity(Intent(SystemSettings.ACTION_INPUT_METHOD_SETTINGS))}
         addButton(advanced,"Choose keyboard"){(getSystemService(INPUT_METHOD_SERVICE)as InputMethodManager).showInputMethodPicker()}
-        ui.section(advanced,"App")
+        ui.section(advanced,"App",icon="settings")
         addButton(advanced,"Preview design (microphone off)"){startActivity(Intent(this,VoicePreviewActivity::class.java))}
-        ui.section(advanced,"On this phone",spaceBefore=32)
+        ui.section(advanced,"On this phone",spaceBefore=32,icon="shield")
         val signout=addButton(advanced,"Sign out"){settings.clearCloudSession();ShakeOverlayService.disable(this);CaptureActivity.stopActive();message.text="Signed out on this phone.";refreshAccount?.invoke()}
         addButton(advanced,"Delete saved keys and sign-in"){settings.clearCloudSession();settings.apiKey="";settings.token="";settings.consent=false;apiKey.setText("");password.setText("");consent.isChecked=false;ShakeOverlayService.disable(this);CaptureActivity.stopActive();message.text="Local keys, sign-in and current processing consent removed.";refreshAccount?.invoke()}
         fun refresh(){

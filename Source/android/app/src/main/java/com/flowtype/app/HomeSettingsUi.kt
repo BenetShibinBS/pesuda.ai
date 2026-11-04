@@ -12,7 +12,9 @@ import android.widget.*
 /** Scoped to the launcher. Recording, floating results and keyboard keep their UI. */
 internal class HomeSettingsUi(private val context:Context) {
     val surface get()=if(VoiceColors.dark)VoiceColors.body else Color.WHITE
-    val background get()=VoiceColors.body
+    val background get()=HomeAmbientBackdrop.baseColor
+    val cornerTone get()=HomeAmbientBackdrop.cornerColor
+    val recordingSurface get()=HomeAmbientBackdrop.recordingColor
     val muted get()=if(VoiceColors.dark)VoiceColors.muted else Color.rgb(92,109,98)
     val danger get()=if(VoiceColors.dark)Color.rgb(238,174,161)else Color.rgb(151,64,49)
     fun column()=LinearLayout(context).apply{orientation=LinearLayout.VERTICAL}
@@ -22,9 +24,11 @@ internal class HomeSettingsUi(private val context:Context) {
         setLineSpacing(context.dip(3).toFloat(),1f)
     }
     fun title(value:String,size:Float=28f)=text(value,size).apply{typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)}
-    fun section(parent:LinearLayout,value:String,spaceBefore:Int=28){parent.addView(text(value.uppercase(java.util.Locale.ROOT),11f,true).apply{
+    fun section(parent:LinearLayout,value:String,spaceBefore:Int=28,icon:String?=null){parent.addView(text(value.uppercase(java.util.Locale.ROOT),11f,true).apply{
         letterSpacing=.10f;typeface=Typeface.create("sans-serif-medium",Typeface.NORMAL)
-        setPadding(context.dip(4),context.dip(spaceBefore),context.dip(4),context.dip(10));if(android.os.Build.VERSION.SDK_INT>=28)isAccessibilityHeading=true
+        setPadding(context.dip(4),context.dip(if(icon==null)spaceBefore else (spaceBefore-8).coerceAtLeast(0)),context.dip(4),context.dip(if(icon==null)10 else 8))
+        if(icon!=null){compoundDrawablePadding=context.dip(10);setCompoundDrawablesRelativeWithIntrinsicBounds(SettingsGroupBadge(context,icon,muted),null,null,null);background=SettingsGroupDivider(context)}
+        if(android.os.Build.VERSION.SDK_INT>=28)isAccessibilityHeading=true
     })}
     fun separator(parent:LinearLayout){parent.addView(View(context).apply{setBackgroundColor(VoiceColors.border);importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO},LinearLayout.LayoutParams(-1,context.dip(1)).apply{marginStart=context.dip(44)})}
     private fun ripple(color:Int,radius:Int=14,border:Boolean=false)=RippleDrawable(
@@ -107,6 +111,7 @@ internal class HomeSettingsIcon(private val kind:String,private val size:Int,pri
         if(isAutoMirrored&&layoutDirection==View.LAYOUT_DIRECTION_RTL){canvas.translate(24f,0f);canvas.scale(-1f,1f)}
         fun line(vararg xy:Float){val path=Path();path.moveTo(xy[0],xy[1]);for(i in 2 until xy.size step 2)path.lineTo(xy[i],xy[i+1]);canvas.drawPath(path,paint)}
         when(kind){
+            "account"->{canvas.drawCircle(12f,7.5f,3.5f,paint);canvas.drawArc(5f,12f,19f,25f,180f,180f,false,paint)}
             "mic"->{canvas.drawRoundRect(9f,3f,15f,14f,3f,3f,paint);canvas.drawArc(6f,6f,18f,18f,0f,180f,false,paint);line(12f,18f,12f,22f);line(8f,22f,16f,22f)}
             "wave"->{line(4f,10f,4f,14f);line(8f,6f,8f,18f);line(12f,3f,12f,21f);line(16f,7f,16f,17f);line(20f,10f,20f,14f)}
             "settings"->{canvas.drawCircle(12f,12f,7f,paint);canvas.drawCircle(12f,12f,2.5f,paint);for(i in 0..7){val a=i*Math.PI/4;line((12+7*kotlin.math.cos(a)).toFloat(),(12+7*kotlin.math.sin(a)).toFloat(),(12+10*kotlin.math.cos(a)).toFloat(),(12+10*kotlin.math.sin(a)).toFloat())}}

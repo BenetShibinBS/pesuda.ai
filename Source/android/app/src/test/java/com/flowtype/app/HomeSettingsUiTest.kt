@@ -179,6 +179,10 @@ class HomeSettingsUiTest {
         val ui=HomeSettingsUi(app)
         assertTrue(contrast(ui.muted,VoiceColors.secondary)>=4.5)
         assertTrue(contrast(ui.muted,ui.background)>=4.5)
+        assertTrue(contrast(ui.muted,ui.cornerTone)>=4.5)
+        assertTrue(contrast(ui.muted,ui.recordingSurface)>=4.5)
+        assertTrue(contrast(VoiceColors.ink,ui.cornerTone)>=7)
+        assertTrue(contrast(VoiceColors.ink,ui.recordingSurface)>=7)
         assertTrue(contrast(ui.danger,ui.background)>=4.5)
     }
     @Test @Config(qualifiers="w360dp-h800dp-night-mdpi") fun nightTextContrastMeetsNormalTextMinimum(){homeAndSettingsTextContrastMeetsNormalTextMinimum()}
